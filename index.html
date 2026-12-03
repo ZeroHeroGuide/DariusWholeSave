@@ -6,32 +6,32 @@
 <title>WholeSave call guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#E8EDF0; --surface:#F4F7F9; --ink:#0E2238; --muted:#4F6277; --rule:#C2CDD8;
-  --spike:#C2301A; --credit:#0B7A6B; --cap:#8F6400;
-  --lab-bg:#0E2238; --lab-ink:#EAF1F6; --lab-muted:#8FA5BA; --lab-rule:#294560; --lab-panel:#132C46;
-  --lab-spike:#FF6A4D; --lab-credit:#2DD4BC; --lab-cap:#F2B632;
-  --display:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
-  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --paper:#fdf6fa; --surface:#ffffff; --ink:#2a1622; --muted:#5f4b57; --rule:#f0dbe7;
+  --spike:#b8006d; --credit:#0f7a46; --cap:#8a4f00; --pink:#ec008c; --pink-soft:#fde3f2; --on-pink:#fff;
+  --lab-bg:#2a1622; --lab-ink:#fdf6fa; --lab-muted:#d4b8c8; --lab-rule:#55324a; --lab-panel:#3a2030;
+  --lab-spike:#ff5cb8; --lab-credit:#3ddc84; --lab-cap:#fbae47;
+  --display:"Rubik","Helvetica Neue",Arial,sans-serif;
+  --body:"Figtree","Helvetica Neue",Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --paper:#0A1522; --surface:#0F2032; --ink:#E6EEF5; --muted:#93A7BA; --rule:#23384E;
-    --spike:#FF6A4D; --credit:#2DD4BC; --cap:#F2B632; --lab-panel:#12304D;
+    --paper:#170c13; --surface:#22131c; --ink:#fdf6fa; --muted:#c9b3bf; --rule:#3a2432;
+    --spike:#ff5cb8; --credit:#3ddc84; --cap:#fbae47; --pink:#ff4fae; --pink-soft:#3a1430; --on-pink:#2a1622; --lab-bg:#2a1622; --lab-panel:#3a2030;
   }
 }
 :root[data-theme="dark"]{
-  --paper:#0A1522; --surface:#0F2032; --ink:#E6EEF5; --muted:#93A7BA; --rule:#23384E;
-  --spike:#FF6A4D; --credit:#2DD4BC; --cap:#F2B632; --lab-panel:#12304D;
+  --paper:#170c13; --surface:#22131c; --ink:#fdf6fa; --muted:#c9b3bf; --rule:#3a2432;
+  --spike:#ff5cb8; --credit:#3ddc84; --cap:#fbae47; --pink:#ff4fae; --pink-soft:#3a1430; --on-pink:#2a1622; --lab-bg:#2a1622; --lab-panel:#3a2030;
 }
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%}
 .wrap{max-width:860px;margin:0 auto;padding:0 22px}
 h1,h2,h3{font-family:var(--display);margin:0;font-weight:700}
 p{margin:0 0 1em}
-:focus-visible{outline:3px solid var(--cap);outline-offset:2px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 button,input{font-family:inherit;font-size:inherit}
 button{cursor:pointer}
 svg.ic{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -41,12 +41,12 @@ svg.ic{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;str
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;background:transparent;border:0;border-bottom:4px solid transparent;padding:16px 14px 12px;font-family:var(--display);font-size:1.35rem;font-weight:600;color:var(--muted);line-height:1}
-.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--pink)}
 .reset{align-self:center;flex:none;background:transparent;border:1px solid var(--rule);border-radius:4px;padding:7px 12px;color:var(--muted);font-size:.88rem;font-weight:500}
 .reset:hover{border-color:var(--ink);color:var(--ink)}
 .panel[hidden],.step[hidden]{display:none}
 
-.say{font-size:1.2rem;line-height:1.45;font-weight:500;border-left:4px solid var(--ink);padding:2px 0 2px 18px;margin:12px 0 16px}
+.say{font-size:1.2rem;line-height:1.45;font-weight:500;border-left:4px solid var(--pink);padding:2px 0 2px 18px;margin:12px 0 16px}
 .say::before{content:"Say";display:block;font-family:var(--body);font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:2px}
 .tip{font-size:.95rem;color:var(--muted);margin:6px 0 14px}
 .tip b{color:var(--ink)}
@@ -56,7 +56,7 @@ svg.ic{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;str
 .prog button::before{content:"";display:block;height:6px;border-radius:3px;background:var(--rule);margin-bottom:6px}
 .prog button.done::before{background:var(--muted)}
 .prog button[aria-current="step"]{color:var(--ink)}
-.prog button[aria-current="step"]::before{background:var(--ink)}
+.prog button[aria-current="step"]::before{background:var(--pink)}
 
 .step{padding:18px 0 10px}
 .step h1{font-size:clamp(2.2rem,6vw,3.2rem);line-height:1;margin-bottom:6px}
@@ -66,14 +66,14 @@ svg.ic{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;str
 .q{padding:12px 0;border-top:1px solid var(--rule)}
 .q .say{margin:4px 0 10px;font-size:1.12rem}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:11px 16px;font-weight:600;line-height:1.25;text-align:left}
+.opt{background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:12px;padding:11px 16px;font-weight:600;line-height:1.25;text-align:left}
 .opt:hover{border-color:var(--ink)}
 .opt[aria-pressed="true"]{color:#fff;border-color:transparent}
 .opt.fit[aria-pressed="true"]{background:var(--credit)}
 .opt.caution[aria-pressed="true"]{background:var(--cap)}
 .opt.no[aria-pressed="true"]{background:var(--spike)}
 
-.verdict{margin-top:18px;padding:20px 22px;background:var(--lab-bg);color:var(--lab-ink);border-radius:6px}
+.verdict{margin-top:18px;padding:20px 22px;background:var(--lab-bg);color:var(--lab-ink);border-radius:12px}
 .verdict .vh{font-family:var(--display);font-size:2rem;font-weight:700;line-height:1;margin-bottom:8px}
 .verdict .vh.go{color:var(--lab-credit)} .verdict .vh.care{color:var(--lab-cap)} .verdict .vh.no{color:var(--lab-spike)}
 .verdict p{color:var(--lab-ink);margin-bottom:8px}
@@ -81,9 +81,9 @@ svg.ic{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;str
 .verdict .say::before{color:var(--lab-muted)}
 
 .nav{display:flex;justify-content:space-between;gap:10px;margin:10px 0 0;padding-top:16px;border-top:2px solid var(--ink)}
-.btn{display:inline-block;background:var(--ink);color:var(--paper);border:0;border-radius:6px;padding:13px 20px;font-weight:600;font-size:1rem}
+.btn{display:inline-block;background:var(--pink);color:var(--on-pink);border:0;border-radius:99px;padding:13px 20px;font-weight:600;font-size:1rem}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-.btn.go{background:var(--lab-cap);color:var(--lab-bg)}
+.btn.go{background:var(--lab-cap);color:#2a1622}
 .verdict .btn{background:var(--lab-credit);color:#062A25;margin-top:4px}
 .verdict .btn.ghost{background:transparent;color:var(--lab-ink);border:1px solid var(--lab-rule)}
 
@@ -95,14 +95,14 @@ svg.ic{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;str
 .list.good li{border-left-color:var(--credit)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 
-.helper{background:var(--lab-bg);color:var(--lab-ink);border-radius:6px;padding:20px 22px;margin-top:6px}
+.helper{background:var(--lab-bg);color:var(--lab-ink);border-radius:12px;padding:20px 22px;margin-top:6px}
 .helper h3{margin:0 0 6px}
 .helper .tip{color:var(--lab-muted)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{min-width:56px;background:transparent;color:var(--lab-ink);border:1px solid var(--lab-rule);border-radius:6px;padding:9px 12px;font-weight:600}
+.chip{min-width:56px;background:transparent;color:var(--lab-ink);border:1px solid var(--lab-rule);border-radius:99px;padding:9px 12px;font-weight:600}
 .chip[aria-pressed="true"]{background:var(--lab-cap);color:var(--lab-bg);border-color:var(--lab-cap)}
 .loads{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:4px}
-.load{display:flex;gap:10px;align-items:center;background:transparent;color:var(--lab-ink);border:1px solid var(--lab-rule);border-radius:6px;padding:10px 12px;font-weight:600;font-size:.95rem;line-height:1.2;text-align:left}
+.load{display:flex;gap:10px;align-items:center;background:transparent;color:var(--lab-ink);border:1px solid var(--lab-rule);border-radius:12px;padding:10px 12px;font-weight:600;font-size:.95rem;line-height:1.2;text-align:left}
 .load small{display:block;color:var(--lab-muted);font-weight:500;font-size:.78rem;margin-top:2px}
 .load[aria-pressed="true"]{background:var(--lab-ink);color:var(--lab-bg);border-color:var(--lab-ink)}
 .load[aria-pressed="true"] small{color:var(--lab-bg);opacity:.75}
@@ -119,22 +119,22 @@ svg.ic{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;str
 .calc-h h2{font-size:2rem;color:var(--lab-cap)}
 .calc-h span{color:var(--lab-muted);font-size:.92rem}
 .lettr{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--lab-cap);color:var(--lab-bg);font-family:var(--body);font-size:.85rem;font-weight:700;margin-right:8px;vertical-align:2px}
-.sum{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;margin-top:20px;padding:16px;background:var(--lab-panel);border-radius:6px;text-align:center}
+.sum{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;margin-top:20px;padding:16px;background:var(--lab-panel);border-radius:12px;text-align:center}
 .sum b{display:block;font-family:var(--display);font-size:2.1rem;line-height:1}
 .sum span{display:block;font-size:.8rem;color:var(--lab-muted);margin-top:4px}
 .sum i{font-style:normal;font-family:var(--display);font-size:1.8rem;color:var(--lab-muted)}
 .sum .g b{color:var(--lab-spike)} .sum .bt b{color:var(--lab-credit)}
 .capopts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
-.copt{background:transparent;color:var(--lab-ink);border:1px solid var(--lab-rule);border-radius:6px;padding:12px 10px;text-align:center}
+.copt{background:transparent;color:var(--lab-ink);border:1px solid var(--lab-rule);border-radius:12px;padding:12px 10px;text-align:center}
 .copt small{display:block;color:var(--lab-muted);font-size:.8rem;font-weight:500}
 .copt b{display:block;font-family:var(--display);font-size:2rem;line-height:1.05}
 .copt[aria-pressed="true"]{border:2px solid var(--lab-cap);background:var(--lab-panel)}
 .copt[aria-pressed="true"] b{color:var(--lab-cap)}
 .feerow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:.85rem;color:var(--lab-muted)}
 .feerow input{width:80px;background:var(--lab-panel);color:var(--lab-ink);border:1px solid var(--lab-rule);border-radius:4px;padding:5px 7px}
-.calcbtn{align-self:center;flex:none;background:var(--ink);color:var(--paper);border:0;border-radius:4px;padding:7px 12px;font-size:.88rem;font-weight:600;margin-left:auto}
+.calcbtn{align-self:center;flex:none;background:var(--pink);color:var(--on-pink);border:0;border-radius:99px;padding:7px 12px;font-size:.88rem;font-weight:600;margin-left:auto}
 .known{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 4px}
-.known input,.capin{width:96px;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:10px;font-weight:600}
+.known input,.capin{width:96px;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:12px;padding:10px;font-weight:600}
 .warn{color:var(--spike);font-weight:600;font-size:.95rem}
 
 .elig{margin-top:22px;padding:16px 18px;border:1px solid var(--rule);border-left:6px solid var(--spike);background:var(--surface);border-radius:4px}
@@ -153,7 +153,7 @@ svg.ic{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;str
 .intro{padding:34px 0 16px}
 .intro h1{font-size:clamp(2.2rem,6vw,3.2rem);line-height:1}
 .intro p{color:var(--muted);margin-top:8px}
-.search{width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:12px;margin-bottom:10px}
+.search{width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:12px;padding:12px;margin-bottom:10px}
 .obj{border-top:1px solid var(--rule)}
 .obj:last-child{border-bottom:1px solid var(--rule)}
 .obj summary{cursor:pointer;padding:14px 0;font-family:var(--display);font-size:1.3rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
@@ -175,13 +175,13 @@ svg.ic{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;str
 
 .pglink{text-decoration:none;background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .pglink+.calcbtn{margin-left:6px}
-.seg2{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin:4px 0 6px}
+.seg2{display:inline-flex;border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:4px 0 6px}
 .seg2 button{background:transparent;border:0;padding:9px 14px;font-weight:600;color:var(--ink)}
-.seg2 button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg2 button[aria-pressed="true"]{background:var(--pink);color:var(--on-pink)}
 .req{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
 .req span small{display:block;color:var(--muted);font-size:.86rem;margin-top:2px}
 .yn{display:flex;gap:4px}
-.yn button{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:8px 12px;font-weight:600;color:var(--ink);min-width:52px}
+.yn button{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:8px 12px;font-weight:600;color:var(--ink);min-width:52px}
 .yn button.y[aria-pressed="true"]{background:var(--credit);color:#fff;border-color:transparent}
 .yn button.n[aria-pressed="true"]{background:var(--spike);color:#fff;border-color:transparent}
 .eres{margin-top:12px;font-weight:600}
@@ -220,12 +220,12 @@ footer{padding:24px 0 44px;color:var(--muted);font-size:.86rem}
 .lab2 h2{font-size:clamp(1.9rem,5vw,2.6rem);line-height:1}
 .lt2{color:var(--lab-muted);margin:6px 0 14px}
 .dayctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
-.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--lab-rule);border-radius:6px;overflow:hidden}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--lab-rule);border-radius:12px;overflow:hidden}
 .seg button{background:transparent;color:var(--lab-ink);border:0;padding:10px 14px;font-weight:600}
 .seg button+button{border-left:1px solid var(--lab-rule)}
 .seg button[aria-pressed="true"]{background:var(--lab-ink);color:var(--lab-bg)}
 .times{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.times button{background:transparent;color:var(--lab-ink);border:1px solid var(--lab-rule);border-radius:6px;padding:8px 4px;font-weight:600;line-height:1.15}
+.times button{background:transparent;color:var(--lab-ink);border:1px solid var(--lab-rule);border-radius:12px;padding:8px 4px;font-weight:600;line-height:1.15}
 .times button small{display:block;font-weight:500;color:var(--lab-muted);font-size:.76rem}
 .times button[aria-pressed="true"]{background:var(--lab-cap);color:var(--lab-bg);border-color:var(--lab-cap)}
 .times button[aria-pressed="true"] small{color:var(--lab-bg)}
@@ -247,14 +247,14 @@ svg.day{width:100%;height:auto;display:block;margin-top:12px;background:var(--la
 .dstats b{font-family:var(--display);font-size:clamp(1.4rem,3.6vw,2.1rem);line-height:1.05}
 .dmsg{font-size:1.12rem;margin:12px 0 10px;min-height:3.2em}
 .capctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;color:var(--lab-muted);font-size:.92rem}
-.lab2 .chip{background:transparent;color:var(--lab-ink);border:1px solid var(--lab-rule);border-radius:6px;padding:7px 12px;font-weight:600}
+.lab2 .chip{background:transparent;color:var(--lab-ink);border:1px solid var(--lab-rule);border-radius:12px;padding:7px 12px;font-weight:600}
 .lab2 .chip[aria-pressed="true"]{background:var(--lab-cap);color:var(--lab-bg);border-color:var(--lab-cap)}
 .dpart{font-size:.95rem;color:var(--lab-muted);border-left:4px solid var(--lab-cap);padding:4px 0 4px 12px;margin:6px 0 0}
 .dpart b{color:var(--lab-ink)}
 .sec2{padding:28px 0 6px}
 .sec2 h2{font-size:clamp(1.9rem,5vw,2.4rem);line-height:1;margin-bottom:6px}
 .myths{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.myth{background:var(--surface);border:1px solid var(--rule);border-left:6px solid var(--spike);border-radius:6px;padding:14px 16px;text-align:left;color:var(--ink);font-size:1rem;line-height:1.4;min-height:96px}
+.myth{background:var(--surface);border:1px solid var(--rule);border-left:6px solid var(--spike);border-radius:12px;padding:14px 16px;text-align:left;color:var(--ink);font-size:1rem;line-height:1.4;min-height:96px}
 .myth small{display:block;font-weight:700;font-size:.78rem;color:var(--spike);margin-bottom:4px;letter-spacing:.04em}
 .myth.on{border-left-color:var(--credit)}
 .myth.on small{color:var(--credit)}
@@ -263,7 +263,7 @@ svg.day{width:100%;height:auto;display:block;margin-top:12px;background:var(--la
 .qq{padding:12px 0;border-top:1px solid var(--rule)}
 .qq h3{font-family:var(--body);font-size:1.02rem;font-weight:600;margin-bottom:8px}
 .qopts{display:flex;flex-wrap:wrap;gap:8px}
-.qopt{background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:9px 13px;font-weight:500;text-align:left}
+.qopt{background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:12px;padding:9px 13px;font-weight:500;text-align:left}
 .qopt.right{background:var(--credit);color:#fff;border-color:transparent}
 .qopt.wrong{background:var(--spike);color:#fff;border-color:transparent}
 .qfb{font-size:.94rem;margin:8px 0 0;color:var(--muted)}
@@ -284,7 +284,7 @@ svg.day{width:100%;height:auto;display:block;margin-top:12px;background:var(--la
 .grp:first-child{margin-top:0}
 .side .tab,.sbtn{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;border:0;border-left:4px solid transparent;border-radius:0 6px 6px 0;padding:10px 12px;font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--muted);line-height:1.1;text-decoration:none}
 .side .tab:hover,.sbtn:hover{color:var(--ink);background:var(--surface)}
-.side .tab[aria-current="page"]{color:var(--ink);border-left-color:var(--ink);background:var(--surface)}
+.side .tab[aria-current="page"]{color:var(--ink);border-left-color:var(--pink);background:var(--surface)}
 .side .tab.main{font-size:1.45rem;color:var(--ink)}
 .sbtn .ext{font-family:var(--body);font-size:.8rem;margin-left:auto}
 main{min-width:0;padding-top:8px}
@@ -299,7 +299,7 @@ main{min-width:0;padding-top:8px}
 .chat-log{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
 .msg{max-width:94%;font-size:.95rem;line-height:1.45}
 .msg p{margin:0}
-.msg.me{align-self:flex-end;background:var(--ink);color:var(--paper);padding:9px 12px;border-radius:12px 12px 2px 12px;white-space:pre-wrap}
+.msg.me{align-self:flex-end;background:var(--pink-soft);color:var(--ink);padding:9px 12px;border-radius:12px 12px 2px 12px;white-space:pre-wrap}
 .msg.bot{align-self:flex-start;background:var(--paper);border:1px solid var(--rule);padding:11px 13px;border-radius:12px 12px 12px 2px}
 .msg.bot .say{margin:8px 0 0;font-size:1rem}
 .msg.bot small{display:block;color:var(--muted);font-size:.78rem;margin-top:6px}
@@ -312,7 +312,7 @@ main{min-width:0;padding-top:8px}
 .chat-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:end;padding:10px 12px;border-top:1px solid var(--rule);background:var(--surface)}
 .chat-in textarea{width:100%;resize:none;min-height:44px;max-height:140px;border:1px solid var(--rule);border-radius:8px;padding:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:16px;line-height:1.35}
 .chat-in button{height:44px;border-radius:8px;border:0;font-weight:600;padding:0 14px}
-#send{background:var(--ink);color:var(--paper)}
+#send{background:var(--pink);color:var(--on-pink)}
 #mic{background:var(--paper);border:1px solid var(--rule);color:var(--ink);width:44px;padding:0;display:flex;align-items:center;justify-content:center}
 #mic[hidden]{display:none}
 #mic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
@@ -325,7 +325,7 @@ main{min-width:0;padding-top:8px}
   .chat{position:fixed;right:12px;bottom:12px;top:auto;width:min(400px,calc(100vw - 24px));height:min(640px,calc(100vh - 90px));border:1px solid var(--rule);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.25);z-index:50;overflow:hidden}
   .chat:not(.open){display:none}
   .chat-x{display:block}
-  .chat-fab{display:flex;align-items:center;gap:8px;position:fixed;right:16px;bottom:16px;z-index:49;background:var(--ink);color:var(--paper);border:0;border-radius:99px;padding:13px 18px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .chat-fab{display:flex;align-items:center;gap:8px;position:fixed;right:16px;bottom:16px;z-index:49;background:var(--pink);color:var(--on-pink);border:0;border-radius:99px;padding:13px 18px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25)}
   .chat.open~.chat-fab{display:none}
   main{padding-bottom:70px}
 }
@@ -336,13 +336,13 @@ main{min-width:0;padding-top:8px}
   .grp{display:none}
   .side .tab,.sbtn{width:auto;flex:none;border-left:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 10px;font-size:1.05rem;white-space:nowrap}
   .side .tab.main{font-size:1.05rem}
-  .side .tab[aria-current="page"]{border-bottom-color:var(--ink);background:transparent}
+  .side .tab[aria-current="page"]{border-bottom-color:var(--pink);background:transparent}
   .brand small{display:none}
 }
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .fchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
 .fchips button{background:var(--surface);border:1px solid var(--rule);border-radius:99px;padding:6px 12px;font-size:.88rem;font-weight:600;color:var(--ink)}
-.fchips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fchips button[aria-pressed="true"]{background:var(--pink);color:var(--on-pink);border-color:var(--pink)}
 .fgh{font-size:1.5rem;margin:22px 0 4px;color:var(--muted)}
 .chk{display:inline-block;font-family:var(--body);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--cap);color:var(--paper);border-radius:4px;padding:2px 6px;margin-left:8px;vertical-align:3px;line-height:1.3}
 .obj summary .chk{margin-left:auto}
@@ -354,6 +354,50 @@ main{min-width:0;padding-top:8px}
 .caprange label small{font-weight:400;color:var(--lab-muted)}
 .caprange input{width:100%;height:32px;accent-color:var(--lab-credit);margin:4px 0 0}
 .caprange .tip{margin:2px 0 0}
+.capctl[hidden]{display:none}
+.dspecs{display:grid;grid-template-columns:1fr 2fr;gap:10px 18px;align-items:start;margin:0 0 14px;padding:12px 14px;border:1px solid var(--lab-rule);border-radius:12px;color:var(--lab-ink)}
+.dspecs2{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;transition:opacity .2s}
+.dspecs label{display:block;font-weight:600;font-size:.92rem}
+.dspecs label span{display:flex;justify-content:space-between;gap:8px}
+.dspecs input{width:100%;height:30px;accent-color:var(--lab-cap);margin:2px 0}
+.dspecs small{display:block;color:var(--lab-muted);font-weight:400;font-size:.8rem;line-height:1.3}
+.dsreset{background:transparent;border:1px solid var(--lab-rule);color:var(--lab-ink);border-radius:4px;padding:6px 10px;font-size:.82rem;justify-self:start}
+.dsum{grid-column:2/-1;margin:0;color:var(--lab-muted);font-size:.88rem;align-self:center}
+@media (max-width:640px){.dspecs,.dspecs2{grid-template-columns:1fr}.dsum{grid-column:auto}}
+.spkbox{margin-top:22px;padding-top:16px;border-top:1px solid var(--lab-rule)}
+.spkw{overflow-x:auto;margin-top:10px}
+.spkt{width:100%;border-collapse:collapse;font-size:.92rem;min-width:30em}
+.spkt th{text-align:left;font-weight:600;color:var(--lab-muted);font-size:.8rem;padding:6px 8px;border-bottom:1px solid var(--lab-rule)}
+.spkt td{padding:8px;border-bottom:1px solid var(--lab-rule)}
+.spkt td.ok{color:var(--lab-credit);font-weight:700;white-space:nowrap}
+.spkt td.bad{color:var(--lab-spike);font-weight:700;white-space:nowrap}
+.prloud{display:flex;gap:8px;align-items:center;font-size:.95rem;color:var(--muted);margin:8px 0 4px}
+.prloud input{width:18px;height:18px;accent-color:var(--pink)}
+.prbar{display:flex;justify-content:space-between;gap:12px;font-weight:600;color:var(--muted);font-size:.92rem;margin:14px 0 8px}
+.prbar #prScore{color:var(--ink)}
+.prcust{display:flex;gap:12px;align-items:flex-start;margin:6px 0 16px}
+.pravt{flex:none;width:44px;height:44px;border-radius:50%;background:var(--pink-soft);color:var(--spike);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:1.1rem}
+.prbub{background:var(--surface);border:1px solid var(--rule);border-radius:4px 18px 18px 18px;padding:12px 16px;font-size:1.15rem;font-weight:500;line-height:1.4}
+.prbub small{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:2px}
+.propts{display:grid;gap:8px}
+.propt{background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-left:5px solid var(--rule);border-radius:12px;padding:12px 14px;text-align:left;font-size:.98rem;line-height:1.45}
+.propt:hover:not([disabled]){border-left-color:var(--pink)}
+.propt[disabled]{cursor:default}
+.propt.right{border-color:var(--credit);border-left-color:var(--credit);background:var(--surface)}
+.propt.wrong{border-color:var(--spike);border-left-color:var(--spike)}
+.propt.dim{opacity:.55}
+.propt b.tag{display:block;font-size:.78rem;margin-bottom:2px}
+.propt.right b.tag{color:var(--credit)}
+.propt.wrong b.tag{color:var(--spike)}
+.prfb{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--pink-soft);color:var(--ink)}
+.prfb p{margin:0 0 6px}
+.prfb p:last-child{margin:0}
+.prrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.prghost{background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:99px;padding:12px 18px;font-weight:600}
+.prmiss{margin:14px 0 0;padding:0;list-style:none}
+.prmiss li{padding:12px 0;border-top:1px solid var(--rule)}
+.prmiss li b{display:block;margin-bottom:4px}
+.prbig{font-family:var(--display);font-size:clamp(2rem,6vw,2.8rem);font-weight:700;line-height:1;margin:6px 0 8px}
 </style>
 </head>
 <body>
@@ -372,6 +416,7 @@ main{min-width:0;padding-top:8px}
   <button class="tab" id="t-start" aria-controls="p-start">WholeSave basics</button>
   <button class="tab" id="t-faq" aria-controls="p-faq">Customer FAQ</button>
   <button class="tab" id="t-know" aria-controls="p-know">Cheat sheet</button>
+  <button class="tab" id="t-prac" aria-controls="p-prac">Practice mode</button>
 </nav>
 <main>
 <section class="panel" id="p-start" aria-labelledby="t-start" hidden>
@@ -395,6 +440,15 @@ main{min-width:0;padding-top:8px}
       <div class="dayctl">
         <button type="button" class="btn go" id="dPlay">▶ Play the day</button>
         <div class="seg" role="group" aria-label="Home setup"><button type="button" data-home="bat" aria-pressed="true">Solar + battery</button><button type="button" data-home="nobat" aria-pressed="false">Solar, no battery</button></div>
+      </div>
+      <div class="dspecs" id="dSpecs">
+        <label><span>Solar system <b id="vdsSol"></b></span><input type="range" id="dsSol" min="0" max="20" step="0.5"><small>Panel size. On a good day it makes about 80% of this at midday.</small></label>
+        <div id="dsBatRow" class="dspecs2">
+        <label><span>Battery storage <b id="vdsKwh"></b></span><input type="range" id="dsKwh" min="5" max="50" step="0.5"><small>kWh: how <b>long</b> it lasts.</small></label>
+        <label><span>Battery output (inverter) <b id="vdsInv"></b></span><input type="range" id="dsInv" min="1" max="15" step="0.5"><small>kW: how <b>much</b> it can give at once.</small></label>
+        </div>
+        <button type="button" class="dsreset" id="dsReset">Reset to 10 kW, 30 kWh, 8 kW</button>
+        <p class="dsum" id="dSum"></p>
       </div>
       <div class="times" id="dTimes" role="group" aria-label="Time of day"></div>
       <svg class="day" id="daySvg" viewBox="0 0 720 330" role="img" aria-label="Power flow through the day"></svg>
@@ -467,7 +521,7 @@ main{min-width:0;padding-top:8px}
       <p class="say">Wholesale prices change every five minutes as supply and demand change. They can fall to minus $1 per kilowatt-hour or rise above $20. When the price goes below zero, you get a credit for all the electricity you use in that five-minute block. Your fixed charges still apply. Depending on when and how much electricity you use, WholeSave could cost you less or more than a fixed-price plan.</p></div>
       <div class="feat"><h3>Then: how they stay in control</h3>
       <p class="say">Your battery is your main protection. The cap covers what it can't: if it runs flat, or the house pulls more than it can supply. In the GloBird app you can set price alerts, and once your battery is linked, set rules to charge it when prices are low and use it when prices are high.</p>
-      <p class="tip"><b>Tip:</b> customers who hear the risk from you are far less likely to call back upset. Want to see the $2 example move? Open the <a href="https://claude.ai/artifact/7CTSPKrvHCRsGdLMK8tpS7" target="_blank" rel="noopener">playground</a>.</p></div>
+      <p class="tip"><b>Tip:</b> customers who hear the risk from you are far less likely to call back upset. Want to see the $2 example move? Open the <a href="playground.html" target="_blank" rel="noopener">playground</a>.</p></div>
     </div>
 
     <div class="step" data-step="2" hidden>
@@ -532,6 +586,14 @@ main{min-width:0;padding-top:8px}
           <button type="button" class="btn go" id="useSug">Use this cap</button>
         </div>
         <p class="say" id="sugSay"></p>
+        <div class="spkbox">
+          <h3><span class="lettr">D</span>What would a spike cost?</h3>
+          <p class="tip" style="margin-top:0">Prices are set for each five-minute block. A spike that only lasts 2 minutes still prices the whole 5 minutes, so short spikes round up to the next 5 minutes.</p>
+          <div class="chips" id="spkP" role="group" aria-label="Spike price"></div>
+          <div class="spkw"><table class="spkt" id="spkT"></table></div>
+          <p class="tip" id="spkNote"></p>
+          <p class="say" id="spkSay"></p>
+        </div>
       </div>
     </div>
 
@@ -599,6 +661,19 @@ main{min-width:0;padding-top:8px}
     <div class="card"><h3>Changing the cap</h3><p>Before any cap period, usually quarterly. Raise a Change Price Plan activity.</p></div>
   </div>
 </section>
+
+<section class="panel" id="p-prac" aria-labelledby="t-prac" hidden>
+  <div class="wrap">
+    <div class="intro">
+      <h1>Practice mode</h1>
+      <p>A pretend customer asks a question. Pick what you'd say. Ten customers a round, and you'll see the ones you missed at the end.</p>
+    </div>
+    <div class="fchips" id="prTopics" role="group" aria-label="Practice topics"></div>
+    <label class="prloud"><input type="checkbox" id="prLoud"> Answer out loud first, then show the choices</label>
+    <div class="prbar"><span id="prProg"></span><span id="prScore" aria-live="polite"></span></div>
+    <div id="prCard"></div>
+  </div>
+</section>
 <footer><div class="wrap">Guide for agents. Checked against GloBird's WholeSave page and FAQ and the AEMC 2026-27 market price cap ($23,200/MWh from 1 July 2026). The 0.1 kW default and quarterly changes come from internal material; the $0.374 cap fee (inc GST) comes from one NSW rate card. Rates differ by state, so always use the customer's quote. Appliance figures are typical. Confirm current GloBird WholeSave terms before quoting.</div></footer>
 </main>
 <aside class="chat" id="chat" aria-label="AI helper">
@@ -626,7 +701,7 @@ main{min-width:0;padding-top:8px}
   var FEE=0.374;
   function kw(v){ return (v%1?v.toFixed(1):v.toFixed(0))+' kW'; }
 
-  var tabs=[$('t-start'),$('t-call'),$('t-faq'),$('t-know')], panels=[$('p-start'),$('p-call'),$('p-faq'),$('p-know')];
+  var tabs=[$('t-start'),$('t-call'),$('t-faq'),$('t-know'),$('t-prac')], panels=[$('p-start'),$('p-call'),$('p-faq'),$('p-know'),$('p-prac')];
   function showTab(i){ tabs.forEach(function(t,k){ if(k===i) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current'); panels[k].hidden=k!==i; }); try{ localStorage.setItem('wsTab2',i); }catch(e){} window.scrollTo(0,0); }
   tabs.forEach(function(t,i){ t.addEventListener('click',function(){ showTab(i); }); });
 
@@ -744,10 +819,25 @@ main{min-width:0;padding-top:8px}
     $('sugOut').textContent=kw(sug);
     $('capR').value=sug; $('vCapR').textContent=kw(sug); var k5=sug/12; $('hCapR').textContent='Covers '+k5.toFixed(k5<0.01?3:2)+' kWh in every five minutes ('+r1(sug)+' ÷ 12) · about '+money(sug*FEE)+' a day';
     var cover=sug>=grid-1e-9;
+    renderSpk(grid,load,sug);
     $('sugSay').textContent=grid<=0.1&&sug<=0.1
       ?'Your battery should carry what you\'d have running, so the standard 0.1 kW cap is enough. That\'s only about '+money(0.1*FEE)+' a day.'
       :'With a '+kw(sug)+' cap, during a spike the power you take from the grid up to '+kw(sug)+' is charged no more than $1 a kWh. '+(cover?'That covers everything you\'d have running. ':'Anything above that pays the live price, so you\'d switch some things off. ')+'It costs about '+money(sug*FEE)+' a day.';
   }
+  /* spike length examples */
+  var SPK={p:20}, SPKL=[2,5,10,30,60];
+  function cash(v){ return v<0.995?Math.round(v*100)+'c':'$'+v.toFixed(2); }
+  function renderSpk(grid,load,cap){
+    $('spkP').innerHTML=[17.5,20,23.2].map(function(v){ return '<button type="button" class="chip" data-sp="'+v+'" aria-pressed="'+(SPK.p===v)+'">$'+v.toFixed(2)+' a kWh</button>'; }).join('');
+    var g=grid>0.05?grid:load, flat=grid<=0.05, P=SPK.p, cv=Math.min(g,cap), ov=Math.max(0,g-cap);
+    $('spkT').innerHTML='<tr><th>Spike lasts</th><th>Priced as</th><th>Grid power used</th><th>With your '+kw(cap)+' cap</th><th>No cap</th></tr>'+SPKL.map(function(m){
+      var n=Math.ceil(m/5), h=n*5/60, with_=h*(cv*1+ov*P), none=h*g*P;
+      return '<tr><td>'+(m<60?m+' min':'1 hour')+'</td><td>'+n+' block'+(n>1?'s':'')+' ('+n*5+' min)</td><td>'+(g*h).toFixed(2)+' kWh</td><td class="ok">'+cash(with_)+'</td><td class="bad">'+cash(none)+'</td></tr>'; }).join('');
+    $('spkNote').textContent=(flat?'The battery covers this home, so these figures assume it has run flat and the whole '+kw(r1(g))+' comes from the grid. ':'Based on '+kw(r1(g))+' from the grid, which is what\'s running minus what the battery covers. ')+'Grid power up to the cap pays $1 a kWh. The rest pays the spike price.';
+    var h30=0.5, w30=h30*(cv+ov*P), n30=h30*g*P;
+    $('spkSay').textContent='If prices spiked to $'+P.toFixed(2)+' for half an hour while your home pulled '+kw(r1(g))+' from the grid, your '+kw(cap)+' cap would keep that to about '+cash(w30)+'. Without a cap it would be about '+cash(n30)+'. Prices are set every five minutes, so even a two-minute spike is charged for the full five minutes.';
+  }
+  $('spkP').addEventListener('click',function(e){ var b=e.target.closest('[data-sp]'); if(!b) return; SPK.p=+b.dataset.sp; renderCap(); });
   $('invChips').addEventListener('click',function(e){ var b=e.target.closest('[data-inv]'); if(!b) return; C.inv=+b.dataset.inv; renderCap(); });
   $('loads').addEventListener('click',function(e){
     var b=e.target.closest('[data-l]'); if(!b) return; var l=LOADS.filter(function(x){ return x.id===b.dataset.l; })[0];
@@ -913,26 +1003,58 @@ main{min-width:0;padding-top:8px}
   });
 
     /* ---------- START HERE: day on WholeSave ---------- */
-  var SC=[
-    {t:'7am',l:'Morning',price:0.15,sun:0.3,solar:1,house:1.5,pct:45,
-      b:{sh:1,bh:0.5},n:{sh:1,gh:0.5},
-      mb:'Early sun and the battery run the home. Almost nothing comes from the grid.',
-      mn:'Early sun covers part of the home. The rest comes from the grid at 15c, a normal price.'},
-    {t:'12pm',l:'Midday',price:-0.08,sun:1,solar:5,house:1,pct:70,
-      b:{sh:1,sb:4,gb:3},n:{sh:1,hx:4},
-      mb:'Sunny, lots of solar on the grid, so the price goes negative. With a price rule in the GloBird app, the battery charges from solar and the grid, and the customer is paid to take that grid power.',
-      mn:'Solar covers the home and the extra goes out to the grid while prices are negative. This is the time to run the dishwasher, washing machine or pool pump, so the home uses that solar instead of exporting it.'},
-    {t:'3pm',l:'Afternoon',price:0.05,sun:0.7,solar:4,house:1,pct:100,
-      b:{sh:4,hx:3},n:{sh:4,hx:3},
-      mb:'The battery is full. Solar runs the home and the extra is exported, paid on the terms in the quote.',
-      mn:'Solar runs the home and the extra is exported, paid on the terms in the quote.'},
-    {t:'6pm',l:'Price spike',price:18,sun:0,solar:0,house:7,pct:85,spike:true,
-      b:{bh:5,gh:2},n:{gh:7}},
-    {t:'10pm',l:'Night',price:0.25,sun:0,solar:0,house:1.5,pct:55,
-      b:{bh:1.5},n:{gh:1.5},
-      mb:'The battery runs the home overnight. The grid is barely touched.',
-      mn:'No sun and no battery, so the whole home runs from the grid at the live price.'}
-  ];
+  /* hour-by-hour model: home usage averages by time of day (kW), prices for a cold day with an evening spike */
+  var HR={
+    house:[0.5,0.5,0.5,0.5,0.5,0.5,1.0,1.5,1.2,0.8,0.8,0.8,1.0,1.0,1.0,1.0,1.5,3.5,7.0,3.0,2.0,1.8,1.5,0.8],
+    price:[0.12,0.12,0.12,0.12,0.12,0.12,0.14,0.15,0.12,0.04,-0.05,-0.08,-0.08,-0.06,0.02,0.05,0.25,1.2,18,0.9,0.35,0.3,0.25,0.18]
+  };
+  var SC=[{h:7,t:'7am',l:'Morning'},{h:12,t:'12pm',l:'Midday'},{h:15,t:'3pm',l:'Afternoon'},{h:18,t:'6pm',l:'Price spike',spike:true},{h:22,t:'10pm',l:'Night'}];
+  var DS0={sol:10,kwh:30,inv:8}, DS={sol:10,kwh:30,inv:8};
+  function sunF(h){ return h<=6||h>=18?0:Math.pow(Math.sin(Math.PI*(h-6)/12),1.3); }
+  function hourFlows(h,soc,bat){
+    var sol=DS.sol*0.8*sunF(h), house=HR.house[h], p=HR.price[h], cap=DS.kwh, inv=DS.inv;
+    var sh=Math.min(sol,house), sur=sol-sh, def=house-sh, o={sh:sh,sb:0,hx:0,bh:0,gh:0,gb:0,sol:sol,house:house,price:p};
+    if(bat){
+      var room=cap-soc, avail=Math.max(0,soc-cap*0.1);
+      o.sb=Math.min(sur,inv,room); o.hx=sur-o.sb;
+      if(p<=0){ o.gh=def; o.gb=Math.max(0,Math.min(inv-o.sb,room-o.sb)); }
+      else { o.bh=Math.min(def,inv,avail); o.gh=def-o.bh; }
+    } else { o.hx=sur; o.gh=def; }
+    return o;
+  }
+  function daySim(bat){
+    var soc=DS.kwh*0.5, out=[];
+    for(var pass=0;pass<2;pass++){ out=[]; for(var h=0;h<24;h++){ var o=hourFlows(h,soc,bat); o.soc=soc; out.push(o); soc=Math.min(DS.kwh,Math.max(0,soc+o.sb+o.gb-o.bh)); } }
+    return out;
+  }
+  function dcur(){
+    var sn=SC[D.i], o=daySim(D.bat)[sn.h], fl0={sh:r1(o.sh),sb:r1(o.sb),gb:r1(o.gb),bh:r1(o.bh),gh:r1(o.gh),hx:r1(o.hx)};
+    return {t:sn.t,l:sn.l,spike:sn.spike,price:o.price,sun:sunF(sn.h),solar:r1(o.sol),house:r1(o.house),pct:Math.round(o.soc/DS.kwh*100),b:fl0,n:fl0};
+  }
+  function fl(s){ return D.bat?s.b:s.n; }
+  function dmsg(s,f){
+    var p=money2(s.price), a=[];
+    a.push(s.solar?'Solar is making '+s.solar+' kW and the home is using '+s.house+' kW.':'No sun, and the home is using '+s.house+' kW.');
+    if(D.bat){
+      if(f.sb) a.push('Spare solar charges the battery ('+f.sb+' kW).');
+      if(f.gb) a.push('The price is '+p+', below zero, so a price rule in the GloBird app charges the battery from the grid too ('+f.gb+' kW), and the customer is paid to take it.');
+      if(f.bh) a.push('The battery gives the home '+f.bh+' kW.');
+      if(!f.sb&&!f.gb&&!f.bh&&s.pct>=99) a.push('The battery is full.');
+    }
+    if(f.gh) a.push(f.gh+' kW comes from the grid at '+p+(s.price<=0?', and the customer is paid for it.':(D.bat&&s.pct<=11?', because the battery is down to its reserve.':'.')));
+    if(f.hx) a.push(f.hx+' kW goes out to the grid'+(s.price<0?' while prices are negative. A good time to run the dishwasher or washing machine instead.':', paid on the terms in the quote.'));
+    if(!f.gh&&!f.gb&&!f.hx) a.push('The grid is barely touched.');
+    return a.join(' ');
+  }
+  function daySum(){
+    var sim=daySim(D.bat), use=0, sol=0, grid=0, exp=0; sim.forEach(function(o){ use+=o.house; sol+=o.sol; grid+=o.gh+o.gb; exp+=o.hx; });
+    return 'This day: the home uses '+Math.round(use)+' kWh, solar makes '+Math.round(sol)+' kWh, '+Math.round(grid)+' kWh comes from the grid and '+Math.round(exp)+' kWh is exported.';
+  }
+  function renderSpecs(){
+    [['dsSol','sol',' kW'],['dsKwh','kwh',' kWh'],['dsInv','inv',' kW']].forEach(function(x){ $(x[0]).value=DS[x[1]]; $('v'+x[0]).textContent=DS[x[1]]+x[2]; });
+    $('dSpecs').hidden=!D.bat&&false; $('dsBatRow').style.opacity=D.bat?1:0.45;
+    $('dSum').textContent=daySum();
+  }
   var D={i:0,bat:true,cap:2,sel:null,timer:null};
   var DCAPS=[0.1,2,5];
   var PARTS={
@@ -941,8 +1063,6 @@ main{min-width:0;padding-top:8px}
     house:'<b>The home</b> uses power all the time. Big things like ducted air, ovens and heaters can pull more than the battery can give at once.',
     grid:'<b>The grid</b> fills any gap at the live price, which changes every five minutes. In a spike, the cap protects grid power up to the cap at $1 a kWh.'
   };
-  function dcur(){ return SC[D.i]; }
-  function fl(s){ return D.bat?s.b:s.n; }
   function wire2(d,kw,col){ var s='<path class="wire" d="'+d+'"/>'; if(kw>0.05) s+='<path class="flow" d="'+d+'" style="stroke:'+col+';stroke-width:'+(2.5+kw*1.1)+'px"/>'; return s; }
   function money2(v){ return (v<0?'-':'')+(Math.abs(v)<1?Math.round(Math.abs(v)*100)+'c':'$'+Math.abs(v).toFixed(2)); }
   function renderDay(){
@@ -994,19 +1114,22 @@ main{min-width:0;padding-top:8px}
       var prot2=Math.min(D.cap,gIn), exp=Math.max(0,gIn-D.cap);
       var hr=0.5, cost=prot2*hr*1+exp*hr*s.price, nocap=gIn*hr*s.price;
       stats[3]=['From grid',gIn+' kW','var(--lab-spike)'];
-      msg=(D.bat?'Prices jump to $18 a kWh. The battery gives all it can, 5 kW in this example, but the home wants 7 kW, so 2 kW comes from the grid. ':'Prices jump to $18 a kWh and the whole home, 7 kW, runs from the grid. ')
-        +(exp<=0?'The '+D.cap+' kW cap covers all of it at $1 a kWh. ':'The '+D.cap+' kW cap protects '+prot2+' kW at $1. The other '+r1(exp)+' kW pays $18. ')
-        +'A half-hour spike costs about '+money2(cost)+(cost<nocap?' instead of '+money2(nocap)+' with no cap.':'.');
+      msg=(D.bat?'Prices jump to $18 a kWh and the home wants '+s.house+' kW. '+(gIn<=0.05?'The battery covers all of it, so nothing comes from the grid. ':'The battery gives '+f.bh+' kW'+(f.bh>=DS.inv-0.05?', its output limit,':(s.pct<=11?', all it has left,':''))+' so '+gIn+' kW comes from the grid. '):'Prices jump to $18 a kWh and the whole home, '+s.house+' kW, runs from the grid. ')
+        +(gIn<=0.05?'The cap isn\'t needed this time. It\'s there for when the battery runs low or the home pulls more than the battery can give.':(exp<=0?'The '+D.cap+' kW cap covers all of it at $1 a kWh. ':'The '+D.cap+' kW cap protects '+prot2+' kW at $1. The other '+r1(exp)+' kW pays $18. ')
+        +'A half-hour spike costs about '+money2(cost)+(cost<nocap?' instead of '+money2(nocap)+' with no cap.':'.'));
       $('dCaps').innerHTML=DCAPS.map(function(c){ return '<button type="button" class="chip" data-dcap="'+c+'" aria-pressed="'+(c===D.cap)+'">'+c+' kW</button>'; }).join('');
-    } else msg=D.bat?s.mb:s.mn;
+    } else msg=dmsg(s,f);
     $('dStats').innerHTML=stats.map(function(x){ return '<div><span>'+x[0]+'</span><b style="color:'+x[2]+'">'+x[1]+'</b></div>'; }).join('');
     $('dMsg').textContent=msg;
+    renderSpecs();
     $('dPart').innerHTML=D.sel?PARTS[D.sel]:'Tap the solar panels, battery, home or grid to learn what each one does.';
   }
   function stopPlay(){ if(D.timer){ clearInterval(D.timer); D.timer=null; $('dPlay').textContent='▶ Play the day'; } }
   $('dTimes').addEventListener('click',function(e){ var b=e.target.closest('[data-di]'); if(!b) return; stopPlay(); D.i=+b.dataset.di; renderDay(); });
   document.querySelectorAll('[data-home]').forEach(function(b){ b.addEventListener('click',function(){ D.bat=b.dataset.home==='bat'; renderDay(); }); });
   $('daySvg').addEventListener('click',function(e){ var h=e.target.closest('[data-part]'); if(!h) return; D.sel=h.dataset.part; renderDay(); });
+  ['dsSol','dsKwh','dsInv'].forEach(function(id){ $(id).addEventListener('input',function(e){ DS[{dsSol:'sol',dsKwh:'kwh',dsInv:'inv'}[id]]=+e.target.value; renderDay(); }); });
+  $('dsReset').addEventListener('click',function(){ DS.sol=DS0.sol; DS.kwh=DS0.kwh; DS.inv=DS0.inv; renderDay(); });
   $('dCaps').addEventListener('click',function(e){ var b=e.target.closest('[data-dcap]'); if(!b) return; D.cap=+b.dataset.dcap; renderDay(); });
   $('dPlay').addEventListener('click',function(){
     if(D.timer){ stopPlay(); return; }
@@ -1188,8 +1311,75 @@ main{min-width:0;padding-top:8px}
     }).catch(function(){});
   }
 
+
+  /* practice mode: pretend customer, pick the right answer */
+  var PR={topic:'',round:[],i:0,right:0,picked:null,opts:[],miss:[],shown:false};
+  var PRN=['Sam, Geelong','Priya, Ballarat','Tom, Frankston','Mei, Box Hill','Jack, Bendigo','Aisha, Werribee','Leo, Mildura','Grace, Torquay','Raj, Dandenong','Kate, Warrnambool','Nick, Sunbury','Hana, Brunswick'];
+  var PRLEAD=['Quick question.','Sorry, before we go on.','My neighbour asked me this.','I read something online.','Hang on.','One thing I don\'t get.','',''];
+  function prPool(){
+    var a=FAQ.filter(function(f){ return !f.f; }).map(function(f){ return {g:f.g,q:f.q,s:f.s,n:f.n}; });
+    OBJ.forEach(function(o){ a.push({g:'Objections',q:o[0],s:o[1],n:'Objection handling, from the call guide.'}); });
+    return a;
+  }
+  function shuf(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function prStart(){
+    var pool=prPool(), mine=PR.topic?pool.filter(function(x){ return x.g===PR.topic; }):pool;
+    PR.round=shuf(mine).slice(0,10).map(function(x,k){ return {x:x,who:PRN[Math.floor(Math.random()*PRN.length)],lead:PRLEAD[Math.floor(Math.random()*PRLEAD.length)]}; });
+    PR.i=0; PR.right=0; PR.miss=[]; prDeal(); }
+  function prDeal(){
+    var cur=PR.round[PR.i]; if(!cur) return prRender();
+    var pool=prPool().filter(function(y){ return y.s!==cur.x.s; });
+    var same=shuf(pool.filter(function(y){ return y.g===cur.x.g; })), other=shuf(pool.filter(function(y){ return y.g!==cur.x.g; }));
+    d=same.slice(0,1); other.forEach(function(y){ if(d.length<2&&d.indexOf(y)<0) d.push(y); });
+    PR.opts=shuf([{s:cur.x.s,ok:true}].concat(d.map(function(y){ return {s:y.s,ok:false}; })));
+    PR.picked=null; PR.shown=!$('prLoud').checked; prRender();
+  }
+  function prTopics(){
+    var g=['','Objections'].concat(FAQG);
+    $('prTopics').innerHTML=g.map(function(x){ return '<button type="button" data-pg="'+esc(x)+'" aria-pressed="'+(PR.topic===x)+'">'+(x||'All topics')+'</button>'; }).join('');
+  }
+  function prRender(){
+    prTopics();
+    var n=PR.round.length, cur=PR.round[PR.i];
+    $('prProg').textContent=cur?'Customer '+(PR.i+1)+' of '+n:'Round done';
+    $('prScore').textContent=n?PR.right+' right so far':'';
+    if(!n){ $('prCard').innerHTML='<p class="tip">No questions in this topic yet. Pick another.</p>'; return; }
+    if(!cur){
+      var pc=Math.round(PR.right/n*100);
+      $('prCard').innerHTML='<div class="prbig">'+PR.right+' of '+n+'</div><p>'+(pc===100?'Perfect round. You\'re ready for the phones.':pc>=70?'Good round. Have a look at the ones you missed below.':'Worth another go. Read the answers you missed, then try again.')+'</p>'
+        +(PR.miss.length?'<h3 style="margin-top:14px">Ones to review</h3><ul class="prmiss">'+PR.miss.map(function(x){ return '<li><b>"'+esc(x.q)+'"</b><span class="say" style="display:block;margin:6px 0 0">'+esc(x.s)+'</span></li>'; }).join('')+'</ul>':'')
+        +'<div class="prrow"><button type="button" class="btn" data-pr="again">New round</button></div>';
+      return;
+    }
+    var h='<div class="prcust"><div class="pravt" aria-hidden="true">'+esc(cur.who.charAt(0))+'</div><div class="prbub"><small>'+esc(cur.who)+'</small>'+(cur.lead?esc(cur.lead)+' ':'')+esc(cur.x.q)+'</div></div>';
+    if(!PR.shown){
+      h+='<p class="tip">Say your answer out loud as if the customer is on the line, then check it.</p><div class="prrow"><button type="button" class="btn" data-pr="show">Show the choices</button></div>';
+    } else {
+      h+='<p class="tip" style="margin-bottom:8px">'+(PR.picked===null?'Which would you say?':'')+'</p><div class="propts">'+PR.opts.map(function(o,k){
+        var c='', tag='';
+        if(PR.picked!==null){ if(o.ok){ c=' right'; tag='<b class="tag">Best answer</b>'; } else if(k===PR.picked){ c=' wrong'; tag='<b class="tag">Your pick</b>'; } else c=' dim'; }
+        return '<button type="button" class="propt'+c+'" data-po="'+k+'"'+(PR.picked!==null?' disabled':'')+'>'+tag+esc(o.s)+'</button>'; }).join('')+'</div>';
+      if(PR.picked!==null){
+        var ok=PR.opts[PR.picked].ok;
+        h+='<div class="prfb" role="status"><p><b>'+(ok?'Nice, that\'s the one.':'Not quite. The best answer is marked above.')+'</b></p>'+(cur.x.n?'<p>'+esc(cur.x.n)+'</p>':'')+'<p class="tip" style="margin:0">Topic: '+esc(cur.x.g)+'</p></div>'
+          +'<div class="prrow"><button type="button" class="btn" data-pr="next">'+(PR.i+1<n?'Next customer':'See my score')+'</button><button type="button" class="prghost" data-pr="again">Start a new round</button></div>';
+      }
+    }
+    $('prCard').innerHTML=h;
+  }
+  $('prCard').addEventListener('click',function(e){
+    var o=e.target.closest('[data-po]'), b=e.target.closest('[data-pr]');
+    if(o&&PR.picked===null){ PR.picked=+o.dataset.po; var cur=PR.round[PR.i]; if(PR.opts[PR.picked].ok) PR.right++; else PR.miss.push(cur.x); prRender(); var fb=document.querySelector('.prfb'); if(fb&&fb.scrollIntoView) fb.scrollIntoView({block:'nearest'}); return; }
+    if(!b) return;
+    if(b.dataset.pr==='show'){ PR.shown=true; prRender(); }
+    else if(b.dataset.pr==='next'){ PR.i++; prDeal(); }
+    else if(b.dataset.pr==='again'){ prStart(); }
+  });
+  $('prTopics').addEventListener('click',function(e){ var b=e.target.closest('[data-pg]'); if(!b) return; PR.topic=b.dataset.pg; prStart(); });
+  $('prLoud').addEventListener('change',function(){ if(PR.picked===null){ PR.shown=!$('prLoud').checked; prRender(); } });
+  prStart();
   renderFit(); renderCap(); renderFaq(); go(0);
-  (function(){ var s=1; try{ var v=localStorage.getItem('wsTab2'); if(v!==null) s=+v; }catch(e){} showTab(s>=0&&s<4?s:1); })();
+  (function(){ var s=1; try{ var v=localStorage.getItem('wsTab2'); if(v!==null) s=+v; }catch(e){} showTab(s>=0&&s<5?s:1); })();
 })();
 </script>
 </body>

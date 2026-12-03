@@ -7,21 +7,21 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a training toy for new sales agents, plain and friendly
    IDEA the GloBird explainer's own chart: pink price line, blue $1 cap line, green cap-demand line, bars that turn blue/orange in a spike
    PICTURE one 5-minute "receipt" bar split at the cap; then a full day of 288 five-minute blocks
-   COLOUR white ground, ink plum, magenta leads (price/usage), blue cap, green cap demand, orange above-cap spike
+   COLOUR blush ground (GloBird sales tracker palette), ink plum, magenta leads (price/usage), blue cap, green cap demand, orange above-cap spike
    TYPE Rubik 800 display + Rubik text
    LAYOUT laptop: controls left, picture right in each band; phone: title, picture, controls stacked */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#120e16);--ink:light-dark(#1d1424,#f3eef6);--muted:light-dark(#655a6d,#aba1b3);--rule:light-dark(#ebe4ee,#2d2533);--panel:light-dark(#faf6fb,#1b1520);
---mag:light-dark(#d4007a,#ff4fae);--magsoft:light-dark(#fde6f2,#3a1430);--cap:light-dark(#2563eb,#76a3ff);--capsoft:light-dark(#e3ecff,#18264a);--dem:light-dark(#139a4a,#3ddc84);--demsoft:light-dark(#e4f7ea,#123222);--spk:light-dark(#e86a00,#ffa340);--sun:light-dark(#c78a00,#f2c14e);--bat:light-dark(#0f8f6e,#3fd7ae)}
+--bg:light-dark(#fdf6fa,#170c13);--ink:light-dark(#2a1622,#fdf6fa);--muted:light-dark(#5f4b57,#c9b3bf);--rule:light-dark(#f0dbe7,#3a2432);--panel:light-dark(#ffffff,#22131c);
+--mag:light-dark(#ec008c,#ff4fae);--magsoft:light-dark(#fde3f2,#3a1430);--cap:light-dark(#2563eb,#76a3ff);--capsoft:light-dark(#e3ecff,#18264a);--dem:light-dark(#1aa260,#3ddc84);--demsoft:light-dark(#e4f6ec,#123222);--spk:light-dark(#e08600,#fbae47);--spksoft:light-dark(#fff1dd,#3a2610);--sun:light-dark(#c78a00,#f2c14e);--bat:light-dark(#0f8f6e,#3fd7ae)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,"Helvetica Neue",Arial,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
 p{margin:0 0 .8em}
 .band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .in{max-width:1240px;margin:0 auto}
@@ -56,7 +56,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--mag);margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chip{font:inherit;font-size:.88rem;font-weight:600;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:99px;padding:7px 12px;cursor:pointer;min-height:36px}
 .chip:hover{border-color:var(--mag)}
-.chip[aria-pressed=true]{background:var(--mag);border-color:var(--mag);color:#fff}
+.chip[aria-pressed=true]{background:var(--mag);border-color:var(--mag);color:light-dark(#fff,#2a1622)}
 .chip.ex{border-color:var(--mag);color:var(--mag)}
 .num{font:inherit;font-size:16px;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px 10px}
 .tog{display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:600;cursor:pointer}
