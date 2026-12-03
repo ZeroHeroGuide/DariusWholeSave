@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
 <title>WholeSave playground</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a training toy for new sales agents, plain and friendly
-   IDEA the GloBird explainer's own chart: pink price line, blue $1 cap line, green cap-demand line, bars that turn blue/orange in a spike
+   IDEA the GloBird explainer's own chart: pink price line, blue $1.10 cap line, green cap-demand line, bars that turn blue/orange in a spike
    PICTURE one 5-minute "receipt" bar split at the cap; then a full day of 288 five-minute blocks
    COLOUR blush ground (GloBird sales tracker palette), ink plum, magenta leads (price/usage), blue cap, green cap demand, orange above-cap spike
    TYPE Rubik 800 display + Rubik text
@@ -188,22 +189,78 @@ section[id]{scroll-margin-top:64px}
 .stories{margin:0 0 16px}
 .story{margin-top:10px;background:var(--panel);border:1px solid var(--rule);border-left:5px solid var(--mag);border-radius:12px;padding:12px 16px;line-height:1.55}
 .legend i{border-radius:3px}
+section[hidden]{display:none}
+html.embed .top,html.embed .hero,html.embed .sh,html.embed .stepn,html.embed body::before{display:none}
+html.embed .band{padding:6px 2px 18px;border:0;background:transparent}
+html.embed body{background:transparent}
+#cover{border-top:1px solid var(--rule)}
+.kpis.mk small{display:block;color:var(--muted);font-size:.8rem;font-weight:500;margin-top:2px}
+/* day chart: one chart, three panels on one time axis, plus the live moment */
+:root{--mag:light-dark(#c80075,#ff4fae);--cap:light-dark(#1d4ed8,#76a3ff);--dem:light-dark(#0f7a46,#3ddc84);--sol:light-dark(#c08a00,#c2930f);--batg:light-dark(#15803d,#1f8a4c);--grid:light-dark(#2563eb,#5b8ff0);--over:light-dark(#dc2626,#ef5b5b);--exp:light-dark(#0891b2,#14a3bd)}
+.dbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22em);gap:12px 28px;align-items:end;margin-bottom:10px}
+.dcapq label{display:block;font-weight:600;font-size:.95rem;margin:0 0 4px}
+.playrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0 2px}
+.pbtn{font:inherit;font-weight:700;background:var(--mag);color:light-dark(#fff,#2a1622);border:0;border-radius:99px;padding:9px 18px;cursor:pointer;min-height:40px}
+.pbtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fig .s-sol{fill:var(--sol)}.fig .s-bat{fill:var(--batg)}.fig .s-grid{fill:var(--grid)}.fig .s-gridc{fill:var(--grid);opacity:.45}.fig .s-over{fill:var(--over)}.fig .s-exp{fill:var(--exp)}
+.fig .gl{stroke:var(--rule)}.fig .axis{stroke:var(--muted)}
+.fig .spkzone{fill:color-mix(in srgb,var(--spk) 9%,transparent)}
+.fig .negzone{fill:color-mix(in srgb,var(--dem) 10%,transparent)}
+.fig .spkband{fill:color-mix(in srgb,var(--spk) 16%,transparent)}
+.fig text.zl{font-size:11.5px;font-weight:600}
+.fig .capp{stroke:var(--cap);stroke-width:2}
+.fig .pline{fill:none;stroke:var(--mag);stroke-width:2;stroke-linejoin:round}
+.fig .rule{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 4}
+.fig .batlim{stroke:var(--batg);stroke-width:1.2;stroke-dasharray:4 4}
+.fig .capd{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:6 5}
+.fig .capw{stroke:var(--ink);stroke-width:3}
+.fig .socf{fill:var(--batsoft)}.fig .socl{fill:none;stroke:var(--batg);stroke-width:2}
+.fig .flatdot{fill:var(--over);stroke:var(--bg);stroke-width:2}
+.fig .selln{stroke:var(--ink);stroke-width:1.5}
+.fig .seldot{fill:var(--mag);stroke:var(--bg);stroke-width:2}
+.fig .seldot2{fill:var(--ink);stroke:var(--bg);stroke-width:2}
+.fig .selpill{fill:var(--ink)}.fig text.selt{fill:var(--bg);stroke:none;font-weight:700}
+#daySvg:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+.legend i.lnk{height:3px;width:16px;border-radius:2px;vertical-align:3px}
+.legend i.band{background:color-mix(in srgb,var(--spk) 30%,transparent)}
+.moment{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:14px 22px;align-items:center;margin-top:12px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:12px 16px}
+.flowbox svg{width:100%;height:auto;display:block}
+#flowSvg text{font-family:Rubik,Arial,sans-serif}
+#flowSvg .fn{fill:var(--bg);stroke:var(--rule);stroke-width:1.5}
+#flowSvg .fnn{font-size:13px;font-weight:700;fill:var(--ink)}
+#flowSvg .fnv{font-size:13px;fill:var(--ink)}
+#flowSvg .fns{font-size:11px;font-weight:700;fill:var(--muted)}
+#flowSvg .fe{fill:none;stroke-linecap:round}
+#flowSvg .fe-off{stroke:var(--rule);stroke-width:1.5}
+#flowSvg .fe-sol{stroke:var(--sol)}#flowSvg .fe-bat{stroke:var(--batg)}#flowSvg .fe-grid{stroke:var(--grid)}#flowSvg .fe-over{stroke:var(--over)}#flowSvg .fe-exp{stroke:var(--exp)}
+#flowSvg .m-sol{fill:var(--sol)}#flowSvg .m-bat{fill:var(--batg)}#flowSvg .m-grid{fill:var(--grid)}#flowSvg .m-over{fill:var(--over)}#flowSvg .m-exp{fill:var(--exp)}
+#flowSvg .fl{stroke-dasharray:9 7;animation:fdash 1s linear infinite}
+@keyframes fdash{to{stroke-dashoffset:-16}}
+#flowSvg .fel{font-size:12.5px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.mtxt p{margin:0 0 .5em}.mtxt .mh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.mtxt .state{margin-left:0}
+@media(prefers-reduced-motion:reduce){#flowSvg .fl{animation:none;stroke-dasharray:none}}
+@media(max-width:760px){.dbar,.moment{grid-template-columns:1fr}}
+.opts th{white-space:nowrap}
+#billT:not(.work) small:not(.keep){display:none}
+.billh{display:flex;justify-content:space-between;gap:8px 14px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+#coverD .grid2{margin-top:12px}
+.st-spk,.kpis .bad b{color:light-dark(#8a4f00,#fbae47)}
 </style>
 </head>
 <body>
 
 <header class="top"><div class="in"><b>WholeSave playground</b>
-<nav><a href="#block">One 5 minutes</a><a href="#day">A whole day</a><a href="#bill">The bill</a><a href="#cover">Daily costs</a><a href="#meter">Meter data</a><a href="#basics">Basics</a><a href="#jargon">Jargon</a></nav></div></header>
+<nav><a href="#block">One 5 minutes</a><a href="#day">A whole day</a><a href="#bill">The bill</a><a href="#cover">Daily costs</a><a href="#meter">Meter data</a><a href="#jargon">Jargon</a></nav></div></header>
 
 <section class="band hero"><div class="in">
 <h1>WholeSave playground</h1>
 <p>Pick what you want to show. Move the sliders, and the numbers update as you go. Prices here are made up to teach, so always quote from the customer's own rates.</p>
-<div class="go"><a class="gotile" href="#block"><i>1</i><b>One 5-minute block</b><span>How the $1 cap works, in one picture. Start here with a new customer.</span></a><a class="gotile" href="#day"><i>2</i><b>A whole day</b><span>Their solar, battery and appliances across a day, with a price spike.</span></a><a class="gotile" href="#bill"><i>3</i><b>The bill</b><span>Turn the day into a bill with the rates from their quote.</span></a><a class="gotile" href="#cover"><i>4</i><b>Daily costs</b><span>The fixed cost each day, and how much to sell to cover it.</span></a><a class="gotile" href="#meter"><i>5</i><b>Meter data</b><span>Load their usage file to pick a cap.</span></a><a class="gotile" href="#basics"><i>6</i><b>Basics and jargon</b><span>Plain-English explanations of every word.</span></a></div>
+<div class="go"><a class="gotile" href="#block"><i>1</i><b>One 5-minute block</b><span>How the $1.10 cap works, in one picture. Start here with a new customer.</span></a><a class="gotile" href="#day"><i>2</i><b>A whole day</b><span>Their solar, battery and appliances across a day, with a price spike.</span></a><a class="gotile" href="#bill"><i>3</i><b>The bill</b><span>Turn the day into a bill with the rates from their quote.</span></a><a class="gotile" href="#cover"><i>4</i><b>Daily costs</b><span>The fixed cost each day, and how much to sell to cover it.</span></a><a class="gotile" href="#meter"><i>5</i><b>Meter data</b><span>Load their usage file to suggest a cap.</span></a><a class="gotile" href="#basics"><i>6</i><b>Jargon buster</b><span>Plain-English explanations of every word.</span></a></div>
 <details class="factsd"><summary>4 numbers every agent should know</summary>
 <div class="facts">
 <div class="m"><b>5 min</b><span>A new wholesale price, set by AEMO, every five minutes</span></div>
-<div class="s"><b>-$1 to $23.20</b><span>Range per kWh. Below zero, the customer is paid to use power</span></div>
-<div class="c"><b>$1/kWh</b><span>Price cap. Only kicks in when the price is above $1</span></div>
+<div class="s"><b>-$1.10 to $25.52</b><span>Range per kWh, including GST ($23.20 + GST is the top). Below zero, the customer is paid to use power</span></div>
+<div class="c"><b>$1.10/kWh</b><span>Price cap, including GST ($1 + GST). Only kicks in when the price is above $1.10</span></div>
 <div class="d"><b>kW ÷ 12</b><span>Cap demand in kW = kWh covered in each five minutes</span></div>
 </div>
 </details>
@@ -214,7 +271,7 @@ section[id]{scroll-margin-top:64px}
 <div class="grid2">
 <div class="ctl">
 <label for="bPrice">Wholesale price <span class="val" id="vPrice"></span></label>
-<input type="range" id="bPrice" min="-1" max="23.2" step="0.01">
+<input type="range" id="bPrice" min="-1.1" max="25.52" step="0.01">
 <div class="chips" id="pChips"></div>
 <label for="bUse">Home pulls from the grid <span class="val" id="vUse"></span></label>
 <input type="range" id="bUse" min="0" max="1.25" step="0.01">
@@ -236,23 +293,30 @@ section[id]{scroll-margin-top:64px}
 </div></section>
 
 <section class="band" id="day"><div class="in">
-<div class="sh"><h2><i class="stepn">2</i>A whole day, 288 blocks</h2><span>Pick a day, the home and the battery. Tap the chart to read any five minutes.</span></div>
-<div class="stories"><span class="lbl" style="margin-top:0">Show a customer story</span><div class="chips" id="stChips"></div><div class="story" id="stTxt" hidden></div></div>
-<div class="adjbox"><b>Set these to match the customer</b> (marked <span class="adj">Adjust</span>): solar size, battery storage and battery output from their installer paperwork or battery app, what runs in their home, and their cap. It starts as a typical home with 10 kW solar, a 30 kWh battery and a 10 kW inverter, so leave anything the customer doesn't know.</div>
-<div class="dayctl">
-<div class="ctl">
-<span class="lbl">Type of day</span>
-<div class="chips" id="scChips"></div>
-<label for="dCap">Cap demand <span class="adj">Adjust</span> <span class="val" id="vdCap"></span></label>
-<input type="range" id="dCap" class="r-cap" min="0" max="12" step="0.1">
-<p class="hint" id="hdCap"></p>
-<label class="tog"><input type="checkbox" id="shift"> Run dishwasher, washer, dryer and hot water at midday</label>
+<div class="sh"><h2><i class="stepn">2</i>A whole day, 288 blocks</h2><span>Pick a customer story, then press Play to watch the day. Tap the chart to stop on any five minutes.</span></div>
+<div class="stories"><span class="lbl" style="margin-top:0">Pick a customer story</span><div class="chips" id="stChips"></div><div class="story" id="stTxt" hidden></div></div>
+<div class="dbar">
+<div><span class="lbl" style="margin-top:0">Type of day</span><div class="chips" id="scChips" role="group" aria-label="Type of day"></div></div>
+<div class="dcapq"><label for="dCap" style="margin-top:0">Cap <span class="adj">Adjust</span> <span class="val" id="vdCap"></span></label>
+<input type="range" id="dCap" class="r-cap" min="0.1" max="25" step="0.1">
+<p class="hint" id="hdCap"></p></div>
 </div>
+<div class="playrow"><button type="button" class="pbtn" id="dPlay" aria-pressed="false">&#9654; Play the day</button><span class="hint" style="margin:0">Jump to</span><div class="chips" id="mChips" role="group" aria-label="Jump to a moment" style="margin:0"></div></div>
+<div class="fig" id="fig"><svg id="daySvg" role="img" tabindex="0" aria-label="Chart of the day: wholesale price at the top, where the home's power comes from in the middle, battery level at the bottom. Use the left and right arrow keys to move through the day."></svg></div>
+<div class="legend" id="dLeg"></div>
+<div class="moment"><div class="flowbox"><svg id="flowSvg" viewBox="0 0 440 210" role="img" aria-label="Where the power is flowing in these five minutes"></svg></div><div class="mtxt" id="insp" aria-live="polite"></div></div>
+<div class="kpis" id="kpis"></div>
+<div class="tip" id="dayTip"></div>
+<details class="more" id="dAdj"><summary>Match the customer's home <span class="adj">Adjust</span> <span class="hint" style="display:inline" id="dAdjN"></span></summary>
+<p class="hint" style="margin:8px 0 4px">Use their installer paperwork or battery app. It starts as a typical home with 10 kW solar, a 30 kWh battery and a 10 kW inverter, so leave anything the customer doesn't know.</p>
+<div class="dayctl">
 <div class="ctl">
 <label for="solar">Solar size <span class="adj">Adjust</span> <span class="val" id="vSolar"></span></label>
 <input type="range" id="solar" min="0" max="15" step="0.1">
 <label for="batK">Battery storage <span class="adj">Adjust</span> <span class="val" id="vBatK"></span></label>
 <input type="range" id="batK" min="0" max="50" step="0.5">
+</div>
+<div class="ctl">
 <label for="batP">Battery output (inverter) <span class="adj">Adjust</span> <span class="val" id="vBatP"></span></label>
 <input type="range" id="batP" min="0" max="15" step="0.5">
 <label for="soc0">Battery level at midnight <span class="val" id="vSoc0"></span></label>
@@ -260,8 +324,8 @@ section[id]{scroll-margin-top:64px}
 <p class="hint">Output (kW) is how much it can power at once. Storage (kWh) is how long it lasts.</p>
 </div>
 <div class="ctl">
-<details class="more"><summary>More: price-driven control (GloBird app)</summary>
-<label class="tog" style="margin-top:8px"><input type="checkbox" id="ctrl"> Turn on price-driven control</label>
+<label class="tog" style="margin-top:0"><input type="checkbox" id="shift"> Run dishwasher, washer, dryer and hot water at midday</label>
+<label class="tog"><input type="checkbox" id="ctrl"> Price-driven control (GloBird app)</label>
 <p class="hint">Needs a bound battery. Off means the battery just stores spare solar and runs the home.</p>
 <div id="ctrlBox">
 <label for="chg">Charge from grid when price is at or below <span class="val" id="vChg"></span></label>
@@ -272,19 +336,13 @@ section[id]{scroll-margin-top:64px}
 <input type="range" id="keep" min="10" max="100" step="5">
 <p class="hint">Like the target battery % in the app rule. Selling stops here, so the rest is kept for the home. 100% means never sell from the battery.</p>
 </div>
-</details>
 </div>
 </div>
-<details class="more apps-d"><summary>What runs in the home <span class="adj">Adjust</span> <span class="hint" style="display:inline" id="appsN"></span></summary>
-<p class="hint" style="margin:8px 0">Starts with what most homes run: fridge, lights, TV, kettle, microwave, one split system, oven, cooktop, dishwasher and washer. Tap to add or remove. Split systems: tap once per unit.</p>
+<span class="lbl">What runs in the home <span class="adj">Adjust</span></span>
+<p class="hint" style="margin:0 0 8px">Starts with what most homes run, at the times they usually run. Tap to add or remove. Split systems: tap once per unit. <span id="appsN"></span></p>
 <div class="apps" id="apps"></div>
 </details>
-<div class="fig" id="fig"><svg id="daySvg" role="img" aria-label="Wholesale price and grid usage across the day"></svg></div>
-<div class="legend"><span><i style="background:var(--mag)"></i>Wholesale price</span><span><i style="background:var(--sol)"></i>Home runs on solar</span><span><i style="background:var(--batg)"></i>Home runs on battery</span><span><i style="background:var(--grd)"></i>Home runs on grid</span><span><i style="background:var(--gb)"></i>Grid charging the battery</span><span><i style="background:var(--cap)"></i>Grid in a spike, covered by the cap at $1</span><span><i style="background:var(--red)"></i>Grid in a spike, above the cap: full price</span><span><i style="background:var(--exp)"></i>Sent to the grid</span></div>
-<p class="hint">Each bar is 5 minutes. Its height is how many kW the home is pulling right then, and the colours show where that power comes from. Tap any bar for the details.</p>
-<div class="insp" id="insp" aria-live="polite"></div>
-<div class="kpis" id="kpis"></div>
-<div class="tip" id="dayTip"></div>
+<details class="more"><summary>Hour by hour, as a table</summary><div class="tblw"><table class="bill opts" id="dTbl"></table></div></details>
 </div></section>
 
 <section class="band alt" id="bill"><div class="in">
@@ -298,17 +356,18 @@ section[id]{scroll-margin-top:64px}
 <div class="rates" id="rates" style="margin-top:10px"></div>
 <p class="hint">DLF and MLF are loss factors. They're set every year for the customer's address, and every retailer uses the same ones. <a href="#j-dlf">How to explain them</a></p>
 </details>
-<label for="days">Days on the bill <span class="val" id="vDays"></span></label>
-<p class="hint" style="margin:0 0 4px">Starts at 28 days, one billing cycle.</p>
+<label for="days">Days on the bill <span class="adj">Adjust</span> <span class="val" id="vDays"></span></label>
 <input type="range" id="days" min="1" max="92" step="1">
-<label for="spk">Days like the day above (with its spikes) <span class="val" id="vSpk"></span></label>
+<label for="spk">Days with spikes like the day above <span class="val" id="vSpk"></span></label>
 <input type="range" id="spk" min="0" max="10" step="1">
-<p class="hint">The other days are the same day without spikes. Real bills usually see only a few spike days.</p>
-<p class="hint" id="winHint"></p>
+<p class="hint">Starts at 28 days, one billing cycle. The other days are the same day without spikes. Real bills usually see only a few spike days.</p>
+<details class="more"><summary>Usage times and the cap charge</summary>
+<p class="hint" id="winHint" style="margin-top:8px"></p>
 <div class="formula"><span class="hint">Cap charge, from GloBird's FAQ example</span><b class="big">1.2 kW × $0.55 × 28 days = $18.48</b><span class="hint" id="capF"></span></div>
+</details>
 </div>
 <div class="rcpt">
-<p class="hint" style="margin-top:0">Built from the day above, laid out like a real WholeSave bill:</p>
+<div class="billh"><p class="hint" style="margin:0">Built from the day set up in A day on WholeSave, laid out like a real WholeSave bill.</p><label class="tog" style="margin:0"><input type="checkbox" id="billWork"> Show working</label></div>
 <table class="bill" id="billT"></table>
 <p class="hint">Bill words explained: <a href="#j-wavg">weighted average</a>, <a href="#j-dlf">DLF</a>, <a href="#j-mlf">MLF</a>, <a href="#j-wexp">wholesale export</a>, <a href="#j-tou">peak, off-peak and solar soak</a>, <a href="#j-capchg">cap charge</a>.</p>
 </div>
@@ -317,6 +376,7 @@ section[id]{scroll-margin-top:64px}
 
 <section class="band" id="cover"><div class="in">
 <div class="sh"><h2><i class="stepn">4</i>Daily costs, and how much to sell to cover them</h2><span>The fixed charges land every day, even with zero grid usage. This uses the rates and cap set above.</span></div>
+<details class="more" id="coverD"><summary>Daily fixed costs, and how much power to sell to cover them</summary>
 <div class="grid2">
 <div class="ctl">
 <label for="cvEx">What each exported kWh earns <span class="val" id="vCvEx"></span></label>
@@ -334,10 +394,11 @@ section[id]{scroll-margin-top:64px}
 <table class="bill" id="cvOpts" style="margin-top:12px"></table>
 </div>
 </div>
+</details>
 </div></section>
 
 <section class="band alt" id="meter"><div class="in">
-<div class="sh"><h2><i class="stepn">5</i>Pick a cap from real meter data</h2><span>Load a customer's 5-minute or 30-minute usage file. It is read on this computer only and never uploaded.</span></div>
+<div class="sh"><h2><i class="stepn">5</i>Suggest a cap from meter data</h2><span>Load the customer's 5-minute or 30-minute usage file. It is read on this computer only and never uploaded.</span></div>
 <div class="grid2">
 <div class="ctl">
 <span class="lbl" style="margin-top:0">1. Get the file</span>
@@ -346,41 +407,29 @@ section[id]{scroll-margin-top:64px}
 <label class="drop" id="drop"><input type="file" id="csvIn" accept=".csv,.txt,text/csv"><b>Choose a CSV file</b><span class="hint">or drag it here. GloBird exports, NEM12 files and most retailer CSVs work.</span></label>
 <div class="chips"><button type="button" class="chip ex" id="csvDemo">Try a made-up sample</button><button type="button" class="chip" id="csvClear" hidden>Clear</button></div>
 <p class="hint" id="csvMsg" aria-live="polite"></p>
-<span class="lbl">3. How the cap fee is worked out</span>
-<div class="formula" style="margin-top:4px"><span class="hint">Cap demand × cap fee per kW per day × days</span><b class="big" id="feeBig"></b><span class="hint" id="feeSub"></span>
+<details class="more"><summary>How the cap fee is worked out</summary>
+<div class="formula" style="margin-top:8px"><span class="hint">Cap demand × cap fee per kW per day × days</span><b class="big" id="feeBig"></b><span class="hint" id="feeSub"></span>
 <label for="feeDays" style="margin-top:10px">Days to price <span class="val" id="vFeeDays"></span></label>
 <input type="range" id="feeDays" min="1" max="365" step="1"></div>
 <p class="hint">The fee per kW per day comes from the rates in the bill section above (now <b id="feeNow"></b>). Change it there to match the customer's quote.</p>
+</details>
 </div>
 <div class="rcpt" id="csvOut">
-<div id="csvEmpty"><p style="margin:0"><b>No file loaded yet.</b></p><p class="hint">Once loaded, you'll see how hard the home pulls from the grid in the evening, what each cap would cover, and what each would cost.</p></div>
+<div id="csvEmpty"><p style="margin:0"><b>No file loaded yet.</b></p><p class="hint">Once it's loaded you'll see three things: how much the home buys from the grid each day, the cap we'd suggest from its evening use, and how often the home went over that.</p></div>
 <div id="csvRes" hidden>
 <p class="hint" style="margin-top:0" id="csvWhat"></p>
-<div class="kpis" id="csvK" style="margin-top:6px"></div>
+<div class="kpis mk" id="csvK" style="margin-top:6px"></div>
 <div class="tip" id="csvTip"></div>
-<div class="tblw"><table class="bill opts" id="csvT"></table></div>
-<p class="hint" id="csvNote"></p>
+<details class="more"><summary>Compare every cap (show working)</summary><div class="tblw"><table class="bill opts" id="csvT"></table></div>
+<p class="hint" id="csvNote"></p></details>
 </div>
 </div>
 </div>
 </div></section>
 
 <section class="band" id="basics"><div class="in">
-<div class="sh"><h2><i class="stepn">6</i>Basics, in plain words</h2></div>
-<div class="cards">
-<div class="card"><h3>The wholesale market</h3><p>A marketplace where generators sell power and retailers buy it. AEMO, the market operator, sets the spot price for each state every five minutes. On most plans the retailer absorbs those swings. On WholeSave the customer sees them, good and bad.</p><p>Cheap when it's sunny and windy. Pricey on hot or cold evenings. Below zero when there's too much solar.</p></div>
-<div class="card"><h3>kW vs kWh</h3><p><b>kW</b> is how hard something pulls right now. <b>kWh</b> is how much it used over time.</p>
-<span class="lbl" style="margin-top:4px">Pick something, then a time</span>
-<div class="chips" id="kChips"></div>
-<input type="range" id="kMin" min="5" max="120" step="5" aria-label="Minutes running">
-<div class="conv" id="kOut"></div><p class="hint" id="kHint"></p></div>
-<div class="card"><h3>The cap in kW</h3><p>Prices are set every five minutes, so cover is measured per five minutes. Twelve blocks make an hour, so the kWh covered each block is the cap ÷ 12.</p>
-<table class="bill" id="capTbl"></table></div>
-<div class="card"><h3>Price alerts</h3><p>In the GloBird app the customer sets a high alert (price at or above a number) and a low alert (at or below). Alerts only tell them. If a spike hits at 2am, the battery and cap protect them, not the phone.</p><p class="hint" id="alertCount"></p></div>
-<div class="card"><h3>Price-driven control</h3><p>With a bound battery, the app can follow rules: charge when the price is at or below a number, discharge when it's at or above one, up to a target battery %. Customers can add several rules. Try it in the day above.</p></div>
-<div class="card"><h3>The battery comes first</h3><p>The battery is the main protection. The cap covers what it can't: when it runs flat, or the home pulls more than it can supply.</p><p class="hint">Change cap demand before any cap period, usually once a quarter, through a Change Price Plan activity.</p></div>
-</div>
-<h3 class="jxh" id="jargon">Jargon buster</h3>
+<div class="sh"><h2><i class="stepn">6</i>Jargon buster</h2></div>
+<span id="jargon"></span>
 <p class="hint" style="margin-bottom:8px">Words agents and customers trip on: what each one means, and a line to explain it to a customer. Tap a <span class="jq" aria-hidden="true">?</span> anywhere on this page to jump here.</p>
 <input type="search" class="num" id="jxQ" placeholder="Search a word, like DLF, cap or feed-in" aria-label="Search the jargon buster">
 <div id="jxList"></div>
@@ -392,7 +441,8 @@ section[id]{scroll-margin-top:64px}
 <script>
 {
 const $=id=>document.getElementById(id);
-const S={price:2,use:0.5,cap:3.6,scen:'spike',dcap:0.1,solar:10,batK:30,batP:10,ctrl:false,chg:0,dis:1,keep:50,shift:false,days:28,net:true,soc0:40,story:'',extra:[],
+const CAPP=1.10; /* cap price per kWh, inc GST */
+const S={price:2.2,use:0.5,cap:3.6,scen:'spike',dcap:0.1,solar:10,batK:30,batP:10,ctrl:false,chg:0,dis:1,keep:50,shift:false,days:28,net:true,soc0:40,story:'',extra:[],
  rates:{daily:0.583,memb:0.72127,fee:0.231,peak:0.3135,off:0.0759,soak:0.0275,fitP:0.03,fitO:0.001,dlf:1.0699,mlf:0.9978},win:{peak:[16,21],soak:[11,16],fz:[10,14]},sel:222,spk:2,
  apps:{fridge:1,lights:1,tv:1,kettle:1,micro:1,split:1,oven:1,cook:1,dish:1,washer:1},kapp:'kettle',kmin:5};
 const m$=v=>(v<0?'-':'')+'$'+Math.abs(v).toFixed(2);
@@ -402,7 +452,7 @@ const kwh=v=>(v<0.1&&v>0?v.toFixed(3):v.toFixed(2))+' kWh';
 const hm=i=>{const m=i*5,h=Math.floor(m/60)%24,mm=m%60;return ((h+11)%12+1)+':'+String(mm).padStart(2,'0')+(h<12?' am':' pm');};
 
 /* ---------- one block ---------- */
-const PRE=[['Sunny midday',-0.08],['Normal',0.12],['Evening',0.45],['Script: $2',2],['Big spike',17.5],['Market cap',23.2]];
+const PRE=[['Sunny midday',-0.08],['Normal',0.12],['Evening',0.45],['Script: $2.20',2.2],['Big spike',19.25],['Market cap',25.52]];
 $('pChips').innerHTML=PRE.map(p=>`<button type="button" class="chip" data-p="${p[1]}">${p[0]}</button>`).join('');
 function block(){
  const p=S.price,u=S.use,ck=S.cap/12;
@@ -413,34 +463,34 @@ function block(){
  document.querySelectorAll('#pChips .chip').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.p===p)));
  $('rPrice').textContent=m$(p)+'/kWh';
  const st=$('rState');
- if(p<0){st.className='state st-neg';st.textContent='Below zero: paid to use power';}
- else if(p<=1){st.className='state st-ok';st.textContent='$1 or under: cap does nothing';}
- else{st.className='state st-spk';st.textContent='Above $1: cap kicks in';}
- const mx=Math.max(1.25,ck*1.1),cov=Math.min(u,ck),over=Math.max(0,u-ck),spike=p>1;
+ if(p<0){st.className='state st-neg';st.textContent='Below zero: wholesale part is a credit';}
+ else if(p<=CAPP){st.className='state st-ok';st.textContent='$1.10 or under: cap does nothing';}
+ else{st.className='state st-spk';st.textContent='Above $1.10: cap kicks in';}
+ const mx=Math.max(1.25,ck*1.1),cov=Math.min(u,ck),over=Math.max(0,u-ck),spike=p>CAPP;
  const w=v=>(v/mx*100)+'%';
- $('rBar').innerHTML=spike?`<i style="width:${w(cov)};background:var(--cap)"></i><i style="width:${w(over)};background:var(--spk)"></i>`:`<i style="width:${w(u)};background:${p<0?'var(--dem)':'var(--mag)'}"></i>`;
+ $('rBar').innerHTML=spike?`<i style="width:${w(cov)};background:var(--cap)"></i><i style="width:${w(over)};background:var(--over)"></i>`:`<i style="width:${w(u)};background:${p<0?'var(--dem)':'var(--mag)'}"></i>`;
  const cm=$('rCapMark'),left=ck/mx*100;cm.style.left=left+'%';cm.classList.toggle('r',left>60);
  $('rCapLbl').textContent='Cap demand '+kw(S.cap)+' = '+kwh(ck);
  $('rScaleMax').textContent=kwh(mx);
  let L='',tot,no=u*p;
- if(spike){tot=cov+over*p;
-  L+=`<div class="ln"><i style="background:var(--cap)"></i><span>Covered by the cap: ${kwh(cov)} × $1.00</span><b>${m$(cov)}</b></div>`;
-  L+=`<div class="ln"><i style="background:var(--spk)"></i><span>Above the cap: ${kwh(over)} × ${m$(p)}</span><b>${m$(over*p)}</b></div>`;}
+ if(spike){tot=cov*CAPP+over*p;
+  L+=`<div class="ln"><i style="background:var(--cap)"></i><span>Covered by the cap: ${kwh(cov)} × $1.10</span><b>${m$(cov*CAPP)}</b></div>`;
+  L+=`<div class="ln"><i style="background:var(--over)"></i><span>Above the cap: ${kwh(over)} × ${m$(p)}</span><b>${m$(over*p)}</b></div>`;}
  else{tot=no;L+=`<div class="ln"><i style="background:${p<0?'var(--dem)':'var(--mag)'}"></i><span>All usage: ${kwh(u)} × ${m$(p)}</span><b>${m$(no)}</b></div>`;}
  L+=`<div class="ln tot"><i></i><span style="font-weight:700">Wholesale usage, this 5 minutes</span><b>${m$(tot)}</b></div>`;
  $('rLines').innerHTML=L;
  $('rVs').innerHTML=`<div><span>With no cap</span><b>${m$(no)}</b></div><div><span>Cap saved</span><b style="color:var(--dem)">${m$(no-tot)}</b></div><div><span>Same rate for an hour</span><b>${m$(tot*12)}</b></div>`;
  $('rSay').textContent=spike
-  ?`Your cap covers ${kwh(ck)} every five minutes at $1. You used ${kwh(u)} while the price was ${m$(p)}, so you'd pay ${m$(cov)} for the covered part and ${m$(over*p)} for the rest. That's ${m$(tot)} for the wholesale usage, before network loss adjustments. Fixed charges and the cost of the cap are separate.`
-  :p<0?`The price is below zero, so you get a credit for all the power you use in these five minutes. That's ${m$(-tot)} back. Your fixed charges still apply.`
-  :`The price is under $1, so you simply pay the wholesale price on everything. The cap only does anything when the price goes above $1.`;
+  ?`Your cap covers ${kwh(ck)} every five minutes at $1.10, including GST. You used ${kwh(u)} while the price was ${m$(p)}, so you'd pay ${m$(cov*CAPP)} for the covered part and ${m$(over*p)} for the rest. That's ${m$(tot)} for the wholesale usage, before network loss adjustments. Fixed charges and the cost of the cap are separate.`
+  :p<0?`The wholesale price is below zero, so the wholesale part of these five minutes is a ${m$(-tot)} credit. The usage charge for this time of day still applies, so each kWh costs the wholesale price plus that charge. Fixed charges still apply too.`
+  :`The price is $1.10 or under, so you simply pay the wholesale price on everything. The cap only does anything when the price goes above $1.10.`;
 }
 $('bPrice').oninput=e=>{S.price=+e.target.value;block();};
 $('bUse').oninput=e=>{S.use=+e.target.value;block();};
 $('bCap').oninput=e=>{S.cap=+e.target.value;block();};
 $('pChips').onclick=e=>{const b=e.target.closest('[data-p]');if(b){S.price=+b.dataset.p;block();}};
-$('exScript').onclick=()=>{S.price=2;S.use=0.5;S.cap=3.6;block();};
-$('exDefault').onclick=()=>{S.price=17.5;S.use=0.25;S.cap=0.1;block();};
+$('exScript').onclick=()=>{S.price=2.2;S.use=0.5;S.cap=3.6;block();};
+$('exDefault').onclick=()=>{S.price=19.25;S.use=0.25;S.cap=0.1;block();};
 
 /* ---------- day model ---------- */
 const IC={fridge:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 9h12M9 4.5v2.5M9 11.5v3"/>',
@@ -477,8 +527,8 @@ const APPS=[
  {id:'hws',n:'Electric hot water',kw:3.6,w:[[0,2.5]],alt:[[11,13.5]],s:'heats at night'}];
 const SC={
  sunny:{n:'Sunny, no spike',k:[[0,.09],[5,.1],[7.5,.24],[9.5,.06],[11,-.04],[13,-.07],[15,.05],[17,.3],[19,.42],[21,.2],[24,.1]],sp:[],sun:[6,19.5,1]},
- spike:{n:'Hot evening spike',k:[[0,.09],[5,.1],[7.5,.24],[9.5,.06],[11,-.04],[13,-.07],[15,.05],[17,.32],[19,.45],[21,.2],[24,.1]],sp:[[216,[1.4,3.5,9.8,17.5,23.2,23.2,14,6.2,2.4,1.3]]],sun:[6,19.5,1]},
- night:{n:'Night spikes (10 min)',k:[[0,.09],[5,.1],[7.5,.24],[9.5,.06],[11,-.04],[13,-.07],[15,.05],[17,.28],[19,.35],[21,.25],[24,.1]],sp:[[234,[19.5,23.2]],[260,[15.5,17.5]]],sun:[6,19.5,1]},
+ spike:{n:'Hot evening spike',k:[[0,.09],[5,.1],[7.5,.24],[9.5,.06],[11,-.04],[13,-.07],[15,.05],[17,.32],[19,.45],[21,.2],[24,.1]],sp:[[216,[1.4,3.5,9.8,17.5,25.52,25.52,14,6.2,2.4,1.3]]],sun:[6,19.5,1]},
+ night:{n:'Night spikes (10 min)',k:[[0,.09],[5,.1],[7.5,.24],[9.5,.06],[11,-.04],[13,-.07],[15,.05],[17,.28],[19,.35],[21,.25],[24,.1]],sp:[[234,[19.5,25.52]],[260,[15.5,17.5]]],sun:[6,19.5,1]},
  winter:{n:'Cold winter night',k:[[0,.12],[6,.16],[7.5,.45],[9,.2],[12,.08],[15,.15],[17,.42],[19,.5],[22,.22],[24,.13]],sp:[[91,[1.8,2.6,1.6]],[222,[1.2,2.8,5.5,8.9,8.9,6,4.1,2.2,1.3]]],sun:[7,17,.5]}};
 $('scChips').innerHTML=Object.keys(SC).map(k=>`<button type="button" class="chip" data-sc="${k}">${SC[k].n}</button>`).join('');
 function prices(sc,calm){let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;const out=[];
@@ -506,80 +556,140 @@ function sim(calm){
   soc+=(bc-bd)/12;soc=Math.max(0,Math.min(cap,soc));
   const gk=Math.max(0,net),ek=Math.max(0,-net),g=gk/12,e=ek/12;
   const sh=Math.min(sol,load),bh=Math.min(bd,load-sh),gh=Math.min(gk,Math.max(0,load-sh-bh)),gb=Math.max(0,gk-gh),sb=Math.max(0,bc-gb);
-  const cov=p>1?Math.min(g,ck):0,cost=p>1?cov+(g-cov)*p:g*p,per=(S.win.soak&&h>=S.win.soak[0]&&h<S.win.soak[1])?'soak':(h>=S.win.peak[0]&&h<S.win.peak[1])?'peak':'off',netc=g*S.rates[per];T.k[per]+=g;if(per==='peak')T.eP+=e;else if(!(S.win.fz&&h>=S.win.fz[0]&&h<S.win.fz[1]))T.eO+=e;
-  T.grid+=g;T.exp+=e;T.whole+=cost;T.nocap+=g*p;T.net+=netc;T.expv+=e*p;T.use+=load/12;T.gbK+=gb/12;T.gbV+=gb/12*p;
+  const cov=p>CAPP?Math.min(g,ck):0,cost=p>CAPP?cov*CAPP+(g-cov)*p:g*p,per=(S.win.soak&&h>=S.win.soak[0]&&h<S.win.soak[1])?'soak':(h>=S.win.peak[0]&&h<S.win.peak[1])?'peak':'off',netc=g*S.rates[per];T.k[per]+=g;if(per==='peak')T.eP+=e;else if(!(S.win.fz&&h>=S.win.fz[0]&&h<S.win.fz[1]))T.eO+=e;
+  T.grid+=g;T.exp+=e;T.whole+=cost;T.nocap+=g*p;T.net+=netc;T.expv+=e*p;T.use+=load/12;T.gbK+=gb/12;T.gbV+=gb/12*(p+S.rates[per]);
   if(rule==='sell'){const s=Math.min(ek,bd-bh)/12;T.sell+=s;T.sellV+=s*p;}
-  if(p>1)T.spikeKW=Math.max(T.spikeKW,gk);
+  if(p>CAPP)T.spikeKW=Math.max(T.spikeKW,gk);
   if(cap>0&&soc<=minS+1e-6&&h>15&&T.flatAt==null)T.flatAt=i;
   if(p>=0.3)T.hi++;if(p<=-0.01)T.lo++;
   R.push({p,load,sol,bc,bd,soc,g,e,cov,cost,netc,gk,ek,sh,bh,gh,gb,sb,rule,per});}
  return {P,R,T};}
 
 /* ---------- day chart ---------- */
-let D,D0;const svg=$('daySvg'),fig=$('fig');
+const DK=['scen','dcap','solar','batK','batP','soc0','ctrl','chg','dis','keep','shift','apps','extra','story'];
+/* Three panels share one time axis: price (top), where the home's power comes from (middle), battery level (bottom).
+   The price axis has two zones: a normal zone up to the $1.10 cap price, and a squeezed spike zone up to the market cap. */
+let D,D0,G=null;const svg=$('daySvg'),fig=$('fig');
+const MCAP=25.52,PERN={peak:'peak',off:'off-peak',soak:'solar soak'};
+const cc=v=>{const a=Math.abs(v);return a<1?(v<0?'-':'')+(a*100).toFixed(a>0&&a<0.095?1:0)+'c':m$(v);};
+const pr=p=>Math.abs(p)<1?cc(p):m$(p);
+function runs(f){const o=[];let st=-1;for(let i=0;i<=288;i++){const t=i<288&&f(i);if(t&&st<0)st=i;if(!t&&st>=0){o.push([st,i]);st=-1;}}return o;}
+function niceMax(v){return [1,1.5,2,3,4,5,6,8,10,12,15,20,25,30,40,50].find(x=>x>=v)||Math.ceil(v/10)*10;}
+function parts(r){const sp=r.p>CAPP,cv=sp?Math.min(r.gk,S.dcap):0;
+ return {sol:r.sh,bat:r.bh,grid:sp?cv:r.gh,gridc:sp?0:r.gb,over:sp?Math.max(0,r.gk-cv):0};}
 function draw(){
- const W=fig.clientWidth,H=fig.clientHeight,L=46,Rm=14,top=22,bot=24,gap=30,hasB=S.batK>0,bh0=hasB?56:0,gapB=hasB?28:0;
- const maxE0=Math.max(0,...D.R.map(r=>r.ek)),eh0=maxE0>0?34:0,avail=H-top-bot-gap-bh0-gapB-eh0,ph=avail*.36,uh=avail*.64-12;
- const x=i=>L+(W-L-Rm)*i/288,bw=Math.max(1,(W-L-Rm)/288+.3);
- const lo=Math.min(-0.1,...D.P),hi=Math.max(...D.P),split=top+ph*.38;
- const yp=p=>p<=1?split+(ph-(split-top))*(1-(p-lo)/(1-lo)):split-(split-top)*Math.min(1,(p-1)/(Math.max(hi,5)-1));
+ if(fig.clientHeight<120||fig.clientWidth<120)return;
+ const W=fig.clientWidth,H=fig.clientHeight,nar=W<560,L=nar?40:50,Rm=nar?8:14,top=30,bot=26,gap=40;
+ const hasB=S.batK>0,maxE=Math.max(0,...D.R.map(r=>r.ek)),eh=maxE>0.01?(nar?24:32):0,bh=hasB?(nar?40:50):0,gapB=hasB?34:0;
+ const avail=H-top-bot-gap-bh-gapB-eh,ph=Math.round(avail*.36),uh=avail-ph,zh=Math.round(ph*.36),pw=W-L-Rm;
+ const x=i=>L+pw*i/288,bw=pw/288;
+ const lo=Math.min(-0.2,Math.floor(Math.min(...D.P)*10)/10),pb=top+ph;
+ const yp=p=>p<=CAPP?pb-(Math.max(p,lo)-lo)/(CAPP-lo)*(ph-zh):top+zh-Math.min(1,(p-CAPP)/(MCAP-CAPP))*zh;
+ const u0=pb+gap,ub=u0+uh,b0=ub+eh+gapB,b1=b0+bh,yEnd=hasB?b1:ub+eh;
+ const maxU=niceMax(Math.max(1,S.dcap*1.15,...D.R.map(r=>r.load+r.gb)));const yu=v=>ub-v*uh/maxU;
+ const SR=runs(i=>D.P[i]>CAPP);
  let s='';
- const ticks=[0,1].concat(hi>5?[Math.round(hi)]:hi>1?[Math.ceil(hi)]:[]);
- ticks.forEach(t=>{s+=`<line x1="${L}" x2="${W-Rm}" y1="${yp(t)}" y2="${yp(t)}" stroke="var(--rule)"/><text x="${L-6}" y="${yp(t)+4}" text-anchor="end">${t===0?'$0':'$'+t}</text>`;});
- s+=`<text x="${L}" y="${top-8}" class="k">Wholesale price $/kWh</text>`;
- if(hi>1)s+=`<text x="${W-Rm}" y="${top-8}" text-anchor="end">scale stretches above $1</text>`;
- if(S.ctrl&&hasB){s+=`<line x1="${L}" x2="${W-Rm}" y1="${yp(S.chg)}" y2="${yp(S.chg)}" stroke="var(--gb)" stroke-width="1.5" stroke-dasharray="2 4"/><text x="${W-Rm-4}" y="${yp(S.chg)+14}" text-anchor="end" style="fill:var(--gb);font-weight:600">charge from grid at ${c$(S.chg)} or less</text>`;}
- s+=`<line x1="${L}" x2="${W-Rm}" y1="${yp(1)}" y2="${yp(1)}" stroke="var(--cap)" stroke-width="2" stroke-dasharray="7 5"/><text x="${W-Rm-4}" y="${yp(1)-6}" text-anchor="end" style="fill:var(--cap);font-weight:600">$1/kWh price cap</text>`;
- s+=`<polyline fill="none" stroke="var(--mag)" stroke-width="2" points="${D.P.map((p,i)=>x(i+.5).toFixed(1)+','+yp(p).toFixed(1)).join(' ')}"/>`;
- /* home power, stacked by where it comes from */
- const u0=top+ph+gap,ub=u0+uh,maxE=Math.max(0,...D.R.map(r=>r.ek)),maxU=Math.max(1,S.dcap*1.3,...D.R.map(r=>r.load+r.gb)),eh=eh0;
- const sc=uh/maxU,yu=v=>ub-v*sc;
- s+=`<text x="${L}" y="${u0-8}" class="k">Home power use, kW, every 5 minutes</text>`;
- const ut=maxU>4?[0,Math.round(maxU/2),Math.floor(maxU)]:[0,+(maxU/2).toFixed(1),+maxU.toFixed(1)];
- ut.forEach(t=>{s+=`<line x1="${L}" x2="${W-Rm}" y1="${yu(t)}" y2="${yu(t)}" stroke="var(--rule)"/><text x="${L-6}" y="${yu(t)+4}" text-anchor="end">${t}</text>`;});
- D.R.forEach((r,i)=>{const X=x(i).toFixed(1);let y=ub;
-  const seg=(v,c)=>{if(v<=0.001)return;const hgt=v*sc;y-=hgt;s+=`<rect x="${X}" y="${y.toFixed(1)}" width="${bw.toFixed(2)}" height="${hgt.toFixed(1)}" fill="${c}"/>`;};
-  seg(r.sh,'var(--sol)');seg(r.bh,'var(--batg)');
-  if(r.p>1){const cv=Math.min(r.gk,S.dcap);seg(cv,'var(--cap)');seg(r.gk-cv,'var(--red)');}
-  else{seg(r.gh,'var(--grd)');seg(r.gb,'var(--gb)');}
-  if(r.ek>0.001)s+=`<rect x="${X}" y="${ub}" width="${bw.toFixed(2)}" height="${(eh*r.ek/maxE).toFixed(1)}" fill="var(--exp)"/>`;});
- s+=`<line x1="${L}" x2="${W-Rm}" y1="${ub}" y2="${ub}" stroke="var(--muted)"/>`;
- if(eh)s+=`<text x="${L-6}" y="${ub+eh}" text-anchor="end" style="fill:var(--exp)">out</text>`;
- if(hasB&&S.batP>0){const yb=yu(S.batP);if(yb>u0)s+=`<line x1="${L}" x2="${W-Rm}" y1="${yb}" y2="${yb}" stroke="var(--batg)" stroke-width="1.5" stroke-dasharray="3 3"/><text x="${L+4}" y="${yb-4}" style="fill:var(--batg);font-weight:600">battery output limit ${kw(S.batP)}</text>`;}
- const yc=yu(Math.min(S.dcap,maxU));
- s+=`<line x1="${L}" x2="${W-Rm}" y1="${yc}" y2="${yc}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="7 5"/><text x="${W-Rm-4}" y="${yc-6}" text-anchor="end" style="fill:var(--ink);font-weight:600">Cap ${kw(S.dcap)}</text>`;
- /* battery level strip */
- let yEnd=ub+eh;
- if(hasB){const b0=ub+eh+gapB,b1=b0+bh0,yb=v=>b1-bh0*v;
-  s+=`<text x="${L}" y="${b0-8}" class="k">Battery level</text><line x1="${L}" x2="${W-Rm}" y1="${b1}" y2="${b1}" stroke="var(--rule)"/><line x1="${L}" x2="${W-Rm}" y1="${b0}" y2="${b0}" stroke="var(--rule)"/><text x="${L-6}" y="${b0+4}" text-anchor="end">100%</text><text x="${L-6}" y="${b1+4}" text-anchor="end">0%</text>`;
-  if(S.ctrl)s+=`<line x1="${L}" x2="${W-Rm}" y1="${yb(S.keep/100)}" y2="${yb(S.keep/100)}" stroke="var(--batg)" stroke-dasharray="2 4"/><text x="${W-Rm-4}" y="${yb(S.keep/100)-4}" text-anchor="end" style="fill:var(--batg);font-weight:600">keep ${S.keep}%</text>`;
+ /* spike times: a band down through every panel */
+ SR.forEach(([a,b])=>{s+=`<rect x="${x(a).toFixed(1)}" y="${top}" width="${Math.max(3,x(b)-x(a)).toFixed(1)}" height="${(yEnd-top).toFixed(1)}" class="spkband"/>`;});
+ /* price panel */
+ s+=`<text x="${L}" y="${top-12}" class="k">Wholesale price, per kWh</text>`;
+ s+=`<rect x="${L}" y="${top}" width="${pw}" height="${zh}" class="spkzone"/><text x="${L+8}" y="${top+zh-6}" class="zl">${nar?'Spike zone, above $1.10':'Spike zone: above $1.10 the cap kicks in (squeezed scale, up to $25.52)'}</text>`;
+ if(lo<0){const y0=yp(0);s+=`<rect x="${L}" y="${y0}" width="${pw}" height="${pb-y0}" class="negzone"/>`;if(pb-y0>=13)s+=`<text x="${W-Rm-6}" y="${pb-4}" text-anchor="end" class="zl">Below zero</text>`;}
+ [[0,'$0'],[0.5,'50c'],[20,'$20']].forEach(([t,l])=>{const y=yp(t);s+=`<line x1="${L}" x2="${W-Rm}" y1="${y}" y2="${y}" class="gl"/><text x="${L-6}" y="${y+4}" text-anchor="end">${l}</text>`;});
+ const yc1=yp(CAPP);s+=`<line x1="${L}" x2="${W-Rm}" y1="${yc1}" y2="${yc1}" class="capp"/><text x="${L-6}" y="${yc1+4}" text-anchor="end" class="k">$1.10</text>`;
+ if(S.ctrl&&hasB){const yc=yp(S.chg);s+=`<line x1="${L}" x2="${W-Rm}" y1="${yc}" y2="${yc}" class="rule"/><text x="${L+8}" y="${yc+13}">charge rule: ${cc(S.chg)} or less</text>`;}
+ s+=`<polyline class="pline" points="${D.P.map((p,i)=>x(i+.5).toFixed(1)+','+yp(p).toFixed(1)).join(' ')}"/>`;
+ let lastX=-1e9;SR.forEach(([a,b])=>{let m=a;for(let i=a;i<b;i++)if(D.P[i]>D.P[m])m=i;const tx=Math.min(W-Rm-40,x(m+.5)+7);if(tx<lastX+8)return;const t=m$(D.P[m]);s+=`<text x="${tx}" y="${Math.max(top+28,yp(D.P[m])+4)}" class="k">${t}</text>`;lastX=tx+t.length*7;});
+ /* home power panel */
+ s+=`<text x="${L}" y="${u0-12}" class="k">Where the home's power comes from, kW</text>`;
+ [0,maxU/2,maxU].forEach(t=>{const y=yu(t);s+=`<line x1="${L}" x2="${W-Rm}" y1="${y}" y2="${y}" class="gl"/><text x="${L-6}" y="${y+4}" text-anchor="end">${+t.toFixed(1)}</text>`;});
+ const P={sol:'',bat:'',grid:'',gridc:'',over:'',exp:''},w=(bw+0.4).toFixed(2);
+ D.R.forEach((r,i)=>{const X=x(i).toFixed(1),q=parts(r);let y=ub;
+  ['sol','bat','grid','gridc','over'].forEach(k=>{const v=q[k];if(v<=0.004)return;const h=v*uh/maxU;y-=h;const g=h>3?1:0;P[k]+=`M${X} ${(y+g).toFixed(1)}h${w}v${(h-g).toFixed(1)}h-${w}z`;});
+  if(r.ek>0.004)P.exp+=`M${X} ${ub+1}h${w}v${(eh*r.ek/maxE).toFixed(1)}h-${w}z`;});
+ Object.keys(P).forEach(k=>{if(P[k])s+=`<path d="${P[k]}" class="s-${k}"/>`;});
+ s+=`<line x1="${L}" x2="${W-Rm}" y1="${ub}" y2="${ub}" class="axis"/>`;
+ if(eh)s+=`<text x="${L-6}" y="${ub+eh/2+4}" text-anchor="end">out</text>`;
+ if(hasB&&S.batP>0&&S.batP<maxU*.97){const yb=yu(S.batP);s+=`<line x1="${L}" x2="${W-Rm}" y1="${yb}" y2="${yb}" class="batlim"/><text x="${L+6}" y="${yb-5}">battery can give up to ${kw(S.batP)}</text>`;}
+ const yc=yu(S.dcap);s+=`<line x1="${L}" x2="${W-Rm}" y1="${yc}" y2="${yc}" class="capd"/>`;
+ SR.forEach(([a,b])=>{s+=`<line x1="${x(a)}" x2="${Math.max(x(a)+3,x(b))}" y1="${yc}" y2="${yc}" class="capw"/>`;});
+ s+=`<text x="${W-Rm-6}" y="${yc-6}" text-anchor="end" class="k">Your cap ${kw(S.dcap)}</text>`;
+ let mi=-1;D.R.forEach((r,i)=>{if(r.p>CAPP&&r.gk>0.05&&(mi<0||r.gk>D.R[mi].gk))mi=i;});
+ if(mi>=0){const r=D.R[mi],lab=kw(r.gk)+(nar?' from the grid':' from the grid in the spike'),hw=lab.length*3.4+4,tx=Math.max(L+hw,Math.min(W-Rm-hw,x(mi+.5))),ty=Math.max(u0+12,yu(r.load+r.gb)-8);s+=`<text x="${tx.toFixed(1)}" y="${ty}" text-anchor="middle" class="k">${lab}</text>`;}
+ /* battery level */
+ if(hasB){const yb=v=>b1-bh*v;
+  s+=`<text x="${L}" y="${b0-10}" class="k">Battery level</text><line x1="${L}" x2="${W-Rm}" y1="${b0}" y2="${b0}" class="gl"/><line x1="${L}" x2="${W-Rm}" y1="${b1}" y2="${b1}" class="axis"/><text x="${L-6}" y="${b0+4}" text-anchor="end">100%</text><text x="${L-6}" y="${b1+4}" text-anchor="end">0%</text>`;
+  if(S.ctrl){const yk=yb(S.keep/100);s+=`<line x1="${L}" x2="${W-Rm}" y1="${yk}" y2="${yk}" class="rule"/><text x="${W-Rm-6}" y="${yk-4}" text-anchor="end">stop selling at ${S.keep}%</text>`;}
   const pts=D.R.map((r,i)=>x(i+.5).toFixed(1)+','+yb(r.soc/S.batK).toFixed(1));
-  s+=`<polygon fill="var(--batsoft)" points="${x(.5)},${b1} ${pts.join(' ')} ${x(287.5)},${b1}"/><polyline fill="none" stroke="var(--batg)" stroke-width="2" points="${pts.join(' ')}"/>`;
-  yEnd=b1;}
- const step=W<520?6:3;for(let hh=0;hh<=24;hh+=step){const X=x(hh*12);s+=`<text x="${X}" y="${H-6}" text-anchor="middle">${hh===0||hh===24?'12am':hh===12?'12pm':(hh%12)+(hh<12?'am':'pm')}</text>`;}
- const sx=x(S.sel+.5);s+=`<line x1="${sx}" x2="${sx}" y1="${top}" y2="${yEnd}" stroke="var(--ink)" stroke-width="1"/><circle cx="${sx}" cy="${yp(D.P[S.sel])}" r="4.5" fill="var(--mag)" stroke="var(--bg)" stroke-width="2"/>`;
- s+=`<rect x="${L}" y="0" width="${W-L-Rm}" height="${H}" fill="transparent" id="hit"/>`;
- svg.innerHTML=s;svg.dataset.l=L;svg.dataset.w=W-L-Rm;}
-const pick=e=>{const r=svg.getBoundingClientRect(),X=e.clientX-r.left,L=+svg.dataset.l,w=+svg.dataset.w;const i=Math.floor((X-L)/w*288);if(i>=0&&i<288){S.sel=i;draw();insp();}};
-svg.addEventListener('pointerdown',e=>{pick(e);svg.setPointerCapture(e.pointerId);});
-svg.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='mouse')pick(e);});
+  s+=`<polygon class="socf" points="${x(.5)},${b1} ${pts.join(' ')} ${x(287.5)},${b1}"/><polyline class="socl" points="${pts.join(' ')}"/>`;
+  if(D.T.flatAt!=null){const fx=x(D.T.flatAt+.5),right=fx>W-Rm-120;s+=`<circle cx="${fx}" cy="${b1}" r="4.5" class="flatdot"/><text x="${right?fx-8:fx+8}" y="${b1-8}" ${right?'text-anchor="end"':''} class="k">Empty at ${hm(D.T.flatAt)}</text>`;}}
+ const step=nar?6:3;for(let hh=0;hh<=24;hh+=step){s+=`<text x="${x(hh*12)}" y="${H-7}" text-anchor="${hh===0?'start':hh===24?'end':'middle'}">${hh===0||hh===24?'12am':hh===12?'12pm':(hh%12)+(hh<12?'am':'pm')}</text>`;}
+ s+=`<rect x="${L}" y="0" width="${pw}" height="${H}" fill="transparent" id="hit"/><g id="dSel"></g>`;
+ svg.innerHTML=s;G={x,yp,yu,top,yEnd,L,pw,H};drawSel();}
+function drawSel(){const g=svg.querySelector('#dSel');if(!g||!G)return;const r=D.R[S.sel],sx=G.x(S.sel+.5),t=hm(S.sel),tw=t.length*7+16,lx=Math.max(G.L+tw/2,Math.min(G.L+G.pw-tw/2,sx));
+ g.innerHTML=`<line x1="${sx}" x2="${sx}" y1="${G.top}" y2="${G.yEnd}" class="selln"/><circle cx="${sx}" cy="${G.yp(r.p)}" r="5" class="seldot"/><circle cx="${sx}" cy="${G.yu(r.load+r.gb)}" r="4" class="seldot2"/><rect x="${lx-tw/2}" y="${G.H-22}" width="${tw}" height="20" rx="10" class="selpill"/><text x="${lx}" y="${G.H-8}" text-anchor="middle" class="selt">${t}</text>`;}
+let playT=null;
+function selChanged(){drawSel();insp();flow();document.querySelectorAll('#mChips .chip').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===S.sel)));}
+function stopPlay(){if(playT){clearTimeout(playT);playT=null;}const b=$('dPlay');b.innerHTML='&#9654; Play the day';b.setAttribute('aria-pressed','false');$('insp').setAttribute('aria-live','polite');}
+function tick(){if(S.sel>=287){stopPlay();return;}S.sel++;selChanged();playT=setTimeout(tick,D.P[S.sel]>CAPP?320:55);}
+$('dPlay').onclick=()=>{if(playT){stopPlay();return;}if(S.sel>=284)S.sel=0;const b=$('dPlay');b.innerHTML='&#10074;&#10074; Pause';b.setAttribute('aria-pressed','true');$('insp').setAttribute('aria-live','off');selChanged();playT=setTimeout(tick,55);};
+$('mChips').onclick=e=>{const b=e.target.closest('[data-m]');if(b){stopPlay();S.sel=+b.dataset.m;selChanged();}};
+const pick=e=>{if(!G)return;const r=svg.getBoundingClientRect(),i=Math.floor((e.clientX-r.left-G.L)/G.pw*288);if(i>=0&&i<288&&i!==S.sel){S.sel=i;selChanged();}};
+svg.addEventListener('pointerdown',e=>{stopPlay();pick(e);svg.setPointerCapture(e.pointerId);});
+svg.addEventListener('pointermove',e=>{if(e.buttons||(e.pointerType==='mouse'&&!playT))pick(e);});
+svg.addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1,Home:-999,End:999}[e.key];if(k==null)return;e.preventDefault();stopPlay();S.sel=Math.max(0,Math.min(287,S.sel+(e.shiftKey?k*12:k)));selChanged();});
 const ro=new ResizeObserver(()=>D&&draw());ro.observe(fig);
-function insp(){const r=D.R[S.sel],k1=S.sel+1;
- const k=v=>'<b>'+kw(v)+'</b>';
- let t=`<b>${hm(S.sel)} to ${hm(k1)}</b> (5 minutes) · price <b>${m$(r.p)}/kWh</b><br>`;
- t+=`The home pulls ${k(r.load)} for these 5 minutes. That's ${kwh(r.load/12)} of energy (kW × 5 ÷ 60).<br>`;
- const parts=[];if(r.sh>0.005)parts.push('solar '+kw(r.sh));if(r.bh>0.005)parts.push('battery '+kw(r.bh));if(r.gh>0.005)parts.push('grid '+kw(r.gh));
- t+='It comes from '+(parts.length?parts.join(', '):'nowhere')+'.';
- if(r.gb>0.005)t+=` The grid also charges the battery with ${k(r.gb)} (price-driven control).`;
- else if(r.bc>0.005)t+=` Spare solar charges the battery with ${k(r.bc)}.`;
- if(S.batK>0)t+=` Battery ${Math.round(r.soc/S.batK*100)}% full.`;
- t+='<br>';
- if(r.g>0){t+=`From the grid: ${kw(r.gk)} × 5 minutes = <b>${kwh(r.g)}</b>. `;
-  if(r.p>1)t+=`The cap covers ${kwh(r.cov)} at $1, the other ${kwh(r.g-r.cov)} pays ${m$(r.p)}. Cost <b>${c$(r.cost)}</b> (no cap: ${c$(r.g*r.p)}).`;
-  else if(r.p<0)t+=`The price is below zero, so that's a <b>${c$(-r.cost)}</b> credit.`;else t+=`Cost <b>${c$(r.cost)}</b> before network charges. The cap does nothing under $1.`;}
- else if(r.e>0)t+=`Sending ${kw(r.ek)} to the grid = <b>${kwh(r.e)}</b>, ${r.p<0?'which <b>costs</b> '+c$(-r.e*r.p)+' at a negative price':'earning '+c$(r.e*r.p)}${r.rule==='sell'?' (the battery is selling)':''}.`;
- else t+='Nothing from the grid in these five minutes.';
+/* the live moment: a small flow picture plus what it costs */
+function flow(){const r=D.R[S.sel],sp=r.p>CAPP,over=sp&&r.gk>S.dcap+1e-6,ex=r.ek>0.005,hasB=S.batK>0;
+ const node=(x,y,c,name,val,sub,dim)=>`<g${dim?' opacity=".45"':''}><rect x="${x}" y="${y}" width="112" height="50" rx="10" class="fn"/><rect x="${x}" y="${y}" width="6" height="50" rx="3" style="fill:${c}"/><text x="${x+14}" y="${y+19}" class="fnn">${name}</text><text x="${x+14}" y="${y+38}" class="fnv">${val}</text>${sub?`<text x="${x+106}" y="${y+19}" text-anchor="end" class="fns">${sub}</text>`:''}</g>`;
+ const E=[['M120,33 C150,33 138,105 160,105',r.sh,'sol',[150,74,'end']],
+  ['M64,58 C64,168 116,177 160,177',r.sb,'sol',[72,146,'start']],
+  ['M220,152 L220,134',r.bh,'bat',[230,148,'start']],
+  [ex?'M276,105 C302,105 290,33 316,33':'M320,33 C290,33 302,105 280,105',ex?r.ek:r.gh,ex?'exp':over?'over':'grid',[292,74,'start']],
+  ['M376,58 C376,168 324,177 280,177',r.gb,'grid',[368,146,'end']]];
+ let s='<defs>'+['sol','bat','grid','over','exp'].map(k=>`<marker id="ar-${k}" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0L10,5L0,10z" class="m-${k}"/></marker>`).join('')+'</defs>';
+ E.forEach(([d,v,k,[lx,ly,an]])=>{if(v>0.01){s+=`<path d="${d}" class="fe fe-${k} fl" style="stroke-width:${(2.5+Math.min(5,v*0.8)).toFixed(1)}" marker-end="url(#ar-${k})"/><text x="${lx}" y="${ly}" text-anchor="${an}" class="fel">${kw(v)}${k==='exp'?' out':''}</text>`;}else s+=`<path d="${d}" class="fe fe-off"/>`;});
+ const pct=hasB?Math.round(r.soc/S.batK*100)+'%':'',bs=!hasB?'':r.bd>0.01?'giving':r.bc>0.01?'charging':'resting';
+ s+=node(8,8,'var(--sol)','Solar',kw(r.sol),'',r.sol<0.01);
+ s+=node(320,8,sp?'var(--over)':'var(--grid)','Grid',pr(r.p)+'/kWh',sp?'spike':r.p<0?'below $0':'',false);
+ s+=node(164,82,'var(--ink)','Home','uses '+kw(r.load),'',false);
+ s+=node(164,154,'var(--batg)','Battery',hasB?pct+' · '+bs:'none','',!hasB);
+ $('flowSvg').innerHTML=s;}
+function insp(){const r=D.R[S.sel],u=S.rates[r.per]||0,pn=PERN[r.per],sp=r.p>CAPP;
+ const st=sp?['st-spk','Spike: the cap kicks in']:r.p<0?['st-neg','Below zero']:['st-ok','Normal price'];
+ let t=`<p class="mh"><b>${hm(S.sel)} to ${hm(S.sel+1)}</b> <span class="state ${st[0]}">${st[1]}</span></p>`;
+ const src=[];if(r.sh>0.005)src.push('solar '+kw(r.sh));if(r.bh>0.005)src.push('battery '+kw(r.bh));if(r.gh>0.005)src.push('grid '+kw(r.gh));
+ t+=`<p>The home is pulling <b>${kw(r.load)}</b>${src.length?': '+src.join(', '):''}.`;
+ if(r.gb>0.005)t+=r.gh>0.005?` The grid is also charging the battery with ${kw(r.gb)}, so the grid runs part of the home and charges the battery at the same time.`:` The grid is charging the battery with ${kw(r.gb)}${r.sb>0.005?' and spare solar adds '+kw(r.sb):''}.`;
+ else if(r.sb>0.005)t+=` Spare solar charges the battery with ${kw(r.sb)}.`;
+ t+='</p>';
+ if(r.g>0){const tot=r.cost+r.netc,no=r.g*r.p+r.netc;
+  if(sp){const cv=Math.min(r.gk,S.dcap);
+   t+=`<p>From the grid: <b>${kw(r.gk)}</b>. Your ${kw(S.dcap)} cap covers ${kw(cv)} of it at $1.10 a kWh. ${r.gk>cv+1e-6?`The other ${kw(r.gk-cv)} pays the spike price, ${m$(r.p)} a kWh. `:''}Plus the ${cc(u)} ${pn} usage charge. These 5 minutes cost <b>${cc(tot)}</b>${no-tot>0.005?` (with no cap: ${cc(no)})`:''}.</p>`;}
+  else t+=`<p>Each kWh from the grid costs ${pr(r.p)} wholesale + ${cc(u)} ${pn} usage charge = <b>${cc(r.p+u)}</b>${r.p+u<0?', a credit':''}. These 5 minutes use ${kwh(r.g)}: <b>${cc(tot)}</b>${tot<0?' credit':''}.${r.gb>0.005&&r.p<0&&r.p+u>0?' The wholesale price is below zero, but the usage charge still applies, so grid charging isn\'t free here.':''}</p>`;}
+ else if(r.e>0)t+=`<p>Sending <b>${kw(r.ek)}</b> to the grid${r.rule==='sell'?' (the battery is selling)':''}. At the wholesale price that ${r.p<0?'<b>costs</b> '+cc(-r.e*r.p):'earns '+cc(r.e*r.p)}, where the quote pays a wholesale export rate.</p>`;
+ else t+='<p>Nothing comes from the grid in these 5 minutes.</p>';
  $('insp').innerHTML=t;}
+
+function moments(){const M=[[84,'7am'],[144,'Midday']];const sr=runs(i=>D.P[i]>CAPP);
+ if(sr.length){let a=sr[0][0],m=a;for(let i=a;i<sr[0][1];i++)if(D.R[i].gk>D.R[m].gk)m=i;M.push([m,'The spike']);}
+ if(D.T.flatAt!=null)M.push([D.T.flatAt,'Battery empty']);M.push([252,'9pm']);M.sort((a,b)=>a[0]-b[0]);
+ $('mChips').innerHTML=M.map(([i,n])=>`<button type="button" class="chip" data-m="${i}" aria-pressed="${i===S.sel}">${n}</button>`).join('');}
+function legend(){const has=k=>D.R.some(r=>parts(r)[k]>0.004);const L=[];
+ L.push('<span><i class="lnk" style="background:var(--mag)"></i>Wholesale price</span>');
+ if(has('sol'))L.push('<span><i style="background:var(--sol)"></i>Solar</span>');
+ if(has('bat'))L.push('<span><i style="background:var(--batg)"></i>Battery</span>');
+ if(has('grid'))L.push('<span><i style="background:var(--grid)"></i>Grid</span>');
+ if(has('gridc'))L.push('<span><i style="background:var(--grid);opacity:.45"></i>Grid charging the battery</span>');
+ if(has('over'))L.push('<span><i style="background:var(--over)"></i>Grid above your cap in a spike: full spike price</span>');
+ if(D.R.some(r=>r.ek>0.004))L.push('<span><i style="background:var(--exp)"></i>Sent to the grid</span>');
+ L.push('<span><i class="lnk" style="background:var(--ink)"></i>Your cap</span>');
+ if(runs(i=>D.P[i]>CAPP).length)L.push('<span><i class="band"></i>Spike: price above $1.10</span>');
+ $('dLeg').innerHTML=L.join('');}
+function dtable(){let h='<tr><th>Hour</th><th>Price (highest)</th><th>Home used</th><th>From solar</th><th>From battery</th><th>From grid</th><th>Sent out</th>'+(S.batK>0?'<th>Battery at end</th>':'')+'</tr>';
+ for(let hh=0;hh<24;hh++){const R=D.R.slice(hh*12,hh*12+12),sum=f=>R.reduce((a,r)=>a+f(r),0)/12,mx=Math.max(...R.map(r=>r.p)),e=R[11];
+  h+=`<tr${mx>CAPP?' class="pick"':''}><td>${hm(hh*12)}</td><td>${pr(mx)}${mx>CAPP?' spike':''}</td><td>${kwh(sum(r=>r.load))}</td><td>${kwh(sum(r=>r.sh))}</td><td>${kwh(sum(r=>r.bh))}</td><td>${kwh(sum(r=>r.gk))}</td><td>${kwh(sum(r=>r.ek))}</td>${S.batK>0?`<td>${Math.round(e.soc/S.batK*100)}%</td>`:''}</tr>`;}
+ $('dTbl').innerHTML=h;}
 
 /* ---------- customer stories ---------- */
 const TYP={fridge:1,lights:1,tv:1,kettle:1,micro:1,split:1,oven:1,cook:1,dish:1,washer:1};
@@ -595,19 +705,19 @@ const STORIES=[
   txt:(D)=>{const R=D.R;let mx=0,mi=0,lo=99;R.forEach((r,i)=>{if(r.load>mx){mx=r.load;mi=i;}if(i<60)lo=Math.min(lo,r.load);});
    return `<b>Homes never use power at a steady rate.</b> This one uses ${D.T.use.toFixed(0)} kWh across the day: about ${kw(lo)} overnight (fridge and standby), short jumps when the kettle or microwave runs, and up to ${kw(mx)} at ${hm(mi)} when cooking starts. Each bar is 5 minutes. A bar's height is how hard the home is pulling right then, so a tall thin bar is a big appliance for a few minutes. Tap any bar to read it.`;}},
  {id:'night',n:'2. No battery, 10-minute night spikes',set:{scen:'night',solar:6.6,batK:0,batP:0,soc0:40,ctrl:false,dcap:0.1,shift:false,apps:{...TYP,split:1},extra:[]},
-  txt:(D)=>{let kWh=0,c=0,nc=0,norm=0;D.R.forEach(r=>{if(r.p>1){kWh+=r.g;c+=r.cost;nc+=r.g*r.p;norm+=r.g*0.2;}});
+  txt:(D)=>{let kWh=0,c=0,nc=0,norm=0;D.R.forEach(r=>{if(r.p>CAPP){kWh+=r.g;c+=r.cost;nc+=r.g*r.p;norm+=r.g*0.2;}});
    return `<b>Why WholeSave doesn't suit a home without a battery.</b> Two price spikes hit tonight, each for just 10 minutes (7:30 pm and 9:40 pm). With no battery, the home can't step away from the grid, so it buys ${kwh(kWh)} during those 20 minutes. That costs <b>${m$(c)}</b> with the 0.1 kW cap, or ${m$(nc)} with no cap. At a normal 20c price the same power would cost ${c$(norm)}. Two short spikes cost more than the rest of the day's power, and spikes like this can happen on many evenings.`;}},
  {id:'smart',n:'3. Battery owner, charges cheap, sells the spike',set:{scen:'spike',solar:10,batK:30,batP:10,soc0:30,ctrl:true,chg:0.02,dis:1,keep:70,dcap:0.1,shift:false,apps:{...TYP},extra:[]},
   txt:(D)=>{const R=D.R,pc=i=>Math.round(R[i].soc/S.batK*100);let top=0;R.forEach(r=>top=Math.max(top,r.soc/S.batK*100));
    const after=R.findIndex((r,i)=>i>200&&r.p<1&&R[i-1].p>=1);
-   return `<b>The battery wakes up at ${pc(84)}% (7 am).</b> Solar starts charging it, and when the price drops to ${c$(S.chg)} or less the charge rule tops it up from the grid too (${kwh(D.T.gbK)} from the grid, ${D.T.gbV<0?'and the customer is paid '+c$(-D.T.gbV)+' for it':'for '+c$(D.T.gbV)}). It reaches ${Math.round(top)}% by the afternoon. When the evening spike hits, the battery runs the home and sells ${kwh(D.T.sell)} to the grid for about ${m$(D.T.sellV)}. ${after>0&&pc(after)>S.keep+2?'The spike ends at '+hm(after)+' with the battery still '+pc(after)+'% full, above the '+S.keep+'% target.':'It stops selling at the '+S.keep+'% target.'} What's left runs the home through the night instead of buying from the grid. Move the "stop selling" slider in More settings to see the trade-off.`;}},
+   return `<b>The battery wakes up at ${pc(84)}% (7 am).</b> Solar starts charging it, and when the price drops to ${c$(S.chg)} or less the charge rule tops it up from the grid too (${kwh(D.T.gbK)} from the grid, ${D.T.gbV<0?'and the customer is paid '+c$(-D.T.gbV)+' for it':'costing '+c$(D.T.gbV)+' with the usage charge'}). It reaches ${Math.round(top)}% by the afternoon. When the evening spike hits, the battery runs the home and sells ${kwh(D.T.sell)} to the grid for about ${m$(D.T.sellV)}. ${after>0&&pc(after)>S.keep+2?'The spike ends at '+hm(after)+' with the battery still '+pc(after)+'% full, above the '+S.keep+'% target.':'It stops selling at the '+S.keep+'% target.'} What's left runs the home through the night instead of buying from the grid. Open Match the customer\'s home and move the "stop selling" slider to see the trade-off.`;}},
  {id:'big',n:'4. 40 kWh battery, almost never uses the grid',set:{scen:'spike',solar:10,batK:40,batP:10,soc0:55,ctrl:false,dcap:0.2,shift:false,apps:{...TYP,dish:0},extra:[{i:220,n:1,over:0.2}]},
-  txt:(D)=>{let sp=null;D.R.forEach((r,i)=>{if(r.p>1&&r.g>0&&!sp)sp=i;});const r=sp!=null?D.R[sp]:null;
-   return `<b>This home uses ${D.T.use.toFixed(0)} kWh today, and solar plus the battery cover ${r?'almost ':''}all of it.</b> `+(r?`The one exception is ${hm(sp)}, right in the $${r.p.toFixed(2)} spike: the oven, cooktop, split system and kettle push the home to ${kw(r.load)}. Solar gives ${kw(r.sh)} and the battery its full ${kw(S.batP)} output, so the last ${kw(r.gk)} comes from the grid for 5 minutes. That's only ${kwh(r.g)} (${kw(r.gk)} × 5 ÷ 60). The ${kw(S.dcap)} cap covers it at $1, so it costs ${c$(r.cost)} instead of ${c$(r.g*r.p)}.`:`It never touched the grid in the spike, so the cap wasn't needed today.`)+` The grid was used for ${kwh(D.T.grid)} in total today.`;}},
+  txt:(D)=>{let sp=null;D.R.forEach((r,i)=>{if(r.p>CAPP&&r.g>0&&!sp)sp=i;});const r=sp!=null?D.R[sp]:null;
+   return `<b>This home uses ${D.T.use.toFixed(0)} kWh today, and solar plus the battery cover ${r?'almost ':''}all of it.</b> `+(r?`The one exception is ${hm(sp)}, right in the $${r.p.toFixed(2)} spike: the oven, cooktop, split system and kettle push the home to ${kw(r.load)}. Solar gives ${kw(r.sh)} and the battery its full ${kw(S.batP)} output, so the last ${kw(r.gk)} comes from the grid for 5 minutes. That's only ${kwh(r.g)} (${kw(r.gk)} × 5 ÷ 60). The ${kw(S.dcap)} cap covers it at $1.10, so it costs ${c$(r.cost)} instead of ${c$(r.g*r.p)}.`:`It never touched the grid in the spike, so the cap wasn't needed today.`)+` The grid was used for ${kwh(D.T.grid)} in total today.`;}},
  {id:'wrong',n:'5. On WholeSave, but better on ZeroHero',set:{scen:'spike',solar:6.6,batK:5,batP:5,soc0:30,ctrl:false,dcap:0.1,shift:false,apps:{fridge:1,lights:1,tv:1,kettle:1,micro:1,ducted:1,oven:1,cook:1,dryer:1,washer:1},extra:[]},
   txt:(D)=>{const r=S.rates,lf=r.dlf*r.mlf,ws=D.T.whole*lf+D.T.net+r.daily+r.memb+S.dcap*r.fee-Math.max(0,D.T.expv*lf),z=zeroHero(D.R);
    return `<b>A small 5 kWh battery and big evening appliances (ducted air, oven, cooktop, dryer).</b> The battery is flat ${D.T.flatAt!=null?'by '+hm(D.T.flatAt):'early'}, so when the evening spike hits the home buys up to ${kw(D.T.spikeKW)} from the grid. On this day WholeSave costs about <b>${m$(ws)}</b>. ZeroHero would cost about <b>${m$(z.c)}</b>, because its prices don't move in a spike and 12 pm to 3 pm is free. This customer needs set prices, not live ones, so offer ZeroHero. <span class="hint" style="display:block;margin-top:6px">ZeroHero sample: AusNet rates from a comparison site, ${m$(ZH.sup)} a day, ${ZH.peak*100}c peak (4 to 11 pm), ${ZH.off*100}c other times, free 12 to 3 pm. Check the current price fact sheet before quoting.</span>`;}}];
-function setStory(id){const st=STORIES.find(x=>x.id===id);if(!st)return;S.story=id;const o=st.set;Object.keys(o).forEach(k=>{S[k]=k==='apps'?{...o[k]}:k==='extra'?o[k].slice():o[k];});
+function setStory(id){const st=STORIES.find(x=>x.id===id);if(!st)return;stopPlay();S.story=id;const o=st.set;Object.keys(o).forEach(k=>{S[k]=k==='apps'?{...o[k]}:k==='extra'?o[k].slice():o[k];});
  const spikeAt=SC[S.scen].sp.length?SC[S.scen].sp[0][0]+4:228;S.sel=id==='big'?220:id==='night'?234:id==='smart'?132:spikeAt;day();}
 $('stChips').innerHTML=STORIES.map(st=>`<button type="button" class="chip" data-st="${st.id}">${st.n}</button>`).join('');
 $('stChips').onclick=e=>{const b=e.target.closest('[data-st]');if(b)setStory(b.dataset.st);};
@@ -622,16 +732,17 @@ function day(){
  document.querySelectorAll('#scChips .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sc===S.scen)));
  $('appsN').textContent=APPS.filter(a=>S.apps[a.id]).map(a=>a.n==='TV'?a.n:a.n.toLowerCase()).join(', ');
  $('apps').innerHTML=APPS.map(a=>{const c=S.apps[a.id]||0;return `<button type="button" class="app" data-a="${a.id}" aria-pressed="${c>0}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[a.id]}</svg>${a.n}<small>${a.kw} kW${a.s?' '+a.s:''}</small>${a.multi&&c>0?'<span class="cnt">×'+c+'</span>':''}</button>`;}).join('');
- draw();insp();storyTxt();window.wsDay={D,S};
+ $('dAdjN').textContent=kw(S.solar)+' solar · '+(S.batK?S.batK+' kWh battery · '+kw(S.batP)+' output':'no battery');
+ draw();insp();flow();storyTxt();moments();legend();dtable();window.wsDay={D,S};
+ if(typeof PART==='undefined'||!PART||PART==='day')try{localStorage.setItem('wsDayS',JSON.stringify(DK.reduce((o,k)=>(o[k]=S[k],o),{})));}catch(e){}
  const saved=T.nocap-T.whole,fee=S.dcap*S.rates.fee;
  $('kpis').innerHTML=`<div><span>Grid usage</span><b>${kwh(T.grid)}</b></div><div><span>Wholesale usage cost</span><b>${m$(T.whole)}</b></div><div class="${saved>0.005?'good':''}"><span>Cap saved today</span><b>${m$(saved)}</b></div><div><span>Cap fee today</span><b>${m$(fee)}</b></div><div><span>Exports earned</span><b>${m$(T.expv)}</b></div><div class="${T.spikeKW>S.dcap+.05?'bad':'good'}"><span>Grid draw in spikes (peak)</span><b>${kw(T.spikeKW)}</b></div>`;
  const need=Math.max(0.1,Math.ceil(T.spikeKW*10)/10);
  let tip;
- if(T.spikeKW===0&&SC[S.scen].sp.length)tip='<b>The battery covered every spike.</b> Nothing came from the grid while the price was above $1, so the default 0.1 kW cap is enough for this home on this day.';
+ if(T.spikeKW===0&&SC[S.scen].sp.length)tip='<b>The battery covered every spike.</b> Nothing came from the grid while the price was above $1.10, so the default 0.1 kW cap is enough for this home on this day.';
  else if(!SC[S.scen].sp.length)tip='<b>No spike today.</b> The cap fee is paid anyway, like insurance. Switch to a spike day to see the cap work.';
- else tip=`<b>In the spike this home pulled up to ${kw(T.spikeKW)} from the grid.</b> A cap of ${kw(need)} would cover all of it (about ${m$(need*S.rates.fee)} a day). <button type="button" class="chip ex" id="useNeed">Try ${kw(need)}</button>`+(T.flatAt!=null?` The battery ran flat at ${hm(T.flatAt)}.`:'')+(S.ctrl&&S.dis<1?' Your discharge rule is under $1, so the battery may empty before the spike arrives.':'');
+ else tip=`<b>In the spike this home pulled up to ${kw(T.spikeKW)} from the grid.</b> A cap of ${kw(need)} would cover all of it (about ${m$(need*S.rates.fee)} a day). <button type="button" class="chip ex" id="useNeed">Try ${kw(need)}</button>`+(T.flatAt!=null?` The battery ran flat at ${hm(T.flatAt)}.`:'')+(S.ctrl&&S.dis<CAPP?' Your discharge rule is under $1.10, so the battery may empty before the spike arrives.':'');
  $('dayTip').innerHTML=tip;const un=$('useNeed');if(un)un.onclick=()=>{S.dcap=need;day();};
- $('alertCount').textContent=`On the day above, a high alert at $0.30 would fire in ${T.hi} five-minute blocks and a low alert at -$0.01 in ${T.lo}.`;
  bill();}
 $('scChips').onclick=e=>{const b=e.target.closest('[data-sc]');if(b){S.scen=b.dataset.sc;day();}};
 $('apps').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=APPS.find(x=>x.id===b.dataset.a),c=S.apps[a.id]||0;S.apps[a.id]=a.multi?(c>=4?0:c+1):(c?0:1);day();};
@@ -664,20 +775,11 @@ function bill(){rpre();winTxt();const n=S.days,k=Math.min(S.spk,n),r=S.rates,lf=
  if(r.fitP||r.fitO)rows.push(sec('Feed-in'),['Feed-in, peak',`${kwh(T.eP)} × ${c4(r.fitP)}`,-T.eP*r.fitP],['Feed-in, other times'+(S.win.fz?' (0c 10am to 2pm)':''),`${kwh(T.eO)} × ${c4(r.fitO)}`,-T.eO*r.fitO]);
  rows.push(sec('Fixed charges'),['Daily charge',`${n} days × ${c4(r.daily)}`,r.daily*n],['Wholesale cap charge',`${kw(S.dcap)} × ${n} days × ${c4(r.fee)}`,S.dcap*r.fee*n],['Membership fee',`${n} days × ${c4(r.memb)}`,r.memb*n]);
  const tot=rows.reduce((a,b)=>a+(b[0]==='§'?0:b[2]),0);
- $('billT').innerHTML=rows.map(x=>x[0]==='§'?`<tr><td colspan="2" class="note" style="color:var(--mag);font-weight:700;padding-top:14px">${x[1]}</td></tr>`:`<tr><td>${x[0]}<small>${x[1]}</small></td><td>${m$(x[2])}</td></tr>`).join('')+`<tr class="t"><td>Total for ${n} days</td><td>${m$(tot)}</td></tr><tr><td colspan="2" class="note"><small>That's ${m$(tot/n)} a day. Without the cap the wholesale usage line would be ${m$(T.nocap*lf)}.</small></td></tr>`;
+ $('billT').innerHTML=rows.map(x=>x[0]==='§'?`<tr><td colspan="2" class="note" style="color:var(--mag);font-weight:700;padding-top:14px">${x[1]}</td></tr>`:`<tr><td>${x[0]}<small>${x[1]}</small></td><td>${m$(x[2])}</td></tr>`).join('')+`<tr class="t"><td>Total for ${n} days</td><td>${m$(tot)}</td></tr><tr><td colspan="2" class="note"><small class="keep">That's ${m$(tot/n)} a day. Without the cap the wholesale usage line would be ${m$(T.nocap*lf)}.</small></td></tr>`;
  $('capF').textContent=`Your cap above: ${kw(S.dcap)} × $${r.fee.toFixed(3)} × ${n} days = ${m$(S.dcap*r.fee*n)}`;meterR();cover();}
 $('days').oninput=e=>{S.days=+e.target.value;bill();};
+$('billWork').onchange=e=>$('billT').classList.toggle('work',e.target.checked);
 $('spk').oninput=e=>{S.spk=+e.target.value;bill();};
-
-/* ---------- basics ---------- */
-const KA=[['kettle','Kettle',2],['split','Split system',1.5],['oven','Oven',2.4],['fridge','Fridge',0.15],['hws','Hot water',3.6]];
-function kconv(){$('kChips').innerHTML=KA.map(a=>`<button type="button" class="chip" data-k="${a[0]}" aria-pressed="${a[0]===S.kapp}">${a[1]}</button>`).join('');
- const a=KA.find(x=>x[0]===S.kapp);$('kMin').value=S.kmin;
- $('kOut').textContent=`${a[2]} kW × ${S.kmin} min = ${kwh(a[2]*S.kmin/60)}`;
- $('kHint').textContent=`In one 5-minute block it uses ${kwh(a[2]/12)}. A ${kw(a[2])} cap would cover exactly that.`;}
-$('kChips').onclick=e=>{const b=e.target.closest('[data-k]');if(b){S.kapp=b.dataset.k;kconv();}};
-$('kMin').oninput=e=>{S.kmin=+e.target.value;kconv();};
-$('capTbl').innerHTML='<tr><td><b>Cap demand</b></td><td>kWh per 5 min</td></tr>'+[0.1,0.6,1.2,3,3.6,6].map(v=>`<tr><td>${kw(v)}</td><td>${kwh(v/12)}</td></tr>`).join('');
 
 /* ---------- daily costs and break-even ---------- */
 const CV={ex:30,grid:2,rate:15};
@@ -758,7 +860,7 @@ function parseMeter(text){
 function meterLoad(text,src){let r;try{r=parseMeter(text);}catch(e){r={days:[]};}
  if(!r.days.length){M.days=null;$('csvMsg').textContent="Couldn't find usage readings in that file. It needs one row per day with 5, 15 or 30-minute readings (like a NEM12 or retailer export), or one row per reading with a date, time and kWh.";meterR();return;}
  M.days=r.days;M.int=r.int;M.src=src;M.fd=Math.min(365,Math.max(1,r.days.length));
- const a=meterA();S.dcap=a.sug;$('csvMsg').textContent=`Loaded ${r.days.length} days of ${r.int}-minute readings. The cap across this page is now set to the suggestion, ${kw(a.sug)}.`;
+ const a=meterA();S.dcap=a.sug;$('csvMsg').textContent=`Loaded ${r.days.length} days of ${r.int}-minute readings. ${PART?"":"The cap across this page is now set to the suggestion, "+kw(a.sug)+"."}`;
  $('csvClear').hidden=false;day();}
 
 function meterA(){const D=M.days,nd=D.length,[h0,h1]=S.win.peak,e0=h0*12,e1=Math.min(288,h1*12);
@@ -780,16 +882,24 @@ function meterR(){if(!$('feeDays'))return;const r=S.rates,f=r.fee;
  const has=!!M.days;$('csvEmpty').hidden=has;$('csvRes').hidden=!has;if(!has)return;
  const a=meterA(),[h0,h1]=S.win.peak,hh=h=>((h+11)%12+1)+(h<12||h===24?'am':'pm'),win=`${hh(h0)} to ${hh(h1)}`;
  $('csvWhat').textContent=`${M.src} · ${a.nd} days · ${M.int}-minute readings · evening means the peak window, ${win}.`;
- $('csvK').innerHTML=`<div><span>Grid use a day</span><b>${kwh(a.tot/a.nd)}</b></div><div><span>Evening grid use a day</span><b>${kwh(a.evS/a.nd)}</b></div><div><span>Evening pull, under this 95% of the time</span><b>${kw(a.p95)}</b></div><div><span>Highest pull in the file</span><b>${kw(a.max)}</b></div>`+(a.exp?`<div><span>Solar sent to grid a day</span><b>${kwh(a.exp/a.nd)}</b></div>`:'');
- const big=a.evS/a.nd>2||a.p95>1.5;
- $('csvTip').innerHTML=(big?`<b>A cap that covers this home's evenings: ${kw(a.sug)}.</b>`:`<b>Suggested cap: ${kw(a.sug)}.</b>`)+` In 95% of evening 5-minute blocks this home pulled ${kw(a.p95)} or less from the grid, so a ${kw(a.sug)} cap covers it fully at $1/kWh. It would cost ${m$(a.sug*r.fee)} a day, ${m$(a.sug*r.fee*91)} a quarter.`+
-  (big?` <br><b>Heads up:</b> this home leans on the grid in the evening. On WholeSave the battery should carry most of the evening. Check the battery is big enough and set up, or talk about ZeroHero if they'd rather not watch prices.`:` The battery is doing most of the work in the evening, which is what WholeSave needs.`)+
-  (M.int>5?` <br>These are ${M.int}-minute readings, which smooth out short bursts. Treat the result as a floor and think about one step up.`:'');
+ const days=M.days.map(([k,d])=>{let t=0,em=0;for(let i=0;i<288;i++){t+=d.imp[i];if(i>=a.e0&&i<a.e1)em=Math.max(em,d.imp[i]*12);}return {k,t,em};});
+ const low=days.filter(x=>x.t<1).length,over=days.filter(x=>x.em>a.sug+1e-9).length,step=OPT.find(c=>c>a.sug+1e-9)||a.sug,avgDay=a.tot/a.nd,batMain=low/a.nd>=0.5;
+ $('csvK').innerHTML=`<div><span>1. Bought from the grid a day</span><b>${kwh(avgDay)}</b><small>under 1 kWh on ${low} of ${a.nd} days</small></div><div class="good"><span>2. Cap we'd suggest</span><b>${kw(a.sug)}</b><small>covers 95% of evening 5-minute blocks</small></div><div class="${over>a.nd*0.2?'bad':''}"><span>3. Days the evening went over it</span><b>${over} of ${a.nd}</b><small>highest pull ${kw(a.max)}</small></div>`;
+ const lean=a.evS/a.nd>2||a.p95>1.5;
+ $('csvTip').innerHTML=(batMain?`<b>The battery is this home's main protection.</b> On ${low} of ${a.nd} days it bought under 1 kWh from the grid, so a low cap can make sense, as long as most days look like this. `:'')+
+  `<b>Based on this data, we'd suggest a cap of ${kw(a.sug)}.</b> In 95% of evening 5-minute blocks the home pulled ${kw(a.p95)} or less from the grid. `+
+  (over<=Math.max(1,a.nd*0.1)?`It went over that on ${over} of ${a.nd} days, so those look like one-offs.`:`It went over that on ${over} of ${a.nd} days, so it's a pattern. The customer might prefer one step up, ${kw(step)}.`)+
+  ` That's about ${m$(a.sug*r.fee)} a day.`+
+  `<p class="say" style="margin:10px 0 0">"Looking at your meter data, I'd suggest a cap of ${kw(a.sug)}. You can check this yourself any time: in your battery or solar app, look at how much you pull from the grid in the evenings. The most you usually pull, in kW, should be a good guide for your cap."</p>`+
+  (lean?`<p style="margin:8px 0 0"><b>Heads up:</b> this home leans on the grid in the evening. On WholeSave the battery should carry most of the evening, so check the battery is set up and big enough, or talk about ZeroHero if they'd rather not watch prices.</p>`:'')+
+  (M.int>5?`<p class="hint" style="margin:6px 0 0">These are ${M.int}-minute readings, which smooth out short bursts, so treat the suggestion as a minimum.</p>`:'')+
+  (PART?`<p style="margin:10px 0 0"><button type="button" class="chip ex" data-sug="${a.sug}">Suggest ${kw(a.sug)} on this call</button>${over>Math.max(1,a.nd*0.1)?` <button type="button" class="chip" data-sug="${step}">Suggest ${kw(step)}</button>`:''}</p>`:'');
  $('csvT').innerHTML='<tr><th>Cap</th><th>Covers each 5 min</th><th>Evening blocks fully covered</th><th>Evening grid kWh covered</th><th>Evening kWh above cap, a day</th><th>Fee for '+M.fd+' days</th></tr>'+
   a.opts.map(o=>`<tr class="${o.c===S.dcap?'pick':''}"><td><b>${kw(o.c)}</b>${o.c===a.sug?' <small style="color:var(--dem);font-weight:700;display:inline">suggested</small>':''}${o.c===S.dcap?'<small>in use on this page</small>':`<br><button type="button" data-cap="${o.c}">Use this</button>`}</td><td>${kwh(o.c/12)}</td><td>${(o.blocks*100).toFixed(1)}%</td><td>${(o.energy*100).toFixed(0)}%</td><td>${kwh(o.above)}</td><td>${m$(o.c*r.fee*M.fd)}<small>${kw(o.c)} × $${r.fee.toFixed(3)} × ${M.fd}</small></td></tr>`).join('');
  const wd=a.worst[0].split('-');
  $('csvNote').textContent=`Worst evening in the file: ${wd[2]}/${wd[1]}/${wd[0]}. Usage above the cap is charged the full wholesale price, which in a spike can be above $20 a kWh. Seasons matter: check a winter month too if this file is summer only. Always confirm the cap fee on the customer's quote.`;}
-$('csvT').onclick=e=>{const b=e.target.closest('[data-cap]');if(b){S.dcap=+b.dataset.cap;day();}};
+$('csvT').onclick=e=>{const b=e.target.closest('[data-cap]');if(b){S.dcap=+b.dataset.cap;day();if(PART)parent.postMessage({wsCap:S.dcap},'*');}};
+$('csvTip').onclick=e=>{const b=e.target.closest('[data-sug]');if(b)parent.postMessage({wsCap:+b.dataset.sug},'*');};
 $('feeDays').oninput=e=>{M.fd=+e.target.value;meterR();};
 $('csvIn').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>20e6){$('csvMsg').textContent='That file is over 20 MB. Try a shorter date range.';return;}
  $('csvMsg').textContent='Reading…';f.text().then(t=>meterLoad(t,'Customer file')).catch(()=>{$('csvMsg').textContent="Couldn't read that file.";});e.target.value='';};
@@ -807,18 +917,18 @@ $('csvDemo').onclick=()=>{/* made-up home: 13.5 kWh battery that runs flat on a 
 
 /* ---------- jargon buster ---------- */
 const JX=[
- ['wholesale','Wholesale price (spot price)','The market price for power right now. AEMO, the market operator, sets a new one for each state every five minutes. Range about -$1 to $23.20 a kWh.','It\'s the price power is trading at in the market right now. It changes every five minutes, and on WholeSave that\'s the price you pay for grid power.'],
+ ['wholesale','Wholesale price (spot price)','The market price for power right now. AEMO, the market operator, sets a new one for each state every five minutes. Range about -$1.10 to $25.52 a kWh including GST ($23.20 + GST at the top).','It\'s the price power is trading at in the market right now. It changes every five minutes, and on WholeSave that\'s the price you pay for grid power.'],
  ['aemo','AEMO and the NEM','AEMO is the Australian Energy Market Operator. It runs the National Electricity Market (NEM), the market that connects QLD, NSW, ACT, VIC, SA and TAS. Not WA or the NT.','AEMO is the independent operator that runs the electricity market. It sets the wholesale price, not GloBird.'],
  ['interval','5-minute interval','The market settles every five minutes, so there are 288 prices a day. The smart meter records usage in the same blocks, and each block is charged at its own price.','Your meter measures your usage in five-minute blocks, and each block is charged at the price for those five minutes.'],
  ['kw','kW and kWh','kW is power: how hard something is pulling right now. kWh is energy: how much was used over time. 2 kW for 30 minutes = 1 kWh.','Think of kW as the speed and kWh as the distance. A 2 kW heater running for an hour uses 2 kWh.'],
  ['wusage','Wholesale usage','The bill line for grid power charged at wholesale prices, after the cap. It shows grid kWh × weighted average price × DLF × MLF.','That\'s the cost of the power you took from the grid, at the market prices when you used it.'],
- ['wavg','Weighted average price','One price that sums up thousands of five-minute prices, weighted by how much was used in each. Using more when prices are low pulls it down.','The bill can\'t list every five-minute price, so it shows one average, weighted by when you actually used power. Use more at cheap times and your average drops.'],
+ ['wavg','Weighted average price','One price that sums up thousands of five-minute prices, weighted by how much was used in each. Using more when prices are low pulls it down.','The bill can\'t list every five-minute price, so it shows one average, weighted by when you actually used power. Use more at cheap times and your average should drop.'],
  ['dlf','DLF (distribution loss factor)','A small adjustment for power lost in the local poles and wires between the substation and the home. It\'s set for each network area and connection type, approved by the regulator (AER) and published each year, usually from 1 July. Every retailer applies the same DLF to the same address.','A little power is lost as heat in the wires on the way to your home. The DLF adds that back on. It\'s set each year for your area by the industry regulator, so every retailer uses exactly the same number for your address. Changing provider won\'t change it.'],
  ['mlf','MLF (marginal loss factor)','An adjustment for power lost on the high-voltage transmission lines from power stations to the region. AEMO calculates and publishes it each year, usually from 1 July. It can be a bit above or below 1. Every retailer uses the same MLF for the same location.','This one covers losses on the big transmission lines from the power stations. The market operator sets it every year, and it\'s the same whoever your retailer is. It can even be slightly below 1, which lowers the cost a little.'],
  ['loss','Why loss factors are on the bill','Wholesale price × DLF × MLF. With the sample bill: 1.0699 × 0.9978 = 1.0675, so the wholesale part is about 6.75% above the raw market price. Fixed-rate plans have the same losses built into their rates. WholeSave just shows them.','Every plan pays for these losses. On a fixed plan they\'re hidden inside the rate. On WholeSave you see them on the bill because you pay the real market price.'],
  ['wexp','Wholesale export','A credit for power sent to the grid, valued at wholesale prices for that time (weighted average, with loss factors). Whether and how it\'s paid depends on the state and the quote. In VIC and NSW a negative total is adjusted up to $0.','When you send power to the grid, you get a credit based on the market price at that time. Your quote shows exactly how exports are paid.'],
  ['fit','Feed-in tariff (FiT)','A set rate per kWh exported, often by time band. The VIC sample pays 3c from 4pm to 9pm, 0c from 10am to 2pm and 0.1c at other times.','That\'s a set rate for the solar you send to the grid. It depends on the time of day, and it\'s on your quote.'],
- ['cap','Price cap ($1/kWh)','The most covered grid usage costs in a spike: 100c ex GST, 110c inc GST. The bill may call it the Wholesale Ceiling. It only applies when the price is above $1.','When prices go above $1 a kWh, the cap means your covered usage costs no more than $1 a kWh.'],
+ ['cap','Price cap ($1.10/kWh)','The most covered grid usage costs in a spike: $1.10 a kWh inc GST ($1 + GST). Always quote the $1.10. The bill may call it the Wholesale Ceiling. It only applies when the price is above $1.10.','When prices go above $1.10 a kWh, the cap means your covered usage costs no more than $1.10 a kWh, including GST.'],
  ['capd','Cap demand (kW)','How much grid usage the cap covers, in kW. Each five minutes it covers kW ÷ 12 kWh. Default 0.1 kW on every quote.','It\'s how much power the cap protects. A 1.2 kW cap covers a home pulling up to 1.2 kW from the grid during a spike.'],
  ['capfee','Cap fee','The daily price for each kW of cap demand, on the quote. Charged every day, spike or not.','It\'s a small daily fee for each kW of cap, like an insurance premium.'],
  ['capchg','Cap charge','The bill line for the cap: cap demand × cap fee × days on the bill. Example: 1.2 kW × $0.55 × 28 days = $18.48.','That\'s your cap fee added up for the bill: your cap in kW, times the daily rate, times the days.'],
@@ -827,21 +937,33 @@ const JX=[
  ['memb','Membership fee','$22 a month for access to wholesale prices, charged as $0.7213 a day ($264 a year).','It\'s $22 a month to access wholesale prices, shown on your bill as about 72c a day.'],
  ['tou','Peak, off-peak and solar soak','Network and other usage charges per kWh, billed on top of the wholesale price, by time of day. VIC sample: peak 4pm to 9pm, off-peak 9pm to 11am, solar soak 11am to 4pm. NSW: peak 4pm to 11pm, off-peak the rest. Solar soak is VIC only.','On top of the wholesale price, each kWh from the grid has a usage charge that depends on the time of day. It\'s cheapest in the middle of the day.'],
  ['dnsp','Network (distributor)','The company that owns the poles and wires in the area, like Ausgrid, Endeavour, Essential, CitiPower, Powercor, AusNet, Jemena or United Energy. It sets the network part of the rates, which is why rates differ by address.','Your network is the company that owns the poles and wires in your street. Its charges are passed through by every retailer, so they depend on where you live.'],
- ['gst','Inc GST and ex GST','Prices to customers are usually shown including 10% GST. The cap is 100c ex GST, which is 110c inc GST.','Prices on your quote include GST unless it says otherwise.'],
- ['spike','Price spike and market price cap','A spike is when the price jumps high, usually on hot or cold evenings. The market price cap is the most the price can reach: $23.20 a kWh from 1 July 2026. Agents must say prices can go above $20.','A spike is when prices jump for a short time, usually on very hot or cold evenings. Prices can go above $20 a kWh, which is why the battery and cap matter.'],
- ['neg','Negative prices','When there\'s more power than demand, often sunny middle of the day, the price drops below zero. Grid usage earns a credit. Wholesale exports at that time can cost money.','Sometimes there\'s so much solar that the price goes below zero, and you\'re paid to use power. It\'s a great time to charge the battery or run appliances.'],
+ ['gst','Inc GST and ex GST','Always quote prices to customers including 10% GST. The cap is $1.10 inc GST ($1 + GST). When you type rates into this page, use the inc GST ones from the quote.','Prices on your quote include GST unless it says otherwise.'],
+ ['spike','Price spike and market price cap','A spike is when the price jumps high, usually on hot or cold evenings. The market price cap is the most the price can reach: $23.20 a kWh + GST ($25.52 inc GST) from 1 July 2026. Agents must say prices can go above $20.','A spike is when prices jump for a short time, usually on very hot or cold evenings. Prices can go above $20 a kWh, which is why the battery and cap matter.'],
+ ['neg','Negative prices','When there\'s more power than demand, often sunny middle of the day, the price drops below zero. Each kWh from the grid then costs the wholesale price plus the time-of-day usage charge, which is often a credit overall. The grid can run the home and charge the battery at the same time. Wholesale exports at that time can cost money.','Sometimes there\'s so much solar that the price goes below zero. Each kWh then costs that negative price plus your usage charge for the time of day, so you\'re often paid to use power. It can be a good time to charge the battery or run appliances.'],
  ['pdc','Price-driven control','A GloBird app feature for a linked battery: charge when the price is at or below a set number, discharge when at or above one, up to a target battery %.','You set price rules in the GloBird app, and your battery follows them automatically.'],
  ['inv','Battery output vs storage','Output (kW) is how much the battery can supply at once, the lower of the inverter rating and the battery\'s max discharge. Storage (kWh) is how long it lasts.','Output is how much the battery can power at once. Storage is how long it can keep going.'],
  ['nmi','NMI','National Metering Identifier, the unique number for the connection point, shown on the bill. Keep it private.','It\'s the ID number for your electricity connection, printed on your bill.'],
- ['nem12','Interval data (NEM12)','The meter\'s usage readings in 5, 15 or 30-minute blocks. Customers can download it from their retailer, and the Meter data section of this playground reads it to suggest a cap.','It\'s your detailed usage history from your meter. Your current retailer can send it, and it helps us pick the right cap.'],
- ['smart','Smart meter','A meter that records usage in short intervals and is read remotely. WholeSave needs one that reads every 30 minutes or less.','A smart meter records your usage every few minutes and sends it to us automatically.']
+ ['nem12','Interval data (NEM12)','The meter\'s usage readings in 5, 15 or 30-minute blocks. Customers can download it from their retailer, and the Meter data section of this playground reads it to suggest a cap.','It\'s your detailed usage history from your meter. Your current retailer can send it, and it can help us suggest a cap.'],
+ ['smart','Smart meter','A meter that records usage in short intervals and is read remotely.','A smart meter records your usage every few minutes and sends it to us automatically.']
 ];
 function jx(){const t=($('jxQ').value||'').toLowerCase();
  $('jxList').innerHTML=JX.filter(j=>!t||(j[1]+' '+j[2]+' '+j[3]).toLowerCase().includes(t)).map(j=>`<details class="gl" id="j-${j[0]}"${t?' open':''}><summary>${j[1]}</summary><p>${j[2]}</p><p class="say">${j[3]}</p></details>`).join('')||'<p class="hint">No match. Try a simpler word.</p>';}
 $('jxQ').oninput=jx;
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#j-"]');if(!a)return;e.preventDefault();$('jxQ').value='';jx();const d=document.getElementById(a.getAttribute('href').slice(1));if(d){d.open=true;d.scrollIntoView({block:'center'});d.querySelector('summary').focus();}});
 
-block();day();kconv();jx();
+const PART=new URLSearchParams(location.search).get('part');
+/* the bill page follows the day set up on the A day on WholeSave page (both are embedded copies of this file) */
+function loadDay(){try{const o=JSON.parse(localStorage.getItem('wsDayS')||'null');if(o)DK.forEach(k=>{if(k in o)S[k]=o[k];});}catch(e){}}
+if(PART==='bill'){loadDay();window.addEventListener('storage',e=>{if(e.key==='wsDayS'){loadDay();day();}});}
+block();day();jx();
+if(PART){document.documentElement.classList.add('embed');
+ const keep={block:['block'],day:['day'],bill:['bill','cover'],meter:['meter'],jargon:['basics']}[PART]||[];
+ document.querySelectorAll('section.band').forEach(x=>{if(!keep.includes(x.id))x.hidden=true;});
+ const post=()=>parent.postMessage({wsH:Math.ceil(document.documentElement.getBoundingClientRect().height),part:PART},'*');
+ new ResizeObserver(post).observe(document.body);post();
+ window.addEventListener('message',e=>{const d=e.data||{};if(d.wsFee!=null&&isFinite(+d.wsFee)){S.rates.fee=+d.wsFee;day();}});
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#j-"]');if(a&&PART!=='jargon'){e.preventDefault();e.stopImmediatePropagation();parent.postMessage({wsGo:'jargon',id:a.getAttribute('href').slice(1)},'*');}},true);}
+if(location.hash.indexOf('#j-')===0){const d=document.getElementById(location.hash.slice(1));if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'center'}),80);}}
 }
 </script>
 <script>
