@@ -274,23 +274,93 @@ svg.day{width:100%;height:auto;display:block;margin-top:12px;background:var(--la
   .dstats{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion: reduce){.day .flow{animation:none;stroke-dasharray:none}}
+/* ---------- layout: side menu | call guide | AI chat ---------- */
+.top{display:flex;align-items:center;gap:12px;padding:10px 18px;min-height:56px}
+.brand{font-family:var(--display);font-size:1.45rem;font-weight:700;margin-right:auto;line-height:1}
+.brand small{font-family:var(--body);font-size:.8rem;font-weight:500;color:var(--muted);margin-left:8px}
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr) 390px;align-items:start}
+.side{position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;padding:18px 12px 24px;border-right:1px solid var(--rule)}
+.grp{font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 10px 6px}
+.grp:first-child{margin-top:0}
+.side .tab,.sbtn{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;border:0;border-left:4px solid transparent;border-radius:0 6px 6px 0;padding:10px 12px;font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--muted);line-height:1.1;text-decoration:none}
+.side .tab:hover,.sbtn:hover{color:var(--ink);background:var(--surface)}
+.side .tab[aria-current="page"]{color:var(--ink);border-left-color:var(--ink);background:var(--surface)}
+.side .tab.main{font-size:1.45rem;color:var(--ink)}
+.sbtn .ext{font-family:var(--body);font-size:.8rem;margin-left:auto}
+main{min-width:0;padding-top:8px}
+/* chat */
+.chat{position:sticky;top:56px;height:calc(100vh - 56px);display:flex;flex-direction:column;border-left:1px solid var(--rule);background:var(--surface)}
+.chat-h{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--rule)}
+.chat-h b{font-family:var(--display);font-size:1.4rem;line-height:1}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
+.dot.on{background:var(--credit)} .dot.busy{background:var(--cap)}
+.chat-h span{font-size:.82rem;color:var(--muted);margin-right:auto}
+.chat-x{display:none;background:transparent;border:1px solid var(--rule);border-radius:4px;padding:5px 10px;color:var(--ink);font-size:.85rem}
+.chat-log{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.msg{max-width:94%;font-size:.95rem;line-height:1.45}
+.msg p{margin:0}
+.msg.me{align-self:flex-end;background:var(--ink);color:var(--paper);padding:9px 12px;border-radius:12px 12px 2px 12px;white-space:pre-wrap}
+.msg.bot{align-self:flex-start;background:var(--paper);border:1px solid var(--rule);padding:11px 13px;border-radius:12px 12px 12px 2px}
+.msg.bot .say{margin:8px 0 0;font-size:1rem}
+.msg.bot small{display:block;color:var(--muted);font-size:.78rem;margin-top:6px}
+.msg .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.msg .acts button,.qchips button{background:var(--surface);border:1px solid var(--rule);border-radius:99px;padding:5px 11px;font-size:.82rem;font-weight:600;color:var(--ink)}
+.msg .acts button:hover,.qchips button:hover{border-color:var(--ink)}
+.msg.err{border-color:var(--spike)}
+.qchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.think{color:var(--muted);font-style:italic}
+.chat-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:end;padding:10px 12px;border-top:1px solid var(--rule);background:var(--surface)}
+.chat-in textarea{width:100%;resize:none;min-height:44px;max-height:140px;border:1px solid var(--rule);border-radius:8px;padding:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:16px;line-height:1.35}
+.chat-in button{height:44px;border-radius:8px;border:0;font-weight:600;padding:0 14px}
+#send{background:var(--ink);color:var(--paper)}
+#mic{background:var(--paper);border:1px solid var(--rule);color:var(--ink);width:44px;padding:0;display:flex;align-items:center;justify-content:center}
+#mic[hidden]{display:none}
+#mic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#mic.on{background:var(--spike);color:#fff;border-color:transparent}
+.chat-foot{font-size:.76rem;color:var(--muted);padding:0 14px 10px;margin:0;display:flex;gap:8px;align-items:center}
+.chat-foot button{margin-left:auto;white-space:nowrap;flex:none;background:transparent;border:0;color:var(--muted);text-decoration:underline;font-size:.78rem;padding:0}
+.chat-fab{display:none}
+@media (max-width:1180px){
+  .shell{grid-template-columns:200px minmax(0,1fr)}
+  .chat{position:fixed;right:12px;bottom:12px;top:auto;width:min(400px,calc(100vw - 24px));height:min(640px,calc(100vh - 90px));border:1px solid var(--rule);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.25);z-index:50;overflow:hidden}
+  .chat:not(.open){display:none}
+  .chat-x{display:block}
+  .chat-fab{display:flex;align-items:center;gap:8px;position:fixed;right:16px;bottom:16px;z-index:49;background:var(--ink);color:var(--paper);border:0;border-radius:99px;padding:13px 18px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .chat.open~.chat-fab{display:none}
+  main{padding-bottom:70px}
+}
+@media (max-width:760px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:sticky;top:56px;z-index:20;background:var(--paper);display:flex;gap:2px;overflow-x:auto;max-height:none;height:auto;padding:6px 8px;border-right:0;border-bottom:1px solid var(--rule);scrollbar-width:none}
+  .side::-webkit-scrollbar{display:none}
+  .grp{display:none}
+  .side .tab,.sbtn{width:auto;flex:none;border-left:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 10px;font-size:1.05rem;white-space:nowrap}
+  .side .tab.main{font-size:1.05rem}
+  .side .tab[aria-current="page"]{border-bottom-color:var(--ink);background:transparent}
+  .brand small{display:none}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
-<div class="top">
-  <div class="wrap">
-    <div class="tabs" role="tablist" aria-label="Guide sections">
-      <button class="tab" role="tab" id="t-start" aria-controls="p-start" aria-selected="true">Start here</button>
-      <button class="tab" role="tab" id="t-call" aria-controls="p-call" aria-selected="false" tabindex="-1">On the call</button>
-      <button class="tab" role="tab" id="t-faq" aria-controls="p-faq" aria-selected="false" tabindex="-1">Cap FAQ</button>
-      <button class="tab" role="tab" id="t-know" aria-controls="p-know" aria-selected="false" tabindex="-1">Cheat sheet</button>
-    </div>
-    <a class="calcbtn pglink" href="playground.html" target="_blank" rel="noopener">Playground</a><button type="button" class="calcbtn" id="openCalc">Cap calculator</button>
-    <button type="button" class="reset" id="reset">New call</button>
-  </div>
-</div>
+<header class="top">
+  <span class="brand">WholeSave<small>call guide</small></span>
+  <button type="button" class="reset" id="reset">New call</button>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Guide">
+  <p class="grp">On a call</p>
+  <button class="tab main" id="t-call" aria-controls="p-call">Call guide</button>
+  <p class="grp">Tools</p>
+  <button type="button" class="sbtn" id="openCalc">Cap calculator</button>
+  <a class="sbtn" id="pgLink" href="playground.html" target="_blank" rel="noopener">Playground <span class="ext" aria-hidden="true">&#8599;</span><span class="sr">(opens in a new tab)</span></a>
+  <p class="grp">Training refreshers</p>
+  <button class="tab" id="t-start" aria-controls="p-start">WholeSave basics</button>
+  <button class="tab" id="t-faq" aria-controls="p-faq">Cap FAQ</button>
+  <button class="tab" id="t-know" aria-controls="p-know">Cheat sheet</button>
+</nav>
 <main>
-<section class="panel" id="p-start" role="tabpanel" aria-labelledby="t-start" hidden>
+<section class="panel" id="p-start" aria-labelledby="t-start" hidden>
   <div class="wrap">
     <div class="intro">
       <h1>WholeSave, explained simply.</h1>
@@ -352,7 +422,7 @@ svg.day{width:100%;height:auto;display:block;margin-top:12px;background:var(--la
 </section>
 
 
-<section class="panel" id="p-call" role="tabpanel" aria-labelledby="t-call" hidden>
+<section class="panel" id="p-call" aria-labelledby="t-call" hidden>
   <div class="wrap">
     <nav class="prog" id="prog" aria-label="Call steps"></nav>
 
@@ -383,7 +453,7 @@ svg.day{width:100%;height:auto;display:block;margin-top:12px;background:var(--la
       <p class="say">Wholesale prices change every five minutes as supply and demand change. They can fall to minus $1 per kilowatt-hour or rise above $20. When the price goes below zero, you get a credit for all the electricity you use in that five-minute block. Your fixed charges still apply. Depending on when and how much electricity you use, WholeSave could cost you less or more than a fixed-price plan.</p></div>
       <div class="feat"><h3>Then: how they stay in control</h3>
       <p class="say">Your battery is your main protection. The cap covers what it can't: if it runs flat, or the house pulls more than it can supply. In the GloBird app you can set price alerts, and once your battery is linked, set rules to charge it when prices are low and use it when prices are high.</p>
-      <p class="tip"><b>Tip:</b> customers who hear the risk from you are far less likely to call back upset. Want to see the $2 example move? Open the <a href="playground.html" target="_blank" rel="noopener">playground</a>.</p></div>
+      <p class="tip"><b>Tip:</b> customers who hear the risk from you are far less likely to call back upset. Want to see the $2 example move? Open the <a href="https://claude.ai/artifact/7CTSPKrvHCRsGdLMK8tpS7" target="_blank" rel="noopener">playground</a>.</p></div>
     </div>
 
     <div class="step" data-step="2" hidden>
@@ -473,7 +543,7 @@ svg.day{width:100%;height:auto;display:block;margin-top:12px;background:var(--la
   </div>
 </section>
 
-<section class="panel" id="p-faq" role="tabpanel" aria-labelledby="t-faq" hidden>
+<section class="panel" id="p-faq" aria-labelledby="t-faq" hidden>
   <div class="wrap">
     <div class="intro">
       <h1>Cap questions</h1>
@@ -484,7 +554,7 @@ svg.day{width:100%;height:auto;display:block;margin-top:12px;background:var(--la
   </div>
 </section>
 
-<section class="panel" id="p-know" role="tabpanel" aria-labelledby="t-know" hidden>
+<section class="panel" id="p-know" aria-labelledby="t-know" hidden>
   <div class="wrap">
     <div class="intro">
       <h1>Cheat sheet</h1>
@@ -513,8 +583,23 @@ svg.day{width:100%;height:auto;display:block;margin-top:12px;background:var(--la
     <div class="card"><h3>Changing the cap</h3><p>Before any cap period, usually quarterly. Raise a Change Price Plan activity.</p></div>
   </div>
 </section>
-</main>
 <footer><div class="wrap">Guide for agents. Checked against GloBird's WholeSave page and FAQ and the AEMC 2026-27 market price cap ($23,200/MWh from 1 July 2026). The 0.1 kW default and quarterly changes come from internal material; the $0.374 cap fee (inc GST) comes from one NSW rate card. Rates differ by state, so always use the customer's quote. Appliance figures are typical. Confirm current GloBird WholeSave terms before quoting.</div></footer>
+</main>
+<aside class="chat" id="chat" aria-label="AI helper">
+  <div class="chat-h"><i class="dot" id="aiDot"></i><b>AI helper</b><span id="aiState">Connecting…</span><button type="button" class="chat-x" id="chatX">Hide</button></div>
+  <div class="chat-log" id="chatLog" aria-live="polite">
+    <div class="msg bot"><p>Customer asked something you're not sure about? Type what they said. You'll get a quick answer from this guide and a line you can read out.</p>
+      <div class="qchips" id="qchips"><button type="button">What if my battery runs flat?</button><button type="button">Why is the cap in kW?</button><button type="button">Is the Energy Made Easy price what I'll pay?</button></div></div>
+  </div>
+  <form class="chat-in" id="chatForm">
+    <button type="button" id="mic" hidden aria-label="Speak instead of typing" title="Speak instead of typing"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <textarea id="chatQ" rows="1" placeholder="What did the customer say?" aria-label="What did the customer say?"></textarea>
+    <button type="submit" id="send">Ask</button>
+  </form>
+  <p class="chat-foot"><span id="chatNote">Answers come from this guide. Rates are always on the customer's quote.</span><button type="button" id="chatClear">Clear chat</button></p>
+</aside>
+<button type="button" class="chat-fab" id="chatFab" aria-controls="chat">AI helper</button>
+</div>
 
 <script>
 (function(){
@@ -526,7 +611,7 @@ svg.day{width:100%;height:auto;display:block;margin-top:12px;background:var(--la
   function kw(v){ return (v%1?v.toFixed(1):v.toFixed(0))+' kW'; }
 
   var tabs=[$('t-start'),$('t-call'),$('t-faq'),$('t-know')], panels=[$('p-start'),$('p-call'),$('p-faq'),$('p-know')];
-  function showTab(i){ tabs.forEach(function(t,k){ t.setAttribute('aria-selected',String(k===i)); t.tabIndex=k===i?0:-1; panels[k].hidden=k!==i; }); try{ localStorage.setItem('wsTab',i); }catch(e){} window.scrollTo(0,0); }
+  function showTab(i){ tabs.forEach(function(t,k){ if(k===i) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current'); panels[k].hidden=k!==i; }); try{ localStorage.setItem('wsTab2',i); }catch(e){} window.scrollTo(0,0); }
   tabs.forEach(function(t,i){ t.addEventListener('click',function(){ showTab(i); }); });
 
   var NAMES=['Qualify','Features','Costs','Cap','Quote'], cur=0, steps=document.querySelectorAll('.step');
@@ -715,7 +800,7 @@ svg.day{width:100%;height:auto;display:block;margin-top:12px;background:var(--la
   $('reset').addEventListener('click',function(){
     A={}; C=freshC(); FINAL=0.1; $('flatChk').checked=false; $('realChk').checked=false; $('knownIn').value=''; $('knownMsg').textContent='';
     document.querySelectorAll('#checks input').forEach(function(c){ c.checked=false; }); $('doneMsg').textContent='';
-    renderFit(); renderCap(); showTab(1); go(0);
+    renderFit(); renderCap(); showTab(1); go(0); clearChat();
   });
 
     /* ---------- START HERE: day on WholeSave ---------- */
@@ -857,8 +942,125 @@ svg.day{width:100%;height:auto;display:block;margin-top:12px;background:var(--la
   $('toCall').addEventListener('click',function(){ showTab(1); go(0); });
   renderDay(); renderMyths(); renderQuiz();
 
+  /* ---------- AI helper (live chat) ---------- */
+  var CL=window.claude&&claude.use?claude:null;
+  var SAMPLE=CL?CL.use('sample').catch(function(){return null;}):Promise.resolve(null);
+  var HIST=[], busy=false, ctl=null, aiOff=false, TTS=null, KB='';
+  var EXTRA='Key facts (always true): Wholesale price changes every 5 minutes, from about -$1 to above $20 a kWh (market cap $23.20). Use the mandatory wording "above $20". '+
+    'Price cap is $1/kWh (100c ex GST, 110c inc GST) and only applies above $1. Cap demand is in kW; kW divided by 12 = kWh covered in each 5 minutes. '+
+    'Every quote starts at a 0.1 kW cap. The cap can be changed once per quarter, before the next cap period, through a Change Price Plan activity. '+
+    'Cap fee: a small daily fee for each kW of cap (kW x daily rate x days), charged spike or not; the rate is on the quote and varies by area. '+
+    'Membership fee: $22 a month, charged as $0.7213 a day, $264 a year. '+
+    'Peak, off-peak (and solar soak in VIC only) usage charges are billed on top of the wholesale price. Rates, time periods and feed-in vary by area and network, so real figures come from the sales portal quote for the customer\'s address. '+
+    'Who it suits: engaged customers with solar and a large battery who can shift usage and accept price risk. No battery: offer FullHouse or GloHome. Battery but wants set and forget: offer ZeroHero. Life support customers cannot take WholeSave. '+
+    'Energy Made Easy prices are an estimate from past wholesale prices, not what the customer will pay. '+
+    'Customers can download 5 or 30-minute interval (meter) data from their current retailer to help pick a cap; the playground has a meter data cap finder. '+
+    'The GloBird app shows the live price and forecast, has high and low price alerts, and price-driven control rules for a linked battery.';
+  function clean(s){ return s.replace(/\s+/g,' ').trim(); }
+  function buildKB(){
+    var parts=[['CALL GUIDE (on the call, steps 1-5)','p-call'],['CHEAT SHEET','p-know'],['WHOLESAVE BASICS','p-start']].map(function(p){
+      var el=$(p[1]).cloneNode(true); el.querySelectorAll('#calc,svg,.prog,.nav,#quiz').forEach(function(n){ n.remove(); });
+      return p[0]+':\n'+clean(el.textContent); });
+    parts.splice(1,0,'CAP FAQ (customer question -> what to say):\n'+FAQ.map(function(f){ return 'Q: '+f[0]+' A: '+f[1]; }).join('\n'));
+    return parts.join('\n\n').slice(0,60000);
+  }
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function setState(t,k){ $('aiState').textContent=t; $('aiDot').className='dot'+(k?' '+k:''); }
+  function scrollLog(){ var l=$('chatLog'); l.scrollTop=l.scrollHeight; }
+  function addMe(t){ var d=document.createElement('div'); d.className='msg me'; d.textContent=t; $('chatLog').appendChild(d); scrollLog(); }
+  function addBot(){ var d=document.createElement('div'); d.className='msg bot'; d.innerHTML='<p class="think">Thinking…</p>'; $('chatLog').appendChild(d); scrollLog(); return d; }
+  function split(t){
+    var o={a:'',s:'',f:''}, re=/(?:^|\n)\s*\**(ANSWER|SAY|FROM)\**\s*:\s*/g, m, last=null, idx=0;
+    while((m=re.exec(t))){ if(last) o[last]=t.slice(idx,m.index); else if(m.index>0) o.a=t.slice(0,m.index); last={ANSWER:'a',SAY:'s',FROM:'f'}[m[1]]; idx=re.lastIndex; }
+    if(last) o[last]=t.slice(idx); else o.a=t;
+    o.a=o.a.trim(); o.s=o.s.trim().replace(/^["“]|["”]$/g,''); o.f=o.f.trim(); return o;
+  }
+  function paint(d,o,done){
+    d.innerHTML=(o.a?'<p>'+esc(o.a)+'</p>':'')+(o.s?'<p class="say">'+esc(o.s)+'</p>':'')+(o.f&&done?'<small>From: '+esc(o.f)+'</small>':'')+
+      (done&&o.s?'<div class="acts"><button type="button" data-act="copy">Copy line</button>'+(TTS?'<button type="button" data-act="speak">Read aloud</button>':'')+'</div>':'');
+    d._say=o.s; scrollLog();
+  }
+  /* offline fallback: best FAQ matches */
+  var STOP='the a an and or but if is are was i my me you your it to of in on for with what how do does can will be this that at so just not why when'.split(' ');
+  function words(s){ return s.toLowerCase().replace(/[^a-z0-9$. ]/g,' ').split(/\s+/).filter(function(w){ return w.length>1&&STOP.indexOf(w)<0; }); }
+  function local(q){
+    var qw=words(q);
+    var sc=FAQ.map(function(f,i){ var a=words(f[0]), b=words(f[1]), s=0; qw.forEach(function(w){ if(a.indexOf(w)>=0) s+=2; else if(b.indexOf(w)>=0) s+=1; }); return [s,i]; })
+      .filter(function(x){ return x[0]>0; }).sort(function(x,y){ return y[0]-x[0]; }).slice(0,2);
+    return sc.map(function(x){ return FAQ[x[1]]; });
+  }
+  function offline(d,q){
+    var hits=local(q);
+    if(!hits.length){ d.innerHTML='<p>No close match in the Cap FAQ. Try one or two key words, like "flat", "change" or "fee". If you\'re still stuck, check with your team leader.</p>'; return; }
+    d.innerHTML='<p>Closest answers from the Cap FAQ:</p>'+hits.map(function(f){ return '<p style="margin-top:8px"><b>"'+esc(f[0])+'"</b></p><p class="say">'+esc(f[1])+'</p>'; }).join('')+
+      '<div class="acts"><button type="button" data-act="copy">Copy line</button></div>';
+    d._say=hits[0][1]; scrollLog();
+  }
+  function prompt(q){
+    var conv=HIST.slice(-6).map(function(h){ return (h.r==='me'?'Agent: ':'Helper: ')+h.t; }).join('\n');
+    return 'You help a GloBird sales agent who is on a live phone call selling the WholeSave electricity plan. The agent types what the customer said or asked. Reply fast and short, using ONLY the guide and key facts below.\n'+
+      'Rules:\n- Never invent prices, rates, fees, savings or promises. If a number depends on the customer, say it is on their quote from the sales portal.\n'+
+      '- Be honest about risk: WholeSave bills can be lower or higher than a fixed plan. Keep the wording that prices can go "above $20" a kWh.\n'+
+      '- If the guide does not cover it, say so in ANSWER, suggest the agent checks with their team leader, and make SAY an honest holding line.\n'+
+      '- If the customer does not suit WholeSave, say which plan the guide says to offer instead.\n'+
+      '- Plain Australian English. SAY is spoken by the agent to the customer: friendly, no jargon, under 60 words.\n'+
+      'Reply in exactly this format and nothing else:\nANSWER: one or two sentences telling the agent what is true or what to do\nSAY: the line the agent can read to the customer\nFROM: the guide section it came from\n\n'+
+      'KEY FACTS:\n'+EXTRA+'\n\nGUIDE:\n'+KB+'\n\n'+(conv?'EARLIER IN THIS CHAT:\n'+conv+'\n\n':'')+'AGENT\'S NEW MESSAGE: '+q;
+  }
+  function ask(q){
+    q=q.trim(); if(!q||busy) return;
+    $('chatQ').value=''; grow(); addMe(q); var d=addBot(); busy=true; $('send').disabled=true;
+    SAMPLE.then(function(sample){
+      if(!sample||aiOff){ offline(d,q); HIST.push({r:'me',t:q}); return; }
+      if(!KB) KB=buildKB();
+      setState('Thinking…','busy'); ctl=new AbortController();
+      return sample(prompt(q),{modelTier:'quick',cache:false,signal:ctl.signal,onText:function(e){ paint(d,split(e.text),false); }})
+        .then(function(r){ var o=split(r.text); paint(d,o,true); HIST.push({r:'me',t:q},{r:'bot',t:(o.a+' Say: '+o.s)}); setState('Ready','on'); })
+        .catch(function(e){
+          var c=e&&e.code;
+          if(c==='not_granted'){ aiOff=true; setState('AI off, using the FAQ',''); offline(d,q); $('chatNote').textContent='AI helper was not allowed, so answers come from the Cap FAQ.'; return; }
+          d.classList.add('err');
+          d.innerHTML='<p>'+(c==='rate_limited'?'Too many questions at once. Wait a few seconds and ask again.':c==='aborted'?'Stopped.':'The helper couldn\'t answer just now. Here\'s the closest FAQ:')+'</p>';
+          if(c!=='rate_limited'&&c!=='aborted'){ var h=local(q)[0]; if(h){ d.innerHTML+='<p class="say">'+esc(h[1])+'</p>'; d._say=h[1]; } }
+          setState('Ready','on');
+        });
+    }).then(function(){ busy=false; $('send').disabled=false; ctl=null; });
+  }
+  function grow(){ var t=$('chatQ'); t.style.height='auto'; t.style.height=Math.min(140,t.scrollHeight)+'px'; }
+  function clearChat(){ if(ctl) ctl.abort(); HIST=[]; var l=$('chatLog'); while(l.children.length>1) l.removeChild(l.lastChild); $('chatQ').value=''; grow(); }
+  $('chatForm').addEventListener('submit',function(e){ e.preventDefault(); ask($('chatQ').value); });
+  $('chatQ').addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); ask($('chatQ').value); } });
+  $('chatQ').addEventListener('input',grow);
+  $('qchips').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) ask(b.textContent); });
+  $('chatClear').addEventListener('click',clearChat);
+  $('chatLog').addEventListener('click',function(e){
+    var b=e.target.closest('[data-act]'); if(!b) return; var d=b.closest('.msg'), s=d&&d._say; if(!s) return;
+    if(b.dataset.act==='copy'){ (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){ b.textContent='Copied'; },function(){ b.textContent='Select and copy'; }); setTimeout(function(){ b.textContent='Copy line'; },1600); }
+    if(b.dataset.act==='speak'&&TTS){ TTS.speak(s).catch(function(){}); }
+  });
+  $('chatFab').addEventListener('click',function(){ $('chat').classList.add('open'); $('chatQ').focus(); });
+  $('chatX').addEventListener('click',function(){ $('chat').classList.remove('open'); $('chatFab').focus(); });
+  SAMPLE.then(function(s){
+    if(s){ setState('Ready','on'); } else { setState('Offline: answers from the Cap FAQ',''); $('chatNote').textContent='The AI helper runs in the claude.ai version of this guide. Here it searches the Cap FAQ.'; }
+  });
+  if(CL){
+    CL.use('tts').then(function(t){ TTS=t; }).catch(function(){});
+    CL.use('dictation').then(function(dc){
+      if(!dc) return; var mic=$('mic'), base=''; mic.hidden=false;
+      dc.onPartial(function(e){ $('chatQ').value=(base+' '+e.text).trim(); grow(); });
+      dc.onFinal(function(e){ base=(base+' '+e.text).trim(); $('chatQ').value=base; grow(); });
+      dc.onState(function(e){ var on=e.state!=='idle'; mic.classList.toggle('on',on); mic.setAttribute('aria-label',on?'Stop listening':'Speak instead of typing');
+        if(e.state==='idle'&&(e.reason==='not_granted'||e.reason==='unavailable')) mic.hidden=true; });
+      mic.addEventListener('click',function(){
+        if(dc.active()){ dc.stop().catch(function(){}); return; }
+        base=$('chatQ').value.trim();
+        dc.start({language:'en-AU'}).catch(function(err){ if(err&&err.code==='not_granted') mic.hidden=true; });
+      });
+    }).catch(function(){});
+  }
+
   renderFit(); renderCap(); renderFaq(); go(0);
-  (function(){ var s=0; try{ s=+localStorage.getItem('wsTab')||0; }catch(e){} showTab(s>=0&&s<4?s:0); })();
+  (function(){ var s=1; try{ var v=localStorage.getItem('wsTab2'); if(v!==null) s=+v; }catch(e){} showTab(s>=0&&s<4?s:1); })();
 })();
 </script>
 </body>

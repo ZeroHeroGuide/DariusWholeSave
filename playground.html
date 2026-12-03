@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>WholeSave playground</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -133,16 +132,30 @@ details.gl{border-top:1px solid var(--rule)}
 details.gl summary{cursor:pointer;padding:12px 0;font-weight:700}
 details.gl p{color:var(--muted);font-size:.95rem;max-width:75ch}
 .flag{border-left:4px solid var(--spk);padding:4px 0 4px 12px;color:var(--muted);font-size:.88rem;margin-top:16px}
+/* meter data */
+.drop{display:block;border:2px dashed var(--rule);border-radius:12px;padding:14px;cursor:pointer;background:var(--bg);margin:6px 0 4px!important}
+.drop:hover,.drop.on{border-color:var(--mag);background:var(--magsoft)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop:focus-within{outline:2px solid var(--mag);outline-offset:2px}
+.drop b{display:block;color:var(--mag)}
+.tblw{overflow-x:auto;margin-top:12px}
+.opts{font-size:.9rem;min-width:30em}
+.opts th{text-align:left;font-size:.78rem;color:var(--muted);font-weight:600;padding:6px;border-bottom:1px solid var(--rule);vertical-align:bottom}
+.opts td{text-align:left}
+.opts td:last-child{text-align:right}
+.opts tr.pick td{background:var(--demsoft)}
+.opts tr.pick td:first-child{box-shadow:inset 4px 0 0 var(--dem)}
+.opts button{font:inherit;font-size:.8rem;font-weight:600;border:1px solid var(--dem);color:var(--dem);background:var(--bg);border-radius:99px;padding:3px 9px;cursor:pointer;margin-top:4px}
 footer{color:var(--muted);font-size:.84rem}
 @media(max-width:980px){.dayctl{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.grid2,.dayctl,.cards{grid-template-columns:1fr}.fig{height:380px}.top nav{width:100%}}
 @media(prefers-reduced-motion:reduce){.bar i,.capmark{transition:none}}
 </style>
-
 </head>
 <body>
+
 <header class="top"><div class="in"><b>WholeSave playground</b>
-<nav><a href="#block">One 5 minutes</a><a href="#day">A whole day</a><a href="#bill">The bill</a><a href="#basics">Basics</a></nav></div></header>
+<nav><a href="#block">One 5 minutes</a><a href="#day">A whole day</a><a href="#bill">The bill</a><a href="#meter">Meter data</a><a href="#basics">Basics</a></nav></div></header>
 
 <section class="band hero"><div class="in">
 <h1>Play with WholeSave until the cap makes sense</h1>
@@ -243,7 +256,36 @@ footer{color:var(--muted);font-size:.84rem}
 </div>
 </div></section>
 
-<section class="band" id="basics"><div class="in">
+<section class="band" id="meter"><div class="in">
+<div class="sh"><h2>Pick a cap from real meter data</h2><span>Load a customer's 5-minute or 30-minute usage file. It is read on this computer only and never uploaded.</span></div>
+<div class="grid2">
+<div class="ctl">
+<span class="lbl" style="margin-top:0">1. Get the file</span>
+<p class="hint" style="font-size:.92rem">Ask the customer to download their interval data (sometimes called meter data or NEM12) from their current retailer's app or website, or to request it by email. A full month works. A winter month and a summer month together are best.</p>
+<span class="lbl">2. Load it</span>
+<label class="drop" id="drop"><input type="file" id="csvIn" accept=".csv,.txt,text/csv"><b>Choose a CSV file</b><span class="hint">or drag it here. GloBird exports, NEM12 files and most retailer CSVs work.</span></label>
+<div class="chips"><button type="button" class="chip ex" id="csvDemo">Try a made-up sample</button><button type="button" class="chip" id="csvClear" hidden>Clear</button></div>
+<p class="hint" id="csvMsg" aria-live="polite"></p>
+<span class="lbl">3. How the cap fee is worked out</span>
+<div class="formula" style="margin-top:4px"><span class="hint">Cap demand × cap fee per kW per day × days</span><b class="big" id="feeBig"></b><span class="hint" id="feeSub"></span>
+<label for="feeDays" style="margin-top:10px">Days to price <span class="val" id="vFeeDays"></span></label>
+<input type="range" id="feeDays" min="1" max="365" step="1"></div>
+<p class="hint">The fee per kW per day comes from the rates in the bill section above (now <b id="feeNow"></b>). Change it there to match the customer's quote.</p>
+</div>
+<div class="rcpt" id="csvOut">
+<div id="csvEmpty"><p style="margin:0"><b>No file loaded yet.</b></p><p class="hint">Once loaded, you'll see how hard the home pulls from the grid in the evening, what each cap would cover, and what each would cost.</p></div>
+<div id="csvRes" hidden>
+<p class="hint" style="margin-top:0" id="csvWhat"></p>
+<div class="kpis" id="csvK" style="margin-top:6px"></div>
+<div class="tip" id="csvTip"></div>
+<div class="tblw"><table class="bill opts" id="csvT"></table></div>
+<p class="hint" id="csvNote"></p>
+</div>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="basics"><div class="in">
 <div class="sh"><h2>Basics, in plain words</h2></div>
 <div class="cards">
 <div class="card"><h3>The wholesale market</h3><p>A marketplace where generators sell power and retailers buy it. AEMO, the market operator, sets the spot price for each state every five minutes. On most plans the retailer absorbs those swings. On WholeSave the customer sees them, good and bad.</p><p>Cheap when it's sunny and windy. Pricey on hot or cold evenings. Below zero when there's too much solar.</p></div>
@@ -476,7 +518,7 @@ function bill(){rpre();winTxt();const n=S.days,k=Math.min(S.spk,n),r=S.rates,lf=
  rows.push(sec('Fixed charges'),['Daily charge',`${n} days × ${c4(r.daily)}`,r.daily*n],['Wholesale cap charge',`${kw(S.dcap)} × ${n} days × ${c4(r.fee)}`,S.dcap*r.fee*n],['Membership fee',`${n} days × ${c4(r.memb)}`,r.memb*n]);
  const tot=rows.reduce((a,b)=>a+(b[0]==='§'?0:b[2]),0);
  $('billT').innerHTML=rows.map(x=>x[0]==='§'?`<tr><td colspan="2" class="note" style="color:var(--mag);font-weight:700;padding-top:14px">${x[1]}</td></tr>`:`<tr><td>${x[0]}<small>${x[1]}</small></td><td>${m$(x[2])}</td></tr>`).join('')+`<tr class="t"><td>Total for ${n} days</td><td>${m$(tot)}</td></tr><tr><td colspan="2" class="note"><small>That's ${m$(tot/n)} a day. Without the cap the wholesale usage line would be ${m$(T.nocap*lf)}.</small></td></tr>`;
- $('capF').textContent=`Your cap above: ${kw(S.dcap)} × $${r.fee.toFixed(3)} × ${n} days = ${m$(S.dcap*r.fee*n)}`;}
+ $('capF').textContent=`Your cap above: ${kw(S.dcap)} × $${r.fee.toFixed(3)} × ${n} days = ${m$(S.dcap*r.fee*n)}`;meterR();}
 $('days').oninput=e=>{S.days=+e.target.value;bill();};
 $('spk').oninput=e=>{S.spk=+e.target.value;bill();};
 
@@ -490,9 +532,114 @@ $('kChips').onclick=e=>{const b=e.target.closest('[data-k]');if(b){S.kapp=b.data
 $('kMin').oninput=e=>{S.kmin=+e.target.value;kconv();};
 $('capTbl').innerHTML='<tr><td><b>Cap demand</b></td><td>kWh per 5 min</td></tr>'+[0.1,0.6,1.2,3,3.6,6].map(v=>`<tr><td>${kw(v)}</td><td>${kwh(v/12)}</td></tr>`).join('');
 
+/* ---------- meter data: cap finder ---------- */
+const M={days:null,src:'',int:5,fd:91};
+const OPT=[0.1,0.2,0.3,0.5,0.8,1,1.5,2,3,5];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function csvRows(t){const out=[];let row=[],cell='',q=false;
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){cell+='"';i++;}else q=false;}else cell+=c;}
+  else if(c==='"')q=true;else if(c===','||c==='\t'){row.push(cell);cell='';}
+  else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(cell);out.push(row);row=[];cell='';}
+  else cell+=c;}
+ if(cell||row.length){row.push(cell);out.push(row);}return out;}
+function pDate(s){s=String(s).trim();let m,d=null,rest='';
+ if((m=s.match(/^(\d{4})(\d{2})(\d{2})(.*)$/)))d=[m[1],m[2],m[3]],rest=m[4];
+ else if((m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(.*)$/)))d=[m[1],m[2],m[3]],rest=m[4];
+ else if((m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})(.*)$/)))d=[m[3].length===2?'20'+m[3]:m[3],m[2],m[1]],rest=m[4];
+ if(!d||+d[1]<1||+d[1]>12||+d[2]<1||+d[2]>31)return null;
+ const key=d[0]+'-'+d[1].padStart(2,'0')+'-'+d[2].padStart(2,'0');
+ const t=rest.match(/[ T](\d{1,2}):(\d{2})(?::\d{2})?\s*(am|pm)?/i);let min=null;
+ if(t){let h=+t[1]%24;if(t[3]){h=h%12+(/pm/i.test(t[3])?12:0);}min=h*60+ +t[2];}
+ return {key,min};}
+const isNum=s=>s!==''&&s!=null&&!isNaN(+s)&&isFinite(+s);
+function kindOf(cells){const s=cells.join(' ').toUpperCase();
+ if(/CONSUM|IMPORT|USAGE|GENERAL|CONTROLLED/.test(s))return 'imp';
+ if(/SOLAR|EXPORT|GENERAT|FEED/.test(s))return 'exp';
+ const sfx=cells.find(c=>/^[A-Z]\d$/i.test(String(c).trim()));
+ if(sfx)return /^[BGHJKLMNPQRSTUVWXYZ]/i.test(sfx.trim())?'exp':'imp';return null;}
+function parseMeter(text){
+ const rows=csvRows(text.replace(/^﻿/,'')),days=new Map();let kind='imp',scale=1,wide=0,ints=new Set();
+ const put=(key,k,arr)=>{if(!days.has(key))days.set(key,{imp:null,exp:null});const d=days.get(key);
+  if(!d[k])d[k]=new Float64Array(288);for(let i=0;i<288;i++)d[k][i]+=arr[i];};
+ for(const r of rows){if(!r.length)continue;const a=String(r[0]).trim();
+  if(a==='200'){kind=kindOf([r[4]||''])||'imp';const u=String(r[7]||'').toUpperCase();scale=u==='WH'?0.001:1;if(u&&u!=='KWH'&&u!=='WH')kind='skip';continue;}
+  if(/^stream/i.test(a)){kind=kindOf(r.slice(1))||'imp';continue;}
+  const off=a==='300'?1:0,dt=pDate(r[off]);if(!dt||dt.min)continue;
+  const v=[];for(let i=off+1;i<r.length&&isNum(String(r[i]).trim());i++)v.push(+r[i]*scale);
+  const n=[288,96,48,24].find(x=>v.length>=x&&v.length<=x+2);if(!n||kind==='skip')continue;
+  const per=288/n,arr=new Float64Array(288);for(let i=0;i<n;i++)for(let j=0;j<per;j++)arr[i*per+j]=Math.max(0,v[i])/per;
+  put(dt.key,kind,arr);wide++;ints.add(1440/n);}
+ if(!wide){/* long format: one reading per row */
+  const pts=[];let hdr=null;
+  for(const r of rows){let dt=null,ci=-1;
+   for(let i=0;i<r.length;i++){const p=pDate(r[i]);if(p){dt=p;ci=i;if(p.min==null&&r[i+1]&&/^\s*\d{1,2}:\d{2}/.test(r[i+1])){const t=pDate(p.key+' '+r[i+1].trim());dt=t;ci=i+1;}break;}}
+   if(!dt||dt.min==null){if(!hdr&&r.some(c=>/kwh|usage|consum|read/i.test(c)))hdr=r;continue;}
+   let vi=-1;if(hdr){vi=hdr.findIndex(c=>/kwh|usage|consum|value|read/i.test(c));if(vi<=ci||!isNum(String(r[vi]).trim()))vi=-1;}
+   if(vi<0)for(let i=ci+1;i<r.length;i++)if(isNum(String(r[i]).trim())){vi=i;break;}
+   if(vi<0)continue;const k=kindOf(r.filter((c,i)=>i!==vi&&!isNum(c)))||'imp';
+   pts.push([dt.key,dt.min,+r[vi],k]);}
+  if(pts.length){const st=pts.map(p=>p[1]).sort((x,y)=>x-y);let g=30;
+   const diffs=new Map();for(let i=1;i<st.length;i++){const d=st[i]-st[i-1];if(d>0)diffs.set(d,(diffs.get(d)||0)+1);}
+   if(diffs.size)g=[...diffs].sort((x,y)=>y[1]-x[1])[0][0];g=[5,15,30,60].find(x=>x>=g)||30;
+   const per=g/5;for(const [key,min,val,k] of pts){const arr=new Float64Array(288),s=Math.floor(min/5);
+    for(let j=0;j<per;j++)if(s+j<288)arr[s+j]=Math.max(0,val)/per;put(key,k,arr);}
+   ints.add(g);wide=pts.length;}}
+ const list=[...days].filter(([,d])=>d.imp).sort((x,y)=>x[0]<y[0]?-1:1);
+ return {days:list,int:Math.max(5,...ints)};}
+
+function meterLoad(text,src){let r;try{r=parseMeter(text);}catch(e){r={days:[]};}
+ if(!r.days.length){M.days=null;$('csvMsg').textContent="Couldn't find usage readings in that file. It needs one row per day with 5, 15 or 30-minute readings (like a NEM12 or retailer export), or one row per reading with a date, time and kWh.";meterR();return;}
+ M.days=r.days;M.int=r.int;M.src=src;M.fd=Math.min(365,Math.max(1,r.days.length));
+ const a=meterA();S.dcap=a.sug;$('csvMsg').textContent=`Loaded ${r.days.length} days of ${r.int}-minute readings. The cap across this page is now set to the suggestion, ${kw(a.sug)}.`;
+ $('csvClear').hidden=false;day();}
+
+function meterA(){const D=M.days,nd=D.length,[h0,h1]=S.win.peak,e0=h0*12,e1=Math.min(288,h1*12);
+ const ev=[];let tot=0,exp=0,max=0,maxAt='',worst=null,wv=-1;
+ for(const [key,d] of D){let s=0;for(let i=0;i<288;i++){const v=d.imp[i];tot+=v;if(v*12>max){max=v*12;maxAt=key+' '+i;}if(i>=e0&&i<e1){ev.push(v);s+=v;}}
+  if(d.exp)for(let i=0;i<288;i++)exp+=d.exp[i];if(s>wv){wv=s;worst=[key,d];}}
+ const evS=ev.reduce((a,b)=>a+b,0),srt=ev.slice().sort((a,b)=>a-b),pct=p=>srt.length?srt[Math.min(srt.length-1,Math.floor(p*srt.length))]*12:0;
+ const p95=pct(0.95),p99=pct(0.99);
+ const opts=OPT.map(c=>{const ck=c/12+1e-9;let n=0,cov=0,ab=0;for(const v of ev){if(v<=ck)n++;cov+=Math.min(v,ck);ab+=Math.max(0,v-ck);}
+  return {c,blocks:ev.length?n/ev.length:1,energy:evS?cov/evS:1,above:ab/nd};});
+ const sug=OPT.find(c=>c>=p95-1e-9)||OPT[OPT.length-1];
+ return {nd,tot,exp,evS,max,maxAt,p95,p99,opts,sug,worst,e0,e1};}
+
+function meterR(){if(!$('feeDays'))return;const r=S.rates,f=r.fee;
+ $('feeNow').textContent='$'+f.toFixed(3);
+ $('feeDays').value=M.fd;$('vFeeDays').textContent=M.fd+(M.fd===1?' day':' days');
+ $('feeBig').textContent=`${kw(S.dcap)} × $${f.toFixed(3)} × ${M.fd} days = ${m$(S.dcap*f*M.fd)}`;
+ $('feeSub').textContent=`That's ${m$(S.dcap*f)} a day, ${m$(S.dcap*f*91)} a quarter (91 days), ${m$(S.dcap*f*365)} a year. Each extra 0.1 kW adds ${m$(0.1*f*91)} a quarter.`;
+ const has=!!M.days;$('csvEmpty').hidden=has;$('csvRes').hidden=!has;if(!has)return;
+ const a=meterA(),[h0,h1]=S.win.peak,hh=h=>((h+11)%12+1)+(h<12||h===24?'am':'pm'),win=`${hh(h0)} to ${hh(h1)}`;
+ $('csvWhat').textContent=`${M.src} · ${a.nd} days · ${M.int}-minute readings · evening means the peak window, ${win}.`;
+ $('csvK').innerHTML=`<div><span>Grid use a day</span><b>${kwh(a.tot/a.nd)}</b></div><div><span>Evening grid use a day</span><b>${kwh(a.evS/a.nd)}</b></div><div><span>Evening pull, under this 95% of the time</span><b>${kw(a.p95)}</b></div><div><span>Highest pull in the file</span><b>${kw(a.max)}</b></div>`+(a.exp?`<div><span>Solar sent to grid a day</span><b>${kwh(a.exp/a.nd)}</b></div>`:'');
+ const big=a.evS/a.nd>2||a.p95>1.5;
+ $('csvTip').innerHTML=(big?`<b>A cap that covers this home's evenings: ${kw(a.sug)}.</b>`:`<b>Suggested cap: ${kw(a.sug)}.</b>`)+` In 95% of evening 5-minute blocks this home pulled ${kw(a.p95)} or less from the grid, so a ${kw(a.sug)} cap covers it fully at $1/kWh. It would cost ${m$(a.sug*r.fee)} a day, ${m$(a.sug*r.fee*91)} a quarter.`+
+  (big?` <br><b>Heads up:</b> this home leans on the grid in the evening. On WholeSave the battery should carry most of the evening. Check the battery is big enough and set up, or talk about ZeroHero if they'd rather not watch prices.`:` The battery is doing most of the work in the evening, which is what WholeSave needs.`)+
+  (M.int>5?` <br>These are ${M.int}-minute readings, which smooth out short bursts. Treat the result as a floor and think about one step up.`:'');
+ $('csvT').innerHTML='<tr><th>Cap</th><th>Covers each 5 min</th><th>Evening blocks fully covered</th><th>Evening grid kWh covered</th><th>Evening kWh above cap, a day</th><th>Fee for '+M.fd+' days</th></tr>'+
+  a.opts.map(o=>`<tr class="${o.c===S.dcap?'pick':''}"><td><b>${kw(o.c)}</b>${o.c===a.sug?' <small style="color:var(--dem);font-weight:700;display:inline">suggested</small>':''}${o.c===S.dcap?'<small>in use on this page</small>':`<br><button type="button" data-cap="${o.c}">Use this</button>`}</td><td>${kwh(o.c/12)}</td><td>${(o.blocks*100).toFixed(1)}%</td><td>${(o.energy*100).toFixed(0)}%</td><td>${kwh(o.above)}</td><td>${m$(o.c*r.fee*M.fd)}<small>${kw(o.c)} × $${r.fee.toFixed(3)} × ${M.fd}</small></td></tr>`).join('');
+ const wd=a.worst[0].split('-');
+ $('csvNote').textContent=`Worst evening in the file: ${wd[2]}/${wd[1]}/${wd[0]}. Usage above the cap is charged the full wholesale price, which in a spike can be above $20 a kWh. Seasons matter: check a winter month too if this file is summer only. Always confirm the cap fee on the customer's quote.`;}
+$('csvT').onclick=e=>{const b=e.target.closest('[data-cap]');if(b){S.dcap=+b.dataset.cap;day();}};
+$('feeDays').oninput=e=>{M.fd=+e.target.value;meterR();};
+$('csvIn').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>20e6){$('csvMsg').textContent='That file is over 20 MB. Try a shorter date range.';return;}
+ $('csvMsg').textContent='Reading…';f.text().then(t=>meterLoad(t,'Customer file')).catch(()=>{$('csvMsg').textContent="Couldn't read that file.";});e.target.value='';};
+{const dz=$('drop');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('on');}));
+ ['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('on');}));
+ dz.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)f.text().then(t=>meterLoad(t,'Customer file'));});}
+$('csvClear').onclick=()=>{M.days=null;M.fd=91;$('csvClear').hidden=true;$('csvMsg').textContent='Cleared.';meterR();};
+$('csvDemo').onclick=()=>{/* made-up home: 13.5 kWh battery that runs flat on a few cold evenings */
+ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const lines=['Date/Time'];
+ for(let d=0;d<28;d++){const dt=new Date(2026,5,1+d),key=dt.getFullYear()+String(dt.getMonth()+1).padStart(2,'0')+String(dt.getDate()).padStart(2,'0');
+  const flat=d%9===4||d===19,v=[];for(let i=0;i<288;i++){const h=i/12;let k=0.004+rnd()*0.004;
+   if(h>=6.5&&h<8)k+=rnd()*0.03;if(h>=17&&h<22&&d%3===1)k+=rnd()*0.02;if(flat&&h>=19.5&&h<23)k+=0.05+rnd()*0.12;if(rnd()<0.004)k+=0.08;v.push(k.toFixed(3));}
+  lines.push(key+','+v.join(',')+',A');}
+ meterLoad(lines.join('\n'),'Made-up sample (not a real customer)');};
+
 block();day();kconv();
 }
 </script>
-
 </body>
 </html>
