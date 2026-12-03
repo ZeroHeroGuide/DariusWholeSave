@@ -155,7 +155,7 @@ footer{color:var(--muted);font-size:.84rem}
 <body>
 
 <header class="top"><div class="in"><b>WholeSave playground</b>
-<nav><a href="#block">One 5 minutes</a><a href="#day">A whole day</a><a href="#bill">The bill</a><a href="#meter">Meter data</a><a href="#basics">Basics</a></nav></div></header>
+<nav><a href="#block">One 5 minutes</a><a href="#day">A whole day</a><a href="#bill">The bill</a><a href="#cover">Daily costs</a><a href="#meter">Meter data</a><a href="#basics">Basics</a></nav></div></header>
 
 <section class="band hero"><div class="in">
 <h1>Play with WholeSave until the cap makes sense</h1>
@@ -256,7 +256,28 @@ footer{color:var(--muted);font-size:.84rem}
 </div>
 </div></section>
 
-<section class="band" id="meter"><div class="in">
+<section class="band" id="cover"><div class="in">
+<div class="sh"><h2>Daily costs, and how much to sell to cover them</h2><span>The fixed charges land every day, even with zero grid usage. This uses the rates and cap set above.</span></div>
+<div class="grid2">
+<div class="ctl">
+<label for="cvEx">What each exported kWh earns <span class="val" id="vCvEx"></span></label>
+<input type="range" id="cvEx" min="1" max="200" step="1">
+<div class="chips" id="cvChips"></div>
+<p class="hint">Feed-in alone is often a few cents. In the evening peak or a spike, exports can earn far more where the quote pays a wholesale export rate. Check the customer's quote.</p>
+<label for="cvGrid">Grid usage a day <span class="val" id="vCvGrid"></span></label>
+<input type="range" id="cvGrid" min="0" max="30" step="0.5">
+<label for="cvRate">Average cost of that grid usage, wholesale plus network <span class="val" id="vCvRate"></span></label>
+<input type="range" id="cvRate" min="0" max="80" step="1">
+</div>
+<div class="rcpt">
+<table class="bill" id="cvT"></table>
+<div class="formula" id="cvF"></div>
+<table class="bill" id="cvOpts" style="margin-top:12px"></table>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="meter"><div class="in">
 <div class="sh"><h2>Pick a cap from real meter data</h2><span>Load a customer's 5-minute or 30-minute usage file. It is read on this computer only and never uploaded.</span></div>
 <div class="grid2">
 <div class="ctl">
@@ -285,7 +306,7 @@ footer{color:var(--muted);font-size:.84rem}
 </div>
 </div></section>
 
-<section class="band alt" id="basics"><div class="in">
+<section class="band" id="basics"><div class="in">
 <div class="sh"><h2>Basics, in plain words</h2></div>
 <div class="cards">
 <div class="card"><h3>The wholesale market</h3><p>A marketplace where generators sell power and retailers buy it. AEMO, the market operator, sets the spot price for each state every five minutes. On most plans the retailer absorbs those swings. On WholeSave the customer sees them, good and bad.</p><p>Cheap when it's sunny and windy. Pricey on hot or cold evenings. Below zero when there's too much solar.</p></div>
@@ -518,7 +539,7 @@ function bill(){rpre();winTxt();const n=S.days,k=Math.min(S.spk,n),r=S.rates,lf=
  rows.push(sec('Fixed charges'),['Daily charge',`${n} days × ${c4(r.daily)}`,r.daily*n],['Wholesale cap charge',`${kw(S.dcap)} × ${n} days × ${c4(r.fee)}`,S.dcap*r.fee*n],['Membership fee',`${n} days × ${c4(r.memb)}`,r.memb*n]);
  const tot=rows.reduce((a,b)=>a+(b[0]==='§'?0:b[2]),0);
  $('billT').innerHTML=rows.map(x=>x[0]==='§'?`<tr><td colspan="2" class="note" style="color:var(--mag);font-weight:700;padding-top:14px">${x[1]}</td></tr>`:`<tr><td>${x[0]}<small>${x[1]}</small></td><td>${m$(x[2])}</td></tr>`).join('')+`<tr class="t"><td>Total for ${n} days</td><td>${m$(tot)}</td></tr><tr><td colspan="2" class="note"><small>That's ${m$(tot/n)} a day. Without the cap the wholesale usage line would be ${m$(T.nocap*lf)}.</small></td></tr>`;
- $('capF').textContent=`Your cap above: ${kw(S.dcap)} × $${r.fee.toFixed(3)} × ${n} days = ${m$(S.dcap*r.fee*n)}`;meterR();}
+ $('capF').textContent=`Your cap above: ${kw(S.dcap)} × $${r.fee.toFixed(3)} × ${n} days = ${m$(S.dcap*r.fee*n)}`;meterR();cover();}
 $('days').oninput=e=>{S.days=+e.target.value;bill();};
 $('spk').oninput=e=>{S.spk=+e.target.value;bill();};
 
@@ -532,6 +553,26 @@ $('kChips').onclick=e=>{const b=e.target.closest('[data-k]');if(b){S.kapp=b.data
 $('kMin').oninput=e=>{S.kmin=+e.target.value;kconv();};
 $('capTbl').innerHTML='<tr><td><b>Cap demand</b></td><td>kWh per 5 min</td></tr>'+[0.1,0.6,1.2,3,3.6,6].map(v=>`<tr><td>${kw(v)}</td><td>${kwh(v/12)}</td></tr>`).join('');
 
+/* ---------- daily costs and break-even ---------- */
+const CV={ex:30,grid:2,rate:15};
+const d4=v=>'$'+v.toFixed(4);
+const cvKwh=v=>v>=100?Math.round(v)+' kWh':v.toFixed(1)+' kWh';
+function cover(){if(!$('cvT'))return;const r=S.rates,cap=S.dcap*r.fee,fix=r.daily+r.memb+cap,use=CV.grid*CV.rate/100,tot=fix+use,e=CV.ex/100;
+ $('cvEx').value=CV.ex;$('vCvEx').textContent=c$(e)+'/kWh';$('cvGrid').value=CV.grid;$('vCvGrid').textContent=CV.grid+' kWh';$('cvRate').value=CV.rate;$('vCvRate').textContent=CV.rate+'c/kWh';
+ $('cvChips').innerHTML=[[3,'3c feed-in'],[10,'10c'],[30,'30c evening'],[100,'$1 spike']].map(x=>`<button type="button" class="chip" data-cv="${x[0]}" aria-pressed="${CV.ex===x[0]}">${x[1]}</button>`).join('');
+ $('cvT').innerHTML=`<tr><td colspan="2" class="note" style="color:var(--mag);font-weight:700">Fixed charges, every day</td></tr>`+
+  `<tr><td>Daily charge<small>Network connection: poles, wires and meter</small></td><td>${d4(r.daily)}</td></tr>`+
+  `<tr><td>Membership fee<small>$22 a month, charged daily</small></td><td>${d4(r.memb)}</td></tr>`+
+  `<tr><td>Cap fee<small>${kw(S.dcap)} × $${r.fee.toFixed(3)} per kW per day</small></td><td>${d4(cap)}</td></tr>`+
+  `<tr class="t"><td>Fixed cost a day</td><td>${m$(fix)}</td></tr>`+
+  `<tr><td>Grid usage<small>${CV.grid} kWh × ${CV.rate}c average</small></td><td>${m$(use)}</td></tr>`+
+  `<tr class="t"><td>Total a day</td><td>${m$(tot)}</td></tr>`;
+ $('cvF').innerHTML=`<span class="hint">How much to sell to cover it: cost a day ÷ earnings per kWh exported</span><b class="big">${m$(fix)} ÷ ${c$(e)} = ${cvKwh(fix/e)} a day</b><span class="hint">That covers the fixed charges. To cover grid usage as well: ${m$(tot)} ÷ ${c$(e)} = ${cvKwh(tot/e)} a day. Fixed charges alone are ${m$(fix*30)} a month (30 days) and ${m$(fix*365)} a year.</span>`;
+ $('cvOpts').innerHTML='<tr><td><b>If exports earn</b></td><td>kWh to sell a day for fixed charges</td></tr>'+[0.001,0.03,0.1,0.3,0.5,1,5].map(x=>`<tr><td>${x<0.01?'0.1c (off-peak feed-in)':c$(x)}</td><td>${x<0.01?'not realistic':cvKwh(fix/x)}</td></tr>`).join('');}
+$('cvEx').oninput=e=>{CV.ex=+e.target.value;cover();};
+$('cvGrid').oninput=e=>{CV.grid=+e.target.value;cover();};
+$('cvRate').oninput=e=>{CV.rate=+e.target.value;cover();};
+$('cvChips').onclick=e=>{const b=e.target.closest('[data-cv]');if(b){CV.ex=+b.dataset.cv;cover();}};
 /* ---------- meter data: cap finder ---------- */
 const M={days:null,src:'',int:5,fd:91};
 const OPT=[0.1,0.2,0.3,0.5,0.8,1,1.5,2,3,5];
