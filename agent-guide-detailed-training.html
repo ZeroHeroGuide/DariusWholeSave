@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WholeSave agent guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E8EDF0; --surface:#F4F7F9; --ink:#0E2238; --muted:#4F6277; --rule:#C2CDD8;
+  --spike:#C2301A; --credit:#0B7A6B; --cap:#8F6400;
+  --lab-bg:#0E2238; --lab-ink:#EAF1F6; --lab-muted:#8FA5BA; --lab-rule:#294560; --lab-panel:#132C46;
+  --lab-spike:#FF6A4D; --lab-credit:#2DD4BC; --lab-cap:#F2B632;
+  --display:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0A1522; --surface:#0F2032; --ink:#E6EEF5; --muted:#93A7BA; --rule:#23384E;
+    --spike:#FF6A4D; --credit:#2DD4BC; --cap:#F2B632; --lab-panel:#12304D;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0A1522; --surface:#0F2032; --ink:#E6EEF5; --muted:#93A7BA; --rule:#23384E;
+  --spike:#FF6A4D; --credit:#2DD4BC; --cap:#F2B632; --lab-panel:#12304D;
+}
+html{scroll-padding-top:80px}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--display);margin:0;font-weight:700;letter-spacing:-.005em}
+p{margin:0 0 1em;max-width:66ch}
+:focus-visible{outline:3px solid var(--cap);outline-offset:2px}
+button,input,textarea{font-family:inherit;font-size:inherit}
+button{cursor:pointer}
+svg.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.top{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;justify-content:space-between;gap:12px}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;background:transparent;border:0;border-bottom:4px solid transparent;padding:16px 16px 12px;font-family:var(--display);font-size:1.35rem;font-weight:600;color:var(--muted);line-height:1}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.tab .tn{font-size:.95rem;margin-right:6px;color:var(--muted)}
+.reset{align-self:center;flex:none;background:transparent;border:1px solid var(--rule);border-radius:4px;padding:7px 12px;color:var(--muted);font-size:.88rem;font-weight:500}
+.reset:hover{border-color:var(--ink);color:var(--ink)}
+.panel[hidden]{display:none}
+
+.intro{padding:42px 0 22px}
+.intro h1{font-size:clamp(2.3rem,6vw,4rem);line-height:.95;max-width:20ch}
+.intro .lede{margin-top:14px;font-size:1.1rem;color:var(--muted)}
+
+.say{font-size:1.12rem;line-height:1.45;font-weight:500;border-left:4px solid var(--ink);padding:2px 0 2px 18px;margin:10px 0 14px;max-width:64ch}
+.say::before{content:"Say";display:block;font-family:var(--body);font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:2px}
+.note{font-size:.94rem;color:var(--muted);max-width:64ch}
+.note b{color:var(--ink);font-weight:600}
+.anote{font-size:.94rem;color:var(--muted);max-width:64ch;padding:8px 12px;background:var(--surface);border-left:4px solid var(--cap);margin:8px 0 12px}
+.anote b{color:var(--ink)}
+
+.sec{padding:34px 0 26px;border-top:2px solid var(--ink)}
+.sec>h2{font-size:clamp(1.8rem,4vw,2.4rem);line-height:1;display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
+.n{font-size:1.05rem;font-family:var(--body);font-weight:600;color:var(--muted)}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-width:52px;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:8px 12px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.dark .chip{background:transparent;color:var(--lab-ink);border-color:var(--lab-rule)}
+.dark .chip:hover{border-color:var(--lab-ink)}
+.dark .chip[aria-pressed="true"]{background:var(--lab-cap);color:var(--lab-bg);border-color:var(--lab-cap)}
+
+.facts{display:grid;grid-template-columns:repeat(5,1fr);margin-top:6px;border-top:1px solid var(--rule)}
+.facts div{padding:12px 14px 4px 0}
+.facts b{display:block;font-family:var(--display);font-size:1.8rem;line-height:1;font-variant-numeric:tabular-nums}
+.facts span{display:block;font-size:.84rem;color:var(--muted);line-height:1.3;margin-top:4px}
+
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.three h3{font-size:1.3rem;margin-bottom:4px}
+.three p{font-size:.98rem}
+.band{padding:14px 16px 6px;background:var(--surface);border-top:5px solid var(--rule)}
+.band.neg{border-top-color:var(--credit)} .band.mid{border-top-color:var(--muted)} .band.hi{border-top-color:var(--spike)}
+.band b.big{display:block;font-family:var(--display);font-size:1.9rem;line-height:1;margin-bottom:6px}
+.band.neg b.big{color:var(--credit)} .band.hi b.big{color:var(--spike)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
+.two h3{font-size:1.35rem;margin-bottom:4px}
+.formula{font-family:var(--display);font-size:1.5rem;font-weight:700;margin:6px 0 8px}
+.ex{width:100%;border-collapse:collapse;font-size:.96rem;font-variant-numeric:tabular-nums;max-width:560px}
+.ex td,.ex th{padding:7px 0;border-bottom:1px solid var(--rule);text-align:right}
+.ex td:first-child,.ex th:first-child{text-align:left}
+.ex th{font-size:.84rem;color:var(--muted);font-weight:600}
+
+/* lab (dark) */
+.lab{background:var(--lab-bg);color:var(--lab-ink);padding:40px 0 46px}
+.lab h2{font-size:clamp(1.8rem,4vw,2.4rem);line-height:1;color:var(--lab-ink);display:flex;gap:14px;align-items:baseline;margin-bottom:10px}
+.lab .n{color:var(--lab-muted)}
+.lab .note{color:var(--lab-muted)} .lab .note b{color:var(--lab-ink)}
+.lab .say{border-left-color:var(--lab-cap);color:var(--lab-ink)}
+.lab .say::before{color:var(--lab-muted)}
+.lab .anote{background:var(--lab-panel);color:var(--lab-muted)} .lab .anote b{color:var(--lab-ink)}
+.lgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;margin-top:18px}
+.lgrid h3{font-size:1.3rem;margin:0 0 4px;color:var(--lab-ink)}
+.blk{margin-bottom:24px}
+.kg{margin-top:14px}
+.kg>span,.hl{display:block;font-weight:600;font-size:.94rem;margin-bottom:6px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--lab-rule);border-radius:4px;overflow:hidden}
+.seg button{background:transparent;color:var(--lab-ink);border:0;padding:8px 16px;font-weight:600}
+.seg button+button{border-left:1px solid var(--lab-rule)}
+.seg button[aria-pressed="true"]{background:var(--lab-ink);color:var(--lab-bg)}
+.lt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px}
+.lt label,.lt .hl{font-weight:600;margin:0}
+.lt output{font-family:var(--display);font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:6px 0 2px;height:28px;background:transparent;accent-color:var(--cap)}
+.lab input[type=range]{accent-color:var(--lab-cap)}
+.hint{font-size:.86rem;color:var(--lab-muted);margin:6px 0 0;max-width:none}
+.numin{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.88rem;color:var(--lab-muted);flex-wrap:wrap}
+.numin input{width:90px;background:var(--lab-panel);color:var(--lab-ink);border:1px solid var(--lab-rule);border-radius:4px;padding:6px 8px}
+.appchk{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:var(--lab-muted);margin-top:10px;cursor:pointer;line-height:1.35}
+.appchk input{accent-color:var(--lab-cap);margin-top:2px;width:16px;height:16px;flex:none}
+.est{margin-top:16px;padding:12px 14px;background:var(--lab-panel);border-left:4px solid var(--lab-cap);font-size:.94rem;line-height:1.45}
+.est b{font-family:var(--display);font-size:1.5rem;color:var(--lab-cap)}
+.draw{border-top:2px solid var(--lab-ink);padding-top:12px;display:grid;grid-template-columns:repeat(3,1fr)}
+.draw div{padding-right:12px}
+.draw span{display:block;font-size:.84rem;color:var(--lab-muted);line-height:1.3}
+.draw b{display:block;font-family:var(--display);font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.05;font-variant-numeric:tabular-nums}
+.draw .sug b,.draw .cap b{color:var(--lab-cap)}
+.draw .bad b{color:var(--lab-spike)} .draw .good b{color:var(--lab-credit)}
+
+/* interval explorer bar */
+.ibar{display:flex;height:44px;margin-top:20px;border-radius:3px;overflow:hidden;background:var(--lab-panel)}
+.ibar i{display:block;height:100%;transition:width .2s}
+.ibar .sh{background:var(--lab-cap)} .ibar .ex2{background:var(--lab-spike)} .ibar .ok{background:var(--lab-ink);opacity:.55}
+.ikey{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.84rem;color:var(--lab-muted);margin-top:8px}
+.ikey span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;background:currentColor;vertical-align:-1px}
+.ikey .k1{color:var(--lab-cap)} .ikey .k2{color:var(--lab-spike)} .ikey .k3{color:#93a4b5}
+.imsg{margin:16px 0 0;font-size:1.05rem;max-width:70ch;color:var(--lab-ink);min-height:3em}
+
+/* appliances */
+.loads{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin-top:8px}
+.load{display:flex;gap:9px;align-items:center;background:transparent;color:var(--lab-ink);border:1px solid var(--lab-rule);border-radius:4px;padding:8px 10px;font-size:.9rem;font-weight:500;line-height:1.2;text-align:left}
+.load small{display:block;color:var(--lab-muted);font-size:.76rem;margin-top:2px}
+.load[aria-pressed="true"]{background:var(--lab-ink);color:var(--lab-bg);border-color:var(--lab-ink)}
+.load[aria-pressed="true"] small{color:var(--lab-bg);opacity:.75}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--lab-rule);border-radius:4px;overflow:hidden}
+.stepper button{background:transparent;color:var(--lab-ink);border:0;width:40px;height:36px;font-size:1.3rem;font-weight:600}
+.stepper button:hover{background:var(--lab-panel)}
+.stepper output{min-width:40px;text-align:center;font-family:var(--display);font-size:1.5rem;font-weight:700}
+.splitrow{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+
+.otable{width:100%;border-collapse:collapse;margin-top:22px;font-size:.95rem}
+.otable th,.otable td{padding:9px 8px;border-bottom:1px solid var(--lab-rule);text-align:right;font-variant-numeric:tabular-nums}
+.otable th:first-child,.otable td:first-child{text-align:left;padding-left:0}
+.otable thead th{font-family:var(--display);font-size:1.15rem;font-weight:700;color:var(--lab-ink);vertical-align:bottom}
+.otable thead th small{display:block;font-family:var(--body);font-size:.78rem;font-weight:500;color:var(--lab-muted)}
+.otable thead th.sel{color:var(--lab-cap)}
+.otable td:first-child{color:var(--lab-muted)}
+.otable tr.spike td:not(:first-child){color:var(--lab-spike);font-weight:600}
+.otable .use{background:transparent;color:var(--lab-ink);border:1px solid var(--lab-rule);border-radius:4px;padding:5px 10px;font-size:.85rem;font-weight:600}
+.otable .use[aria-pressed="true"]{background:var(--lab-cap);color:var(--lab-bg);border-color:var(--lab-cap)}
+.tscroll{overflow-x:auto}
+.capscript{margin-top:20px}
+
+/* diagram */
+.diag{width:100%;height:auto;display:block;margin-top:18px}
+.diag .node rect{fill:var(--lab-panel);stroke:var(--lab-rule);stroke-width:1.5}
+.diag .node.on rect{stroke:var(--lab-ink)}
+.diag text{fill:var(--lab-ink);font-family:var(--body);font-size:14px}
+.diag text.t{font-family:var(--display);font-size:20px;font-weight:700}
+.diag text.m{fill:var(--lab-muted);font-size:12.5px}
+.diag .wire{fill:none;stroke:var(--lab-rule);stroke-width:2}
+.diag .flow{fill:none;stroke-linecap:round;stroke-dasharray:6 10;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.hctl{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:flex-end;margin:20px 0 4px}
+.hres{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--lab-ink);margin-top:14px}
+.hres div{padding:12px 12px 4px 0}
+.hres span{display:block;font-size:.84rem;color:var(--lab-muted)}
+.hres b{font-family:var(--display);font-size:clamp(1.6rem,3.6vw,2.3rem);line-height:1.05;font-variant-numeric:tabular-nums}
+
+/* quiz */
+.quiz .qq{padding:16px 0;border-top:1px solid var(--rule)}
+.quiz .qq h3{font-family:var(--body);font-size:1.02rem;font-weight:600;margin-bottom:8px}
+.qopts{display:flex;flex-wrap:wrap;gap:8px}
+.qopt{background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:8px 13px;font-weight:500;text-align:left;line-height:1.3}
+.qopt:hover{border-color:var(--ink)}
+.qopt.right{background:var(--credit);color:#fff;border-color:transparent}
+.qopt.wrong{background:var(--spike);color:#fff;border-color:transparent}
+.qfb{font-size:.94rem;margin:8px 0 0;color:var(--muted)}
+.score{font-family:var(--display);font-size:1.4rem;font-weight:700;margin-top:12px}
+
+/* FAQ */
+.faqtools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.search{flex:1 1 260px;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:10px 12px}
+.fgroup h2{font-size:1.6rem;margin:26px 0 6px}
+.obj{border-top:1px solid var(--rule)}
+.fgroup .obj:last-child{border-bottom:1px solid var(--rule)}
+.obj summary{cursor:pointer;padding:14px 0;font-family:var(--display);font-size:1.28rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.obj summary::-webkit-details-marker{display:none}
+.obj summary::after{content:"+";font-weight:500;color:var(--muted)}
+.obj[open] summary::after{content:"\2212"}
+.obj .say{font-size:1.04rem;margin-top:0}
+.obj .anote{margin-bottom:16px}
+.empty{color:var(--muted);padding:20px 0}
+
+/* call flow */
+.stepnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.stepnav a{font-size:.9rem;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--rule);border-radius:20px;padding:5px 12px;background:var(--surface)}
+.stepnav a:hover{border-color:var(--ink)}
+.egrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px;align-items:start}
+.q{padding:18px 0 16px;border-top:1px solid var(--rule)}
+.q h3{font-size:1.15rem;font-weight:600;color:var(--muted);display:flex;gap:10px;align-items:baseline}
+.q h3 .qn{font-size:1.8rem;color:var(--ink);line-height:1}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.opt{background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:9px 14px;text-align:left;font-weight:500;line-height:1.3}
+.opt:hover{border-color:var(--ink)}
+.opt[aria-pressed="true"]{color:#fff;border-color:transparent}
+.opt.fit[aria-pressed="true"]{background:var(--credit)}
+.opt.caution[aria-pressed="true"]{background:var(--cap)}
+.opt.no[aria-pressed="true"]{background:var(--spike)}
+.follow{margin-top:12px}
+.follow .say{font-size:1.02rem;border-left-color:var(--muted)}
+.follow.fit .say{border-left-color:var(--credit)}
+.follow.caution .say{border-left-color:var(--cap)}
+.follow.no .say{border-left-color:var(--spike)}
+.read{position:sticky;top:76px;background:var(--lab-bg);color:var(--lab-ink);padding:22px 22px 24px;border-radius:2px}
+.tally{display:flex;gap:6px;height:12px;margin-bottom:6px}
+.tally i{flex:1;background:var(--lab-rule);border-radius:1px}
+.tally i.fit{background:var(--lab-credit)} .tally i.caution{background:var(--lab-cap)} .tally i.no{background:var(--lab-spike)}
+.tkey{font-size:.82rem;color:var(--lab-muted)!important;margin:0 0 14px}
+.read .vh{display:block;font-family:var(--display);font-size:2rem;line-height:1;font-weight:700;margin:0 0 10px}
+.read .vh.go{color:var(--lab-credit)} .read .vh.care{color:var(--lab-cap)} .read .vh.no{color:var(--lab-spike)}
+.read p{color:var(--lab-ink);font-size:.98rem;max-width:none}
+.read .say{font-size:1.02rem;border-left-color:var(--lab-ink);color:var(--lab-ink)}
+.read .say::before{color:var(--lab-muted)}
+.read .say.no{border-left-color:var(--lab-spike)} .read .say.go{border-left-color:var(--lab-credit)}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);border:0;border-radius:4px;padding:11px 16px;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.read .btn{background:var(--lab-credit);color:#062A25}
+.read .btn.ghost{background:transparent;color:var(--lab-ink);border:1px solid var(--lab-rule)}
+.lab .btn{background:var(--lab-cap);color:var(--lab-bg)}
+.pitch3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.pitch3 h3{font-size:1.25rem}
+.pitch3 .say{font-size:1.04rem}
+.pitch3 .up h3{color:var(--credit)} .pitch3 .risk h3{color:var(--spike)} .pitch3 .capw h3{color:var(--cap)}
+.cb{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:6px}
+.cb h3{font-size:1.5rem;margin-bottom:6px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.cb .costs h3{color:var(--spike)} .cb .bens h3{color:var(--credit)}
+.bl{margin:0;padding:0;list-style:none}
+.bl li{padding:9px 0 9px 14px;border-left:4px solid var(--credit);margin-bottom:6px;border-bottom:1px solid var(--rule)}
+.costl li{border-left-color:var(--spike)}
+.calc{display:block;margin-top:6px;font-size:.92rem;color:var(--muted);line-height:1.5;font-variant-numeric:tabular-nums}
+.calc b{color:var(--ink)}
+.ask{padding:22px 24px;background:var(--surface);border-left:6px solid var(--cap)}
+.ask .say{font-size:1.3rem;border-left:0;padding-left:0;margin:0 0 10px}
+.known{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.known input{width:100px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:9px 10px}
+.kres{margin-top:10px;font-size:.96rem}
+.kres .warn{color:var(--spike);font-weight:600}
+.portal{counter-reset:p;list-style:none;margin:0;padding:0}
+.portal li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--rule)}
+.portal input{margin-top:4px;width:19px;height:19px;accent-color:var(--credit);flex:none}
+.portal label{cursor:pointer;line-height:1.4}
+.portal li.done label{color:var(--muted);text-decoration:line-through}
+.mock{border:1px solid var(--rule);background:var(--surface);padding:14px 16px;font-size:.94rem;margin:8px 0 6px;max-width:520px}
+.mock .mt{font-weight:700;margin-bottom:6px}
+.mock .mv{display:inline-flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin-right:10px;vertical-align:middle;background:var(--paper)}
+.mock .mv span{padding:5px 12px;font-variant-numeric:tabular-nums}
+.mock .mv span+span{border-left:1px solid var(--rule)}
+.mock .mu{display:inline-block;background:#E91E73;color:#fff;font-weight:700;font-style:italic;border-radius:20px;padding:5px 18px;vertical-align:middle}
+.mock p{margin:8px 0 0;font-size:.9rem}
+.capin{width:100px;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:8px 10px;font-weight:600}
+.copyrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.status{font-size:.9rem;color:var(--credit);font-weight:600}
+textarea.sum{width:100%;min-height:150px;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:12px;font-size:.92rem;line-height:1.5;resize:vertical}
+
+footer{padding:30px 0 50px;color:var(--muted);font-size:.88rem}
+footer p{max-width:80ch}
+
+@media (max-width:900px){
+  .egrid,.lgrid,.cb,.two{grid-template-columns:1fr;gap:28px}
+  .read{position:static}
+  .pitch3,.three{grid-template-columns:1fr;gap:10px}
+  .facts{grid-template-columns:repeat(3,1fr)}
+  .hres{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .tab{font-size:1.1rem;padding:14px 9px 10px}
+  .tab .tn{display:none}
+  .reset{font-size:.8rem;padding:6px 9px}
+  .facts{grid-template-columns:1fr 1fr}
+  .draw{grid-template-columns:1fr 1fr}
+  .draw>div:last-child{grid-column:1 / -1}
+  .say{font-size:1.04rem}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}.diag .flow{animation:none;stroke-dasharray:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Guide sections">
+      <button class="tab" role="tab" id="t-learn" aria-controls="p-learn" aria-selected="true"><span class="tn">1</span>How it works</button>
+      <button class="tab" role="tab" id="t-faq" aria-controls="p-faq" aria-selected="false" tabindex="-1"><span class="tn">2</span>Cap FAQ</button>
+      <button class="tab" role="tab" id="t-call" aria-controls="p-call" aria-selected="false" tabindex="-1"><span class="tn">3</span>The call</button>
+    </div>
+    <button type="button" class="reset" id="reset">New call</button>
+  </div>
+</div>
+<main>
+
+<!-- ================= TAB 1: HOW IT WORKS ================= -->
+<section class="panel" id="p-learn" role="tabpanel" aria-labelledby="t-learn">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Know it before you sell it.</h1>
+      <p class="lede">Everything an agent needs to explain WholeSave with confidence: how live prices work, what kW and kWh mean, and exactly what the cap does and costs. Play with the tools, then check yourself at the bottom.</p>
+    </div>
+    <div class="facts">
+      <div><b>5 min</b><span>Prices change every five minutes</span></div>
+      <div><b>-$1</b><span>Lowest price per kWh, a credit</span></div>
+      <div><b>$23.20</b><span>Highest price per kWh from 1 July 2026</span></div>
+      <div><b>$1</b><span>Cap price per kWh, only above $1</span></div>
+      <div><b>0.1 kW</b><span>Default cap demand on the quote</span></div>
+    </div>
+
+    <div class="sec" style="margin-top:34px">
+      <h2><span class="n">01</span>The wholesale market in 30 seconds</h2>
+      <div class="three">
+        <div><h3>Who sets the price</h3><p>AEMO, the market operator, sets a new wholesale price every five minutes based on supply and demand. WholeSave passes that live price straight to the customer.</p></div>
+        <div><h3>When it's cheap</h3><p>Most of the time prices sit well under standard rates. Around midday on sunny days, rooftop solar floods the grid and prices often drop below zero: the customer is paid to use power.</p></div>
+        <div><h3>When it spikes</h3><p>When demand is high and supply is tight, often hot evenings, cold nights or a generator outage, prices can jump to $23.20 a kWh. Spikes are rare but give no warning.</p></div>
+      </div>
+      <p class="anote"><b>Energy Made Easy callers:</b> the single-rate or time-of-use prices shown there are averages of past wholesale prices. They are not what the customer pays. On WholeSave they pay the live price every five minutes, spikes included.</p>
+    </div>
+
+    <div class="sec">
+      <h2><span class="n">02</span>Where the live price lands</h2>
+      <p class="note">Every five-minute interval is priced on its own. What the cap does depends on where the price sits against $1.</p>
+      <div class="three" style="margin-top:12px">
+        <div class="band neg"><b class="big">Below $0</b><p><b>Credit</b> on everything taken from the grid. The cap does nothing here. Daily, membership and cap fees still apply, so the bill isn't zero.</p></div>
+        <div class="band mid"><b class="big">$0 to $1</b><p><b>All usage pays the live price.</b> The cap doesn't switch on. Even 80c a kWh is charged in full.</p></div>
+        <div class="band hi"><b class="big">Above $1</b><p><b>The cap switches on.</b> Usage up to the cap pays $1 a kWh. Everything above it pays the live price, however high.</p></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2><span class="n">03</span>kW and kWh, and the divide-by-12 rule</h2>
+      <div class="two">
+        <div>
+          <h3>kW is speed, kWh is amount</h3>
+          <p>Think of a tap and a bucket. <b>kW</b> is how fast power flows right now. <b>kWh</b> is how much was used over time. A 2 kW heater running for an hour uses 2 kWh. Running for five minutes, it uses 2 ÷ 12 = 0.17 kWh.</p>
+        </div>
+        <div>
+          <h3>Why the cap is set in kW</h3>
+          <p>Prices are set per five-minute interval, and there are 12 in an hour. So a cap of <b>X kW</b> covers <b>X ÷ 12 kWh</b> in each interval.</p>
+          <table class="ex">
+            <tr><th>Cap demand</th><th>Covered every 5 min</th></tr>
+            <tr><td>0.1 kW (default)</td><td>0.008 kWh (portal shows 0.01)</td></tr>
+            <tr><td>1.2 kW</td><td>0.1 kWh</td></tr>
+            <tr><td>3 kW</td><td>0.25 kWh</td></tr>
+            <tr><td>6 kW</td><td>0.5 kWh</td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="anote" style="margin-top:16px"><b>The most common mistake:</b> customers think a 1.2 kW cap covers 1.2 kWh. It covers 0.1 kWh per five minutes. An easier way to say it: <b>the cap covers a house drawing up to that many kW from the grid.</b> A 3 kW cap covers a house pulling 3 kW during a spike.</p>
+    </div>
+  </div>
+
+  <div class="lab dark">
+    <div class="wrap">
+      <h2><span class="n">Try it</span>One five-minute spike</h2>
+      <p class="note">Set what the house is pulling from the grid, the cap and the price. Watch what's shielded and what's exposed.</p>
+      <div class="lgrid">
+        <div>
+          <div class="lt"><label for="iDraw">House drawing from the grid</label><output id="iDrawOut"></output></div>
+          <input type="range" id="iDraw" min="0" max="12" step="0.1" value="4">
+          <div class="lt"><label for="iCap">Cap demand</label><output id="iCapOut"></output></div>
+          <input type="range" id="iCap" min="0" max="10" step="0.1" value="1.2">
+          <div class="kg"><span>Live price for this interval</span>
+            <div class="chips" id="iPrice" role="group" aria-label="Live price"></div></div>
+        </div>
+        <div>
+          <div class="draw">
+            <div><span>Used this interval</span><b id="iUsed"></b></div>
+            <div class="cap"><span>Shielded at $1</span><b id="iSh"></b></div>
+            <div class="bad"><span>At the live price</span><b id="iEx"></b></div>
+          </div>
+          <div class="ibar" aria-hidden="true"><i class="sh" id="iBarS"></i><i class="ex2" id="iBarE"></i></div>
+          <div class="ikey"><span class="k1">Shielded at $1</span><span class="k2">Live price</span></div>
+          <div class="draw" style="margin-top:20px">
+            <div class="bad"><span>No cap</span><b id="iNo"></b></div>
+            <div class="good"><span>With this cap</span><b id="iWith"></b></div>
+            <div><span>If it lasts 30 min, with cap</span><b id="iHalf"></b></div>
+          </div>
+          <p class="imsg" id="iMsg" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="sec" style="border-top:0">
+      <h2><span class="n">04</span>What the cap costs to carry</h2>
+      <div class="two">
+        <div>
+          <p>The cap is insurance. It's charged every day, per kW of cap demand, whether a spike happens or not.</p>
+          <div class="formula">Cap demand × cap fee × days</div>
+          <p class="note">Rates differ by state. Always use the cap fee on the customer's quote. Examples below use $0.231 per kW per day and a 91-day quarter.</p>
+        </div>
+        <table class="ex">
+          <tr><th>Cap demand</th><th>Per day</th><th>Per quarter</th></tr>
+          <tr><td>0.1 kW (default)</td><td>about 2c</td><td>$2.10</td></tr>
+          <tr><td>1.2 kW</td><td>about 28c</td><td>$25.23</td></tr>
+          <tr><td>2 kW</td><td>about 46c</td><td>$42.04</td></tr>
+          <tr><td>5 kW</td><td>about $1.16</td><td>$105.11</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2><span class="n">05</span>Batteries: speed matters, not size</h2>
+      <div class="two">
+        <div><h3>Inverter (kW) = how fast</h3><p>The battery inverter sets how much of the house the battery can power at once. Plan on about <b>80% of the inverter size</b>: 10 kW gives about 8 kW. Cold weather, a low battery and settings keep it under the rating. Add up more than one battery inverter. Solar-only inverters don't count at night.</p></div>
+        <div><h3>Capacity (kWh) = how long</h3><p>Capacity decides whether the battery lasts the evening, not the cap. If it runs flat, the whole house pays the live price, and only the cap's slice is shielded.</p></div>
+        <div><h3>Hybrids share with solar</h3><p>A hybrid runs solar and battery through one inverter, so by day they share its limit. At night there's no solar, so the battery gets all of it. Spikes mostly hit evenings and nights.</p></div>
+        <div><h3>What the cap should cover</h3><p>Whatever the house still pulls from the grid in an evening spike: what's running, minus what the battery supplies. That's how the cap helper on tab 3 works it out.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab dark">
+    <div class="wrap">
+      <h2><span class="n">Try it</span>Where the power comes from</h2>
+      <p class="note">Pick an example and watch the flow. Whatever the house takes from the grid in a spike is what the cap covers.</p>
+      <div class="chips" role="group" aria-label="Examples" style="margin-top:14px">
+        <button type="button" class="chip" data-p="night">Night spike</button>
+        <button type="button" class="chip" data-p="flat">Night spike, battery flat</button>
+        <button type="button" class="chip" data-p="dayh">Sunny day, hybrid</button>
+        <button type="button" class="chip" data-p="daya">Sunny day, separate inverters</button>
+        <button type="button" class="chip" data-p="negself">Negative price, default settings</button>
+        <button type="button" class="chip" data-p="neggrid">Negative price, charging from grid</button>
+      </div>
+      <div class="hctl" id="hctl">
+        <div><span class="hl">System</span><div class="seg" role="group" aria-label="System type"><button type="button" data-hs="hybrid">Hybrid</button><button type="button" data-hs="ac">Separate inverters</button></div></div>
+        <div><span class="hl">Time</span><div class="seg" role="group" aria-label="Time of day"><button type="button" data-ht="night">Night</button><button type="button" data-ht="day">Sunny day</button></div></div>
+        <div><span class="hl">Battery</span><div class="seg" role="group" aria-label="Battery mode"><button type="button" data-hb="self">Normal</button><button type="button" data-hb="grid">Charging from grid</button><button type="button" data-hb="flat">Flat</button></div></div>
+        <div><span class="hl">Inverter</span><div class="chips" role="group" aria-label="Inverter size"><button type="button" class="chip" data-hi="5">5 kW</button><button type="button" class="chip" data-hi="10">10 kW</button><button type="button" class="chip" data-hi="15">15 kW</button></div></div>
+      </div>
+      <div class="lt"><label for="hLoad">House using</label><output id="hLoadOut">8.0 kW</output></div>
+      <input type="range" id="hLoad" min="1" max="15" step="0.5" value="8">
+      <svg class="diag" id="diag" viewBox="0 0 760 340" role="img" aria-label="Power flow"></svg>
+      <div class="hres">
+        <div><span>Solar</span><b id="hS">-</b></div>
+        <div><span>Battery</span><b id="hB" style="color:var(--lab-credit)">-</b></div>
+        <div><span>Grid</span><b id="hG" style="color:var(--lab-spike)">-</b></div>
+        <div><span id="hCl">Cap needed</span><b id="hC" style="color:var(--lab-cap)">-</b></div>
+      </div>
+      <p class="imsg" id="hMsg" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="sec" style="border-top:0">
+      <h2><span class="n">06</span>How customers earn it back</h2>
+      <div class="two">
+        <div><h3>Negative prices pay them</h3><p>When prices drop below zero, usually around midday on sunny days, the customer is credited for every kWh taken from the grid. Customers without a battery do this by running the dishwasher or washing machine then.</p></div>
+        <div><h3>The battery has to be told</h3><p>On default self-use settings, the battery charges from solar and the house barely touches the grid, so it earns nothing from negative prices. With the battery bound to the GloBird app, <b>Price Driven Control</b> can charge it from the grid when the price drops below a set value and discharge it when the price rises above one.</p></div>
+      </div>
+      <p class="say">You're paid to charge your battery when prices go negative around midday, then the battery runs your home when prices go up in the evening.</p>
+    </div>
+
+    <div class="sec quiz" id="quiz">
+      <h2><span class="n">07</span>Check yourself</h2>
+      <p class="note">Six questions. Tap an answer to see if you're right.</p>
+      <div id="quizQs"></div>
+      <div class="score" id="quizScore" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TAB 2: CAP FAQ ================= -->
+<section class="panel" id="p-faq" role="tabpanel" aria-labelledby="t-faq" hidden>
+  <div class="wrap">
+    <div class="intro">
+      <h1>What customers ask about the cap.</h1>
+      <p class="lede">Short answers to say on the call, with a note for you where it helps. Search for a word the customer used.</p>
+    </div>
+    <div class="faqtools">
+      <input type="search" class="search" id="faqSearch" placeholder="Search, e.g. change, spike, fee, battery" aria-label="Search the FAQ">
+      <button type="button" class="btn ghost" id="faqOpen">Open all</button>
+    </div>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<!-- ================= TAB 3: THE CALL ================= -->
+<section class="panel" id="p-call" role="tabpanel" aria-labelledby="t-call" hidden>
+  <div class="wrap">
+    <div class="intro" style="padding-bottom:14px">
+      <h1>Discover, pitch, cap, quote.</h1>
+      <p class="lede">Follow the steps in order. Tap the customer's answers and the page fills in your next line, the cap and the quote read-back.</p>
+    </div>
+    <nav class="stepnav" aria-label="Steps">
+      <a href="#s1">1 Discover</a><a href="#s2">2 Pitch</a><a href="#s3">3 Costs</a><a href="#s4">4 Ask for the cap</a><a href="#s5">5 Work it out</a><a href="#s6">6 Quote and sign-up</a>
+    </nav>
+
+    <div class="sec" id="s1">
+      <h2><span class="n">Step 1</span>Discover: let them decide</h2>
+      <p class="note">WholeSave suits engaged customers with a large battery. If it isn't a fit, the panel gives you the redirect line built from their own answers.</p>
+      <div class="egrid">
+        <div>
+          <p class="say">Before I tell you about WholeSave, can I ask a few quick questions? It suits some homes really well and others not at all.</p>
+          <div id="qs"></div>
+        </div>
+        <aside class="read" aria-live="polite">
+          <div class="tally" id="tally"></div>
+          <p class="tkey" id="tkey"></p>
+          <div id="verdict"></div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="sec" id="s2">
+      <h2><span class="n">Step 2</span>The pitch</h2>
+      <div class="pitch3">
+        <div class="up"><h3>The upside</h3>
+          <p class="say">WholeSave gives you wholesale electricity prices. Most of the time they're low, and around midday they often go below zero, so you're paid to use power.</p></div>
+        <div class="risk"><h3>The risk</h3>
+          <p class="say">Prices change every five minutes. Now and then they spike, up to $23.20 a kWh, with no warning. Whatever you take from the grid then pays that price.</p></div>
+        <div class="capw"><h3>The protection</h3>
+          <p class="say">Your battery covers the house, and your cap demand protects the rest: during a spike, usage up to your cap is charged no more than $1 a kWh.</p></div>
+      </div>
+      <p class="note">Lead with the upside, be upfront about the risk, then move to costs. Customers who hear the risk from you are far less likely to call back upset after their first spike.</p>
+    </div>
+
+    <div class="sec" id="s3">
+      <h2><span class="n">Step 3</span>What it costs and how they earn it back</h2>
+      <div class="cb">
+        <div class="costs">
+          <h3>Costs</h3>
+          <ul class="bl costl">
+            <li><b>Daily charge</b> and <b>membership fee</b>, every day.</li>
+            <li><b>Cap fee</b>, per kW of cap demand every day, spike or not.
+              <span class="calc"><b>Cap demand × cap fee × days.</b> At $0.231: 1.2 kW is about 28c a day, $25 a quarter.</span></li>
+            <li><b>Usage charges</b>, which vary by state and time of day.</li>
+            <li><b>The wholesale price</b> on everything taken from the grid.</li>
+          </ul>
+          <p class="note">Rates differ by state. Read them from the customer's quote.</p>
+        </div>
+        <div class="bens">
+          <h3>How they earn it back</h3>
+          <ul class="bl">
+            <li><b>Negative prices pay them</b> for power taken from the grid, usually around midday.</li>
+            <li><b>The GloBird app does it automatically.</b> Price Driven Control charges the battery when prices drop and runs the home when they rise.</li>
+            <li><b>Low prices most of the time</b>, well under standard rates on most days.</li>
+            <li><b>Feed-in credits</b> for solar exported, at the rates on the quote.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="say">There are some fixed costs: a daily charge, a membership fee and the cap fee, plus usage charges. Your quote shows the exact rates for your area. You earn that back with the GloBird app: it charges your battery when prices drop below zero, so you're paid for that power, then the battery runs your home when prices go up.</p>
+    </div>
+
+    <div class="sec" id="s4">
+      <h2><span class="n">Step 4</span>Ask for their cap demand</h2>
+      <div class="ask">
+        <p class="say">What cap demand would you like on your quote? It's the amount of power you take from the grid that won't be charged more than $1 a kWh during a spike.</p>
+        <p class="note"><b>Check their number.</b> It's in kW but works in five-minute blocks, so divide by 12: a 1.2 kW cap covers 0.1 kWh each five minutes. If they quote a big number, ask whether they're thinking of kWh.</p>
+        <div class="known">
+          <label for="knownIn"><b>They have a number:</b></label>
+          <input type="number" id="knownIn" min="0.1" max="50" step="0.1" placeholder="kW">
+          <button type="button" class="btn" id="knownUse">Use this cap</button>
+          <a class="btn ghost" href="#s5">Help them work it out</a>
+        </div>
+        <div class="kres" id="knownRes" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab dark" id="s5">
+    <div class="wrap">
+      <h2><span class="n">Step 5</span>Work out the cap together</h2>
+      <p class="note">The cap should cover what the house still takes from the grid in an evening spike: what's running, minus what the battery supplies. Tap their battery and appliances.</p>
+      <div class="lgrid">
+        <div>
+          <div class="blk">
+            <h3>Battery</h3>
+            <div class="seg" role="group" aria-label="Has a battery">
+              <button type="button" data-bat="yes" aria-pressed="true">Battery</button>
+              <button type="button" data-bat="no" aria-pressed="false">No battery</button>
+            </div>
+            <div id="batCtl">
+              <div class="kg"><span>Battery inverter size</span><div class="chips" id="invChips" role="group" aria-label="Battery inverter size"></div>
+                <div class="numin"><label for="invIn">Or type the total kW (add them up if more than one)</label><input type="number" id="invIn" min="0.5" max="60" step="0.1" value="10"></div>
+                <label class="appchk"><input type="checkbox" id="appReal"> This is the real output from their battery app (use it as is)</label></div>
+              <div class="kg"><span>Home supply</span>
+                <div class="seg" role="group" aria-label="Home supply">
+                  <button type="button" data-ph="single" aria-pressed="true">Single phase</button>
+                  <button type="button" data-ph="three" aria-pressed="false">Three phase</button>
+                </div></div>
+              <div class="kg"><span>Does the battery last through the evening?</span>
+                <div class="seg" role="group" aria-label="Battery lasts the evening">
+                  <button type="button" data-last="yes" aria-pressed="true">Yes</button>
+                  <button type="button" data-last="some" aria-pressed="false">Sometimes</button>
+                  <button type="button" data-last="no" aria-pressed="false">Often runs flat</button>
+                </div></div>
+              <div class="est" id="batEst"></div>
+            </div>
+          </div>
+          <div class="blk">
+            <h3>What keeps running</h3>
+            <p class="say">If prices spiked at dinner time on a cold night, what would you still need to keep running?</p>
+            <div class="loads" id="loads"></div>
+            <div class="splitrow"><span id="splitIcon"></span><span class="hl" style="margin:0">Split systems running</span>
+              <div class="stepper"><button type="button" id="spMinus" aria-label="Fewer split systems">&minus;</button><output id="spOut" aria-live="polite">0</output><button type="button" id="spPlus" aria-label="More split systems">+</button></div></div>
+            <p class="hint">About 1.5 kW each. Many homes run two or three on a cold night.</p>
+            <div class="lt"><label for="extraKw">Anything else</label><output id="extraOut">0.0 kW</output></div>
+            <input type="range" id="extraKw" min="0" max="6" step="0.1" value="0">
+          </div>
+        </div>
+        <div>
+          <div class="draw">
+            <div><span>Running in a spike</span><b id="dLoad">0.0 kW</b></div>
+            <div class="bad"><span>Still from the grid</span><b id="dGrid">0.0 kW</b></div>
+            <div class="sug"><span>Suggested cap</span><b id="dSug">0.1 kW</b></div>
+          </div>
+          <div class="tscroll"><table class="otable" id="otable"></table></div>
+          <div class="kg"><span>Spike row price (30-minute spike)</span><div class="chips" id="spChips" role="group" aria-label="Spike price"></div></div>
+          <div class="numin"><label for="feeIn">Cap fee from the quote, $/kW/day</label><input type="number" id="feeIn" min="0" step="0.001" value="0.231"></div>
+          <div class="capscript" id="capScript"></div>
+          <a class="btn" href="#s6">Take this cap to the quote</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="sec" id="s6" style="border-top:0">
+      <h2><span class="n">Step 6</span>Quote and online sign-up</h2>
+      <div class="two">
+        <div>
+          <div class="kg" style="margin-top:0"><label for="finalCap" class="hl">Cap demand going on the quote</label>
+            <input type="number" class="capin" id="finalCap" min="0.1" max="50" step="0.1" value="0.1"> kW</div>
+          <p class="note" id="finalLine"></p>
+          <div class="mock" aria-label="What the sales portal field should show">
+            <div class="mt">Wholesale Cap Demand(kW):</div>
+            <span class="mv"><span>&minus;</span><span id="mockVal">0.1</span><span>+</span></span><span class="mu">Update</span>
+            <p id="mockTxt"></p>
+          </div>
+          <p class="note">What the sales portal should show once you press Update.</p>
+          <h3 style="font-size:1.35rem;margin:18px 0 4px">Read it back</h3>
+          <p class="say" id="readback"></p>
+          <p class="say">Great. I'm emailing your quote to you now. Could you spell your email address for me? Open the email, check the rates for your area and your cap demand, and follow the steps to sign up online. If anything doesn't look right, give us a call before you sign up.</p>
+        </div>
+        <div>
+          <h3 style="font-size:1.35rem;margin-bottom:6px">In the sales portal</h3>
+          <ol class="portal" id="portal">
+            <li><input type="checkbox" id="c1"><label for="c1">Confirm their details and spell the email address back.</label></li>
+            <li><input type="checkbox" id="c2"><label for="c2" id="c2l">Set <b>Wholesale Cap Demand (kW)</b> and press <b>Update</b>. Check the kWh line underneath matches.</label></li>
+            <li><input type="checkbox" id="c3"><label for="c3">Read the cap back and get a clear yes out loud.</label></li>
+            <li><input type="checkbox" id="c4"><label for="c4">Only then tick <b>"Customer acknowledges and agrees to proceed with the selected Wholesale Cap Demand"</b>.</label></li>
+            <li><input type="checkbox" id="c5"><label for="c5">Email the quote and tell them how to sign up online.</label></li>
+            <li><input type="checkbox" id="c6"><label for="c6">Tell them the cap can be changed before any cap period, usually quarterly, by contacting us.</label></li>
+          </ol>
+          <p class="anote"><b>Later changes:</b> raise a Change Price Plan activity. Once per quarter. The portal defaults to 0.1 kW, so never send a quote without checking the cap field.</p>
+          <h3 style="font-size:1.35rem;margin:18px 0 6px">Call notes</h3>
+          <textarea class="sum" id="summary" aria-label="Call notes summary" readonly></textarea>
+          <div class="copyrow"><button type="button" class="btn" id="copySum">Copy notes</button><span class="status" id="copyStatus" aria-live="polite"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Rough guide for agents only. Rates differ by state, so always use the customer's quote; the $0.231/kW/day cap fee is an example. Battery output is planned at 80% of the inverter size. Appliance figures are typical. Market cap of $23.20/kWh applies from 1 July 2026. Confirm current GloBird WholeSave terms before quoting.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var CAP_PRICE=1, FEE=0.231, PLAN=0.8, Q=91;
+  var INV=[3,5,6,8,10,12,15,20,25,30];
+  function r1(x){ return Math.round(x*10)/10; }
+  function up1(x){ return Math.ceil(x*10-1e-9)/10; }
+  function money(v,d){ return (v<0?'-$':'$')+Math.abs(v).toFixed(d==null?2:d); }
+  function kwh(v){ return v<0.0995?v.toFixed(3):v.toFixed(2); }
+  function capFor(draw){ return Math.max(0.1, up1(draw)); }
+  function intCost(capKw, drawKw, price){ var capK=capKw/12, useK=drawKw/12, sh=price>CAP_PRICE?Math.min(capK,useK):0; return sh*CAP_PRICE+(useK-sh)*price; }
+  function chips(vals, cur, fmt, attr){ return vals.map(function(v){ return '<button type="button" class="chip" '+attr+'="'+v+'" aria-pressed="'+(v===cur)+'">'+fmt(v)+'</button>'; }).join(''); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  /* ---------- icons ---------- */
+  var IC={
+    fridge:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 9h12M9 4.5v2.5M9 11.5v3"/>',
+    lights:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+    blanket:'<path d="M3 19v-8h18v8M3 15h18M6 11V8h5v3"/><path d="M14 8c.6-.7.6-1.3 0-2s-.6-1.3 0-2M17 8c.6-.7.6-1.3 0-2s-.6-1.3 0-2"/>',
+    oil:'<path d="M5 6v12M9 6v12M13 6v12M17 6v12M4 18h15M6 21v-3M16 21v-3"/><path d="M5 6a2 2 0 0 1 4 0M13 6a2 2 0 0 1 4 0"/>',
+    split:'<rect x="3" y="5" width="18" height="7" rx="2"/><path d="M6 9.5h12M7 15l-1 3M12 15v3M17 15l1 3"/>',
+    ducted:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M7 9h10M7 12h10M7 15h10"/>',
+    oven:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 8h18"/><rect x="7" y="11" width="10" height="6" rx="1"/><circle cx="7" cy="5.5" r=".6"/><circle cx="10.5" cy="5.5" r=".6"/>',
+    cook:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="12" r="2.6"/><circle cx="15.5" cy="12" r="2.6"/>',
+    kettle:'<path d="M6 20h11l-1.2-10H7.2z"/><path d="M8.5 10V7h6v3M16.5 12h2a2 2 0 0 1 0 4h-1.6"/>',
+    dryer:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 6h16"/><circle cx="12" cy="14" r="4.5"/>',
+    dish:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 7h16M8 11h8M8 14.5h8M8 18h8"/>',
+    hws:'<rect x="7" y="2" width="10" height="20" rx="3"/><path d="M13 7l-3 5h4l-3 5"/>',
+    hp:'<rect x="2" y="7" width="13" height="11" rx="1.5"/><circle cx="8.5" cy="12.5" r="3.2"/><rect x="17" y="3" width="5" height="18" rx="2"/>'
+  };
+  function icon(k){ return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>'; }
+
+  /* ---------- tabs ---------- */
+  var tabs=[$('t-learn'),$('t-faq'),$('t-call')], panels=[$('p-learn'),$('p-faq'),$('p-call')], HASH=['#learn','#faq','#call'];
+  function show(i,focus,keep){
+    tabs.forEach(function(t,k){ t.setAttribute('aria-selected',k===i?'true':'false'); t.tabIndex=k===i?0:-1; panels[k].hidden=k!==i; });
+    if(focus) tabs[i].focus();
+    try{ history.replaceState(null,'',HASH[i]); }catch(e){}
+    if(!keep) window.scrollTo(0,0);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){ show(i); });
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){ e.preventDefault(); show((i+1)%3,true); }
+      else if(e.key==='ArrowLeft'){ e.preventDefault(); show((i+2)%3,true); }
+    });
+  });
+  if(HASH.indexOf(location.hash)>0) show(HASH.indexOf(location.hash));
+  // in-page step links: smooth scroll without changing the tab hash
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#s"]'); if(!a) return;
+    var t=document.querySelector(a.getAttribute('href')); if(!t) return;
+    e.preventDefault();
+    t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  });
+
+  /* ---------- interval explorer ---------- */
+  var IP=[-0.1,0.5,0.85,5,17.5,23.2], I={draw:4,cap:1.2,price:17.5};
+  function renderInt(){
+    $('iDrawOut').textContent=I.draw.toFixed(1)+' kW';
+    $('iCapOut').textContent=I.cap.toFixed(1)+' kW';
+    $('iPrice').innerHTML=chips(IP,I.price,function(v){ return money(v); },'data-ip');
+    var used=I.draw/12, capK=I.cap/12, on=I.price>CAP_PRICE, sh=on?Math.min(capK,used):0, ex=used-sh;
+    $('iUsed').textContent=kwh(used)+' kWh';
+    $('iSh').textContent=kwh(sh)+' kWh';
+    $('iEx').textContent=kwh(ex)+' kWh';
+    var w=used>0?sh/used*100:0;
+    $('iBarS').style.width=w+'%'; $('iBarE').style.width=(used>0?100-w:0)+'%';
+    $('iBarE').className=on?'ex2':(I.price<0?'ok':'ok');
+    var no=intCost(0,I.draw,I.price), wi=intCost(I.cap,I.draw,I.price);
+    $('iNo').textContent=money(no); $('iWith').textContent=money(wi); $('iHalf').textContent=money(wi*6);
+    var m;
+    if(I.draw===0) m='Nothing from the grid, so nothing to pay or protect. This is what a well-sized battery does.';
+    else if(I.price<0) m='Negative price: the customer earns a credit of '+money(-no)+' this interval. The cap does nothing below $1.';
+    else if(!on) m='At '+money(I.price)+' the cap doesn\'t switch on. Every kWh pays the live price.';
+    else if(sh>=used-1e-9) m='The cap covers everything this house is pulling. It pays $1 a kWh instead of '+money(I.price)+'.';
+    else m='A '+I.cap.toFixed(1)+' kW cap shields '+kwh(sh)+' kWh at $1. The other '+kwh(ex)+' kWh pays '+money(I.price)+'. To cover it all, the cap would need to be '+capFor(I.draw).toFixed(1)+' kW.';
+    $('iMsg').textContent=m;
+  }
+  $('iDraw').addEventListener('input',function(e){ I.draw=parseFloat(e.target.value); renderInt(); });
+  $('iCap').addEventListener('input',function(e){ I.cap=parseFloat(e.target.value); renderInt(); });
+  $('iPrice').addEventListener('click',function(e){ var b=e.target.closest('[data-ip]'); if(!b) return; I.price=+b.dataset.ip; renderInt(); });
+
+  /* ---------- quiz ---------- */
+  var QZ=[
+    {q:'A customer picks a 1.2 kW cap. How much usage is shielded in each five minutes?',o:['1.2 kWh','0.1 kWh','0.6 kWh'],a:1,e:'1.2 ÷ 12 = 0.1 kWh per five-minute interval.'},
+    {q:'The live price is 85c a kWh. What does the cap do?',o:['Charges the capped part at $1','Nothing: everything pays 85c','Shields the capped part at 85c'],a:1,e:'The cap only switches on above $1 a kWh.'},
+    {q:'Cap demand 2 kW, cap fee $0.231 per kW per day. Roughly what\'s the cap charge over 90 days?',o:['$0.46','$20.79','$41.58'],a:2,e:'2 × 0.231 × 90 = $41.58.'},
+    {q:'10 kW battery inverter, battery charged, house pulling 12 kW at night. About how much comes from the grid?',o:['2 kW','4 kW','Nothing'],a:1,e:'Plan on 80% of the inverter: about 8 kW from the battery, so about 4 kW from the grid.'},
+    {q:'Battery on default self-use settings. Prices go negative at midday. Does the customer earn credits?',o:['Yes, automatically','Barely: it needs a charge rule in Price Driven Control'],a:1,e:'Self-use charges from solar and hardly touches the grid. A charge rule makes it charge from the grid while the price is negative.'},
+    {q:'A customer wants to change their cap next week. What do you tell them?',o:['Any time, online','Before any cap period, usually quarterly, by contacting us','It can never change'],a:1,e:'Raise a Change Price Plan activity. Once per quarter.'}
+  ];
+  var QA={};
+  function renderQuiz(){
+    var right=0, done=0;
+    $('quizQs').innerHTML=QZ.map(function(x,i){
+      var a=QA[i];
+      if(a!==undefined){ done++; if(a===x.a) right++; }
+      return '<div class="qq"><h3>'+(i+1)+'. '+x.q+'</h3><div class="qopts">'+x.o.map(function(o,k){
+        var c=a===undefined?'':(k===x.a?' right':(k===a?' wrong':''));
+        return '<button type="button" class="qopt'+c+'" data-qz="'+i+'" data-k="'+k+'">'+o+'</button>';
+      }).join('')+'</div>'+(a!==undefined?'<p class="qfb">'+(a===x.a?'Right. ':'Not quite. ')+x.e+'</p>':'')+'</div>';
+    }).join('');
+    $('quizScore').textContent=done===QZ.length?('Score: '+right+' of '+QZ.length+(right===QZ.length?'. You\'re ready.':'. Have another look above.')):'';
+  }
+  $('quizQs').addEventListener('click',function(e){ var b=e.target.closest('[data-qz]'); if(!b) return; QA[+b.dataset.qz]=+b.dataset.k; renderQuiz(); });
+
+  /* ---------- FAQ ---------- */
+  var FAQ=[
+    {g:'The basics',q:'What is cap demand?',s:'It\'s how much of the power you take from the grid is protected during a price spike. Whenever the price goes above $1 a kWh, usage up to your cap is charged no more than $1 a kWh.'},
+    {g:'The basics',q:'Why is it in kW and not kWh?',s:'Prices change every five minutes, so the cap works in five-minute blocks. A cap in kW covers a house drawing up to that much power. In energy terms that\'s the kW divided by 12 in each five minutes.',n:'1.2 kW = 0.1 kWh per five minutes. 3 kW = 0.25 kWh.'},
+    {g:'The basics',q:'So a 1 kW cap covers 1 kWh?',s:'Not quite. Prices are set every five minutes, so a 1 kW cap covers about 0.08 kWh in each five minutes. Over a full hour of spikes that adds up to 1 kWh.'},
+    {g:'The basics',q:'What does the $1 mean?',s:'It\'s the cap price. During a spike, the part of your usage under your cap is charged no more than $1 a kWh, even if the market is at $20.'},
+    {g:'The basics',q:'What\'s the 0.1 kW default?',s:'Every quote starts with a 0.1 kW cap. That covers a very small amount, about what a fridge and a few lights draw. It suits homes where the battery covers nearly everything at night.',n:'The portal shows it as 0.01 kWh per five minutes (rounded from 0.008).'},
+    {g:'Cost',q:'How much does the cap cost?',s:'It\'s your cap demand, times the cap fee, times the number of days. Your quote shows the cap fee for your area.',n:'At $0.231: 1.2 kW is about 28c a day, around $25 a quarter. 0.1 kW is about 2c a day.'},
+    {g:'Cost',q:'Do I pay the cap fee if there\'s no spike?',s:'Yes. It\'s like insurance: you pay it every day whether a spike happens or not.'},
+    {g:'Cost',q:'Why not just set the cap really high?',s:'You can, but you pay for every kW every day. With a big battery, most homes only need a small cap, because the battery is doing the protecting.'},
+    {g:'Cost',q:'Does the cap cover the rest of my bill?',s:'No. The cap only limits the wholesale price on the part of your usage under your cap. Daily charge, membership and other charges on your quote still apply.'},
+    {g:'Spikes and protection',q:'Does the cap protect my whole bill?',s:'No. Only usage up to your cap is protected during a spike. Anything above it pays the live price.'},
+    {g:'Spikes and protection',q:'What happens if I use more than my cap?',s:'Everything above your cap in that five minutes pays the live price, whatever it is. That\'s why we size the cap to what you\'d still need from the grid at night.'},
+    {g:'Spikes and protection',q:'What if prices are high but under $1?',s:'The cap only kicks in above $1 a kWh. At 80c, everything pays 80c. That\'s part of a variable bill.'},
+    {g:'Spikes and protection',q:'When do spikes happen?',s:'They can\'t be predicted, but they tend to come when demand is high and supply is tight, like hot evenings or cold nights. They\'re rare and usually short.',n:'Don\'t promise how often. Market cap is $23.20 a kWh from 1 July 2026.'},
+    {g:'Spikes and protection',q:'Does the cap reduce my negative-price credits?',s:'No. The cap only does anything when the price is above $1. When prices go below zero you get the full credit.'},
+    {g:'Spikes and protection',q:'Do I need a cap if I have a big battery?',s:'The battery is your main protection, and the cap covers what it can\'t: if it runs flat, or the house pulls more than the battery can supply at once.',n:'A battery supplies about 80% of its inverter size. Anything above that comes from the grid.'},
+    {g:'Spikes and protection',q:'What if my battery runs flat in a spike?',s:'Then the house runs from the grid at the live price, and only the part under your cap is protected. If your battery sometimes runs flat, a slightly bigger cap makes sense.'},
+    {g:'Spikes and protection',q:'I\'ll just watch the price alerts.',s:'Alerts are handy, but they only tell you. If a spike hits overnight while you\'re asleep, your battery and cap are what protect you.'},
+    {g:'Spikes and protection',q:'Does the cap apply to my solar exports?',s:'No. The cap is about power you take from the grid. Exports are paid at the feed-in rates on your quote.'},
+    {g:'Changing it',q:'Can I change my cap later?',s:'Yes, before any cap period, usually each quarter, by contacting us.',n:'Raise a Change Price Plan activity. Once per quarter.'},
+    {g:'Changing it',q:'What cap should I choose?',s:'Let\'s work it out together. Tell me about your battery and what you\'d still need running at dinner time on a cold night.',n:'Go to tab 3, step 5.',go:true},
+    {g:'Changing it',q:'What cap do most people pick?',s:'It really depends on your battery and what you run at night, so I\'d rather size it to your home than guess. It only takes a minute.',go:true},
+    {g:'Changing it',q:'Can I sign up without a cap?',s:'Every WholeSave quote includes a cap. It starts at the 0.1 kW default, and we can set it to suit you.'}
+  ];
+  function renderFaq(){
+    var term=$('faqSearch').value.trim().toLowerCase(), groups={}, order=[], hits=0;
+    FAQ.forEach(function(f,i){
+      var hay=(f.q+' '+f.s+' '+(f.n||'')).toLowerCase();
+      if(term && hay.indexOf(term)<0) return;
+      hits++;
+      if(!groups[f.g]){ groups[f.g]=[]; order.push(f.g); }
+      groups[f.g].push('<details class="obj"'+(term?' open':'')+'><summary>"'+f.q+'"</summary><p class="say">'+f.s+'</p>'
+        +(f.n?'<p class="anote"><b>Agent note:</b> '+f.n+'</p>':'')
+        +(f.go?'<p><button type="button" class="btn ghost" data-gohelper>Open the cap helper</button></p>':'')+'</details>');
+    });
+    $('faqList').innerHTML=hits?order.map(function(g){ return '<div class="fgroup"><h2>'+g+'</h2>'+groups[g].join('')+'</div>'; }).join(''):'<p class="empty">Nothing matches "'+esc(term)+'". Try a simpler word.</p>';
+  }
+  $('faqSearch').addEventListener('input',renderFaq);
+  $('faqOpen').addEventListener('click',function(){
+    var ds=document.querySelectorAll('#faqList details'), anyClosed=[].some.call(ds,function(d){ return !d.open; });
+    ds.forEach(function(d){ d.open=anyClosed; }); this.textContent=anyClosed?'Close all':'Open all';
+  });
+  function goHelper(){ show(2); setTimeout(function(){ $('s5').scrollIntoView(); },30); }
+  $('faqList').addEventListener('click',function(e){ if(e.target.closest('[data-gohelper]')) goHelper(); });
+
+  /* ---------- discovery ---------- */
+  var QS=[
+    {id:'battery', t:'Battery', q:'Do you have a home battery? Roughly how big is it?',
+      o:[{t:'Yes, a large one (about 20 kWh or more)',l:'fit',f:'Great. A large battery is what makes WholeSave work. How well it protects you still depends on what you run at night.',n:'<b>Agent note:</b> even a large battery only supplies about 80% of its inverter size at once. Anything above that comes from the grid at the live price.'},
+         {t:'Yes, a smaller one',l:'caution',f:'A smaller battery helps, but it can run flat on a busy evening, and then you\'d pay the live price.',n:'<b>Agent note:</b> they also pay the live price if the house pulls more than the battery can supply at once, about 80% of the inverter size. A 5 kW inverter gives about 4 kW.'},
+         {t:'No battery',l:'no',f:'Without a battery, every price spike lands on everything you use.'}]},
+    {id:'spike', t:'Price spikes', q:'Every now and then prices jump past $20 a kWh with no warning. If that happened at dinner time tonight, what would be running?',
+      o:[{t:'Just the basics: fridge, lights, TV',l:'fit',f:'Your battery should carry that easily.'},
+         {t:'Some bigger things I could turn off',l:'caution',f:'Good. Anything you can\'t turn off is what the cap covers.'},
+         {t:'Big appliances: ducted air, several split systems, heaters or electric hot water',l:'caution',f:'Big appliances are the main risk. They can pull more than the battery supplies, so you\'d need a bigger cap.'}]},
+    {id:'flex', t:'Flexibility', q:'Spikes usually hit in the evening and overnight. Could your battery carry the house then, or could you move things like the dishwasher or washing machine to other times?',
+      o:[{t:'The battery covers it',l:'fit',f:'Then you\'re well placed for spikes.'},
+         {t:'I can move some usage',l:'fit',f:'That helps, and the cheaper times are where you save.'},
+         {t:'Not really',l:'caution',f:'Then the battery and cap do all the work.'}]},
+    {id:'pref', t:'What they prefer', q:'Which sounds more like you?',
+      o:[{t:'Steady bills, no surprises',l:'no',f:'Then a plan with steadier pricing will suit you better.'},
+         {t:'Set and forget',l:'no',f:'Then you\'d want something you don\'t have to watch.'},
+         {t:'Keen to watch prices and use power when it\'s cheap',l:'fit',f:'That\'s exactly who WholeSave is for.'}]}
+  ];
+  var A={};
+  $('qs').innerHTML=QS.map(function(q,i){
+    return '<div class="q" id="q-'+q.id+'"><h3><span class="qn">'+(i+1)+'</span>'+q.t+'</h3><p class="say">'+q.q+'</p><div class="opts" role="group" aria-label="'+q.t+'">'
+      +q.o.map(function(o,k){ return '<button type="button" class="opt '+o.l+'" data-q="'+q.id+'" data-k="'+k+'" aria-pressed="false">'+o.t+'</button>'; }).join('')
+      +'</div><div class="follow" id="f-'+q.id+'"></div></div>';
+  }).join('');
+  var ZH='<p class="say">It sounds like ZeroHero suits you better. It\'s set and forget: usage is free from 11am to 2pm so your battery charges for nothing, you can earn $1 a day by staying off the grid at peak times, and you get paid more for solar you export in the evening.</p>';
+  var BASIC='<p class="say no">Energy Made Easy shows an average price, based on past live prices. On WholeSave you pay the live price every five minutes, and it can spike up to $23.20 a kWh. Without a battery, you\'d pay those spikes on everything you use. A plan with set rates would suit you better, so you know what you\'ll pay.</p>';
+  var GO='<a class="btn" href="#s2">Go to the pitch</a>';
+  function renderElig(){
+    var noBat=A.battery===2, levels=[], n=0, shown=0;
+    QS.forEach(function(q){
+      var hide=noBat && q.id!=='battery';
+      $('q-'+q.id).style.display=hide?'none':'';
+      var a=A[q.id];
+      document.querySelectorAll('.opt[data-q="'+q.id+'"]').forEach(function(b){ b.setAttribute('aria-pressed',String(a!==undefined && +b.dataset.k===a)); });
+      var f=$('f-'+q.id);
+      if(hide) return;
+      shown++;
+      if(a===undefined){ f.className='follow'; f.innerHTML=''; levels.push(''); return; }
+      n++; var o=q.o[a];
+      f.className='follow '+o.l; f.innerHTML='<p class="say">'+o.f+'</p>'+(o.n?'<p class="note">'+o.n+'</p>':'');
+      levels.push(o.l);
+    });
+    $('tally').innerHTML=levels.map(function(l){ return '<i class="'+l+'"></i>'; }).join('');
+    $('tkey').textContent=n+' of '+shown+' answered';
+    var small=A.battery===1, big=A.spike===2, cautions=levels.filter(function(l){ return l==='caution'; }).length, v='';
+    if(A.battery===undefined){
+      v='<div class="vh">Start with the battery</div><p>Tap their answers. Your next line appears here.</p>';
+    } else if(noBat){
+      v='<div class="vh no">Redirect to a basic plan</div><p>No battery means full exposure to spikes.</p>'+BASIC;
+    } else if(A.pref===0 || A.pref===1){
+      v='<div class="vh no">Redirect to ZeroHero</div><p>They want '+(A.pref===0?'steady bills':'set and forget')+'. WholeSave needs an engaged customer.</p>'+ZH
+        +'<a class="btn ghost" href="#s2">They still want WholeSave</a>';
+    } else if(small && big){
+      v='<div class="vh no">Redirect to ZeroHero</div><p>Small battery and big appliances: high risk in a spike.</p>'
+        +'<p class="say no">With a smaller battery and big appliances running at night, a price spike could get expensive on WholeSave.</p>'+ZH
+        +'<a class="btn ghost" href="#s2">They still want WholeSave</a>';
+    } else if(n<shown){
+      v='<div class="vh">Keep going</div><p>'+(shown-n)+' left.</p>';
+    } else if(cautions>=2 || big || small){
+      v='<div class="vh care">Possible fit, go carefully</div><p>'+(big?'Big appliances mean higher risk. Size the cap up.':small?'Smaller battery. It may run flat on busy evenings, so the cap matters more.':'They\'ll lean on the battery and cap. Take care sizing the cap.')+'</p>'
+        +'<p class="say">WholeSave could work for you. Let me explain how it works and we\'ll set your cap with that in mind.</p>'+GO;
+    } else {
+      v='<div class="vh go">Good fit</div><p>Large battery, manageable load, engaged customer.</p>'
+        +'<p class="say go">WholeSave sounds like a great match for your home. Let me take you through how it works and what it costs.</p>'+GO;
+    }
+    $('verdict').innerHTML=v;
+    if(A.battery!==undefined){
+      S.bat=!noBat;
+      if(small && !S.touchedLast) S.last='some';
+      if(A.battery===0 && !S.touchedLast) S.last='yes';
+      renderCap();
+    }
+  }
+  $('qs').addEventListener('click',function(e){
+    var b=e.target.closest('.opt'); if(!b) return;
+    var k=+b.dataset.k; A[b.dataset.q]=(A[b.dataset.q]===k)?undefined:k; renderElig();
+  });
+
+  /* ---------- cap helper ---------- */
+  var LOADS=[
+    {id:'fridge',n:'Fridge',kw:0.2,ess:true,i:'fridge'},
+    {id:'lights',n:'Lights, TV',kw:0.3,ess:true,i:'lights'},
+    {id:'blanket',n:'Electric blanket',kw:0.1,i:'blanket'},
+    {id:'oil',n:'Oil heater',kw:2,i:'oil'},
+    {id:'ducted',n:'Ducted air',kw:4,i:'ducted'},
+    {id:'oven',n:'Oven',kw:2.4,i:'oven'},
+    {id:'cook',n:'Cooktop',kw:2.5,i:'cook'},
+    {id:'kettle',n:'Kettle',kw:2,i:'kettle',tip:'short bursts'},
+    {id:'dryer',n:'Dryer',kw:2.5,i:'dryer'},
+    {id:'dish',n:'Dishwasher',kw:1.8,i:'dish',tip:'or move to midday'},
+    {id:'hws',n:'Electric hot water',kw:3.6,i:'hws',tip:'heats overnight?'},
+    {id:'hp',n:'Heat pump HW',kw:1,i:'hp',tip:'check its timer'}
+  ];
+  var SPK=[5,17.5,23.2];
+  var S;
+  function freshS(){ return {bat:true, inv:10, appReal:false, last:'yes', touchedLast:false, phase:'single', sel:{fridge:true,lights:true}, splits:0, extra:0, choice:'sug', spike:17.5, grid:0, load:0}; }
+  S=freshS();
+  var FINAL=0.1, finalSrc='default';
+  function batOut(){ return S.appReal?S.inv:S.inv*PLAN; }
+  $('loads').innerHTML=LOADS.map(function(l){ return '<button type="button" class="load" data-l="'+l.id+'" aria-pressed="false">'+icon(l.i)+'<span>'+l.n+'<small>about '+l.kw+' kW'+(l.tip?', '+l.tip:'')+'</small></span></button>'; }).join('');
+  $('splitIcon').innerHTML=icon('split');
+  function spikeCost(capKw,drawKw){ return 6*intCost(capKw,drawKw,S.spike); }
+
+  function renderCap(){
+    document.querySelectorAll('[data-bat]').forEach(function(b){ b.setAttribute('aria-pressed',String((b.dataset.bat==='yes')===S.bat)); });
+    $('batCtl').hidden=!S.bat;
+    $('invChips').innerHTML=chips(INV,S.inv,function(v){ return v+' kW'; },'data-inv');
+    if(document.activeElement!==$('invIn')) $('invIn').value=S.inv;
+    $('appReal').checked=S.appReal;
+    document.querySelectorAll('[data-ph]').forEach(function(b){ b.setAttribute('aria-pressed',String(b.dataset.ph===S.phase)); });
+    document.querySelectorAll('[data-last]').forEach(function(b){ b.setAttribute('aria-pressed',String(b.dataset.last===S.last)); });
+    $('batEst').innerHTML=S.last==='no'
+      ? 'Battery in a late spike <b>0 kW</b><br>It often runs flat, so plan as if there were no battery.'
+      : 'Battery supplies up to <b>'+r1(batOut()).toFixed(1)+' kW</b><br>'+(S.appReal?'From their app.':'80% of the '+r1(S.inv)+' kW inverter.');
+    $('extraKw').value=S.extra; $('extraOut').textContent=S.extra.toFixed(1)+' kW';
+    $('spOut').textContent=S.splits;
+    document.querySelectorAll('.load').forEach(function(b){ b.setAttribute('aria-pressed',String(!!S.sel[b.dataset.l])); });
+    $('spChips').innerHTML=chips(SPK,S.spike,function(v){ return money(v); },'data-sp');
+
+    var load=S.extra+S.splits*1.5, essLoad=0;
+    LOADS.forEach(function(l){ if(S.sel[l.id]){ load+=l.kw; if(l.ess) essLoad+=l.kw; } });
+    var bat=(S.bat && S.last!=='no')?batOut():0;
+    var grid=Math.max(0,load-bat), essGrid=Math.max(0,essLoad-bat);
+    var sug=capFor(grid), ess=capFor(essGrid);
+    S.grid=grid; S.load=load;
+    $('dLoad').textContent=r1(load).toFixed(1)+' kW';
+    $('dGrid').textContent=r1(grid).toFixed(1)+' kW';
+    $('dSug').textContent=sug.toFixed(1)+' kW';
+
+    var opts=[{k:'def',name:'Default',cap:0.1}];
+    if(ess>0.1 && ess<sug) opts.push({k:'ess',name:'Essentials',cap:ess});
+    if(sug>0.1) opts.push({k:'sug',name:'Full cover',cap:sug});
+    if(!S.userChose || !opts.some(function(o){ return o.k===S.choice; })) S.choice=opts[opts.length-1].k;
+    var chosen=opts.filter(function(o){ return o.k===S.choice; })[0];
+    var th='<thead><tr><th></th>'+opts.map(function(o){ return '<th class="'+(o.k===S.choice?'sel':'')+'">'+o.name+'<small>'+o.cap.toFixed(1)+' kW</small></th>'; }).join('')+'</tr></thead>';
+    function row(label,fn,cls){ return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+label+'</td>'+opts.map(function(o){ return '<td>'+fn(o)+'</td>'; }).join('')+'</tr>'; }
+    $('otable').innerHTML=th+'<tbody>'
+      +row('Covered per 5 min',function(o){ return (o.cap/12).toFixed(2)+' kWh'; })
+      +row('Cap fee a day',function(o){ return money(o.cap*FEE); })
+      +row('Cap fee a quarter',function(o){ return money(o.cap*FEE*Q); })
+      +row('30-min spike',function(o){ return money(spikeCost(o.cap,grid)); },'spike')
+      +row('',function(o){ return '<button type="button" class="use" data-opt="'+o.k+'" aria-pressed="'+(o.k===S.choice)+'">'+(o.k===S.choice?'Chosen':'Choose')+'</button>'; })
+      +'</tbody>';
+
+    var sc='', noCap=spikeCost(0,grid);
+    if(grid<=0.1){
+      sc='<p class="say">'+(S.bat?'Your battery can carry what you\'d have running, so you\'d take very little from the grid in a spike. ':'You\'d have very little running in a spike. ')+'The default 0.1 kW cap covers that, at about '+money(0.1*FEE)+' a day.</p>'
+        +'<p class="note"><b>Check:</b> the kettle, oven or air con can pull more than the battery supplies for a few minutes. If those run at dinner time, consider a bit more.</p>';
+    } else if(grid<=1.5){
+      sc='<p class="say">In a spike you\'d still take about '+r1(grid).toFixed(1)+' kW from the grid. A '+sug.toFixed(1)+' kW cap covers all of it for about '+money(sug*FEE)+' a day. A half-hour spike would cost around '+money(spikeCost(sug,grid))+' instead of '+money(noCap)+'.</p>';
+    } else {
+      sc='<p class="say">To cover everything you\'d keep running, you\'d need about '+sug.toFixed(1)+' kW. That\'s about '+money(sug*FEE)+' a day, or '+money(sug*FEE*Q,0)+' a quarter. '
+        +(ess>0.1&&ess<sug?'Or cover just the essentials at '+ess.toFixed(1)+' kW and switch the rest off when an alert comes in. ':'')+'Which suits you?</p>';
+    }
+    if(!S.bat) sc+='<p class="note"><b>No battery:</b> double-check step 1. Most no-battery customers are better on a set-rate plan.</p>';
+    if(S.bat && S.last==='some') sc+='<p class="note"><b>Battery sometimes runs flat:</b> consider the next cap up.</p>';
+    if(S.bat && S.phase==='three') sc+='<p class="note"><b>Three phase:</b> a single-phase battery may not cover the whole house. Lean toward a bigger cap.</p>';
+    sc+='<p class="note">Chosen: <b>'+chosen.cap.toFixed(1)+' kW</b>.</p>';
+    $('capScript').innerHTML=sc;
+    if(finalSrc!=='known'){ FINAL=chosen.cap; finalSrc='helper'; }
+    renderFinal();
+  }
+  document.querySelectorAll('[data-bat]').forEach(function(b){ b.addEventListener('click',function(){ S.bat=b.dataset.bat==='yes'; renderCap(); }); });
+  $('batCtl').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.inv) S.inv=+b.dataset.inv; else if(b.dataset.ph) S.phase=b.dataset.ph; else if(b.dataset.last){ S.last=b.dataset.last; S.touchedLast=true; } else return;
+    renderCap();
+  });
+  $('invIn').addEventListener('input',function(e){ var v=parseFloat(e.target.value); if(!isNaN(v)&&v>0){ S.inv=v; renderCap(); } });
+  $('appReal').addEventListener('change',function(e){ S.appReal=e.target.checked; renderCap(); });
+  $('feeIn').addEventListener('input',function(e){ var v=parseFloat(e.target.value); if(!isNaN(v)&&v>=0){ FEE=v; renderCap(); } });
+  $('spMinus').addEventListener('click',function(){ if(S.splits>0){ S.splits--; renderCap(); } });
+  $('spPlus').addEventListener('click',function(){ if(S.splits<8){ S.splits++; renderCap(); } });
+  $('extraKw').addEventListener('input',function(e){ S.extra=parseFloat(e.target.value); renderCap(); });
+  $('loads').addEventListener('click',function(e){ var b=e.target.closest('.load'); if(!b) return; S.sel[b.dataset.l]=!S.sel[b.dataset.l]; renderCap(); });
+  $('spChips').addEventListener('click',function(e){ var b=e.target.closest('[data-sp]'); if(!b) return; S.spike=+b.dataset.sp; renderCap(); });
+  $('otable').addEventListener('click',function(e){ var b=e.target.closest('[data-opt]'); if(!b) return; S.choice=b.dataset.opt; S.userChose=true; finalSrc='helper'; renderCap(); });
+
+  /* ---------- known number ---------- */
+  function checkKnown(){
+    var v=parseFloat($('knownIn').value), r=$('knownRes');
+    if(isNaN(v)||v<=0){ r.innerHTML=''; return null; }
+    v=Math.max(0.1,r1(v));
+    var h='A <b>'+v.toFixed(1)+' kW</b> cap covers <b>'+(v/12).toFixed(2)+' kWh</b> every five minutes, about <b>'+money(v*FEE)+'</b> a day in cap fee.';
+    if(v>=15) h+=' <span class="warn">That\'s very high. Ask if they\'re thinking of kWh or their battery size, and offer to work it out.</span>';
+    else if(v>=6) h+=' <span class="warn">That\'s a big cap. Check it against what they\'d run at night using step 5.</span>';
+    r.innerHTML=h; return v;
+  }
+  $('knownIn').addEventListener('input',checkKnown);
+  $('knownUse').addEventListener('click',function(){ var v=checkKnown(); if(v==null){ $('knownIn').focus(); return; } FINAL=v; finalSrc='known'; renderFinal(); $('s6').scrollIntoView({behavior:'smooth'}); });
+
+  /* ---------- quote ---------- */
+  function renderFinal(){
+    if(document.activeElement!==$('finalCap')) $('finalCap').value=FINAL.toFixed(1);
+    var k=FINAL/12, portalK=(Math.round(k*100)/100).toFixed(2);
+    $('mockVal').textContent=FINAL.toFixed(1);
+    $('mockTxt').innerHTML=portalK+'kWh of your 5-minute usage will not be charged a wholesale price more than $1.000/kWh. Any usage above this will be fully exposed to wholesale price volatility.';
+    $('finalLine').innerHTML='Covers <b>'+k.toFixed(k<0.1?3:2)+' kWh</b> every five minutes. Cap fee about <b>'+money(FINAL*FEE)+' a day</b>, '+money(FINAL*FEE*Q)+' a quarter at $'+FEE.toFixed(3)+'. '+(finalSrc==='known'?'Customer\'s own number.':'From the cap helper.');
+    $('readback').textContent='So I\'ve set your cap demand to '+FINAL.toFixed(1)+' kW. During a price spike, the power you take from the grid up to '+FINAL.toFixed(1)+' kW won\'t be charged more than $1 a kWh. Anything above that pays the live price. The cap fee is about '+money(FINAL*FEE)+' a day, on top of your daily charge and membership. Is that the cap you\'d like?';
+    var bat=S.bat?(S.last==='no'?'battery often runs flat':'battery, '+r1(S.inv)+' kW inverter'+(S.appReal?' (app figure)':'')+(S.last==='some'?', sometimes runs flat':'')):'no battery';
+    var running=LOADS.filter(function(l){ return S.sel[l.id]; }).map(function(l){ return l.n.toLowerCase(); });
+    if(S.splits) running.push(S.splits+' split system'+(S.splits>1?'s':''));
+    if(S.extra) running.push('other '+S.extra.toFixed(1)+' kW');
+    var fit=$('verdict').querySelector('.vh');
+    $('summary').value='WholeSave quote\n'
+      +'Discovery: '+(fit?fit.textContent:'not done')+'\n'
+      +'Home: '+bat+', '+S.phase+' phase\n'
+      +'Running in a spike: '+(running.join(', ')||'nothing selected')+' (about '+r1(S.load).toFixed(1)+' kW, '+r1(S.grid).toFixed(1)+' kW from grid)\n'
+      +'Cap demand: '+FINAL.toFixed(1)+' kW ('+portalK+' kWh per 5 min) '+(finalSrc==='known'?'customer\'s own number':'from cap helper')+'\n'
+      +'Cap fee: $'+FEE.toFixed(3)+'/kW/day, about '+money(FINAL*FEE)+'/day\n'
+      +'Customer confirmed cap verbally: '+($('c3').checked?'yes':'not yet')+'\n'
+      +'Quote emailed: '+($('c5').checked?'yes':'not yet');
+  }
+  $('finalCap').addEventListener('input',function(e){ var v=parseFloat(e.target.value); if(!isNaN(v)&&v>0){ FINAL=Math.max(0.1,r1(v)); finalSrc='known'; renderFinal(); } });
+  $('finalCap').addEventListener('blur',renderFinal);
+  $('portal').addEventListener('change',function(e){ var li=e.target.closest('li'); if(li) li.classList.toggle('done',e.target.checked); renderFinal(); });
+  $('copySum').addEventListener('click',function(){
+    var t=$('summary'), done=function(){ $('copyStatus').textContent='Copied'; setTimeout(function(){ $('copyStatus').textContent=''; },2000); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t.value).then(done,function(){ t.select(); try{ document.execCommand('copy'); done(); }catch(e){} }); }
+    else { t.select(); try{ document.execCommand('copy'); done(); }catch(e){} }
+  });
+
+  /* ---------- diagram ---------- */
+  var H={sys:'hybrid', time:'night', bat:'self', inv:10, load:8};
+  var SOLAR_DAY=6, SOLAR_INV=6, NEG=0.10;
+  var HP={
+    night:{sys:'hybrid',time:'night',bat:'self',inv:10,load:12},
+    flat:{sys:'hybrid',time:'night',bat:'flat',inv:10,load:8},
+    dayh:{sys:'hybrid',time:'day',bat:'self',inv:10,load:12},
+    daya:{sys:'ac',time:'day',bat:'self',inv:10,load:12},
+    negself:{sys:'hybrid',time:'day',bat:'self',inv:10,load:2},
+    neggrid:{sys:'hybrid',time:'day',bat:'grid',inv:10,load:2}
+  };
+  function f1(v){ return (Math.round(v*10)/10).toFixed(1); }
+  function curve(x1,y1,x2,y2){ var dx=(x2-x1)*0.5; return 'M'+x1+' '+y1+' C'+(x1+dx)+' '+y1+','+(x2-dx)+' '+y2+','+x2+' '+y2; }
+  function wire(d,kw,col){ var s='<path class="wire" d="'+d+'"/>'; if(kw>0.05) s+='<path class="flow" d="'+d+'" style="stroke:'+col+';stroke-width:'+(2.5+kw*0.9)+'px"/>'; return s; }
+  function node(x,y,w,h,t,l1,l2,on){ return '<g class="node'+(on?' on':'')+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6"/><text class="t" x="'+(x+12)+'" y="'+(y+28)+'">'+t+'</text><text x="'+(x+12)+'" y="'+(y+50)+'">'+l1+'</text>'+(l2?'<text class="m" x="'+(x+12)+'" y="'+(y+68)+'">'+l2+'</text>':'')+'</g>'; }
+  function renderHow(){
+    [['hs','sys'],['ht','time'],['hb','bat'],['hi','inv']].forEach(function(p){
+      document.querySelectorAll('[data-'+p[0]+']').forEach(function(b){ b.setAttribute('aria-pressed',String(String(H[p[1]])===b.dataset[p[0]])); });
+    });
+    $('hLoad').value=H.load; $('hLoadOut').textContent=f1(H.load)+' kW';
+    var L=H.load, sun=H.time==='day'?SOLAR_DAY:0, hyb=H.sys==='hybrid', c=H.inv*PLAN;
+    var sunCap=hyb?Math.min(sun,H.inv):Math.min(sun,SOLAR_INV);
+    var fs=0, bd=0, bc=0, grid=0, exp=0, lim, ac=0;
+    if(H.bat==='grid'){
+      bc=c; var net=L+bc-sunCap; grid=Math.max(0,net); exp=Math.max(0,-net); fs=sunCap; lim=sun>0?'earn':'gridnight';
+    } else if(sunCap>=L){
+      fs=sunCap; bc=Math.min(c,sunCap-L); exp=sunCap-L-bc; lim=sun>0?'selfsun':'none';
+    } else {
+      fs=sunCap;
+      if(H.bat==='self'){ bd=hyb?Math.min(c,L-fs,H.inv-fs):Math.min(c,L-fs); bd=Math.max(0,bd); }
+      grid=Math.max(0,L-fs-bd);
+      if(grid<=0.001) lim='met'; else if(H.bat==='flat') lim='flat'; else if(hyb&&fs>0&&H.inv-fs<c) lim='shared'; else lim='inv';
+    }
+    var C={s:'var(--lab-cap)',b:'var(--lab-credit)',a:'var(--lab-ink)',g:'var(--lab-spike)'}, svg='';
+    var batKw=bd>0?bd:bc, rev=bc>0;
+    if(hyb){
+      ac=fs+bd-bc;
+      svg+=wire(curve(180,67,290,150),fs,C.s);
+      svg+=wire(rev?curve(290,190,180,280):curve(180,280,290,190),batKw,C.b);
+      svg+=wire(ac>=0?curve(460,170,580,170):curve(580,170,460,170),Math.abs(ac),C.a);
+    } else {
+      svg+=wire(curve(180,67,290,67),fs,C.s)+wire(curve(460,67,580,155),fs,C.a);
+      svg+=wire(rev?curve(290,280,180,280):curve(180,280,290,280),batKw,C.b);
+      svg+=wire(rev?curve(580,185,460,280):curve(460,280,580,185),batKw,C.a);
+    }
+    svg+=exp>0.05?wire('M655 125 L655 70',exp,C.s):wire('M655 70 L655 125',grid,C.g);
+    var bl1=H.bat==='grid'?'Charging from grid':(H.bat==='flat'?'Flat':'Normal');
+    var bl2=bd>0?'giving '+f1(bd)+' kW':(bc>0?'charging '+f1(bc)+' kW':(H.bat==='flat'?'nothing left':'up to '+f1(c)+' kW'));
+    svg+=node(30,30,150,74,'Solar panels',sun?f1(sun)+' kW of sun':'Night, no sun',sun?'making '+f1(fs)+' kW':'',sun>0);
+    svg+=node(30,236,150,88,'Battery',bl1,bl2,batKw>0);
+    if(hyb) svg+=node(290,120,170,100,'Hybrid inverter',H.inv+' kW limit','passing '+f1(Math.abs(ac))+' kW',true);
+    else { svg+=node(290,30,170,74,'Solar inverter',SOLAR_INV+' kW limit','passing '+f1(fs)+' kW',fs>0); svg+=node(290,236,170,88,'Battery inverter',H.inv+' kW limit','passing '+f1(batKw)+' kW',batKw>0); }
+    svg+=node(580,125,150,90,'House','using '+f1(L)+' kW','',true);
+    svg+=node(580,6,150,64,'Grid',exp>0.05?'exporting '+f1(exp)+' kW':'supplying '+f1(grid)+' kW','',grid>0.05||exp>0.05);
+    $('diag').innerHTML=svg;
+    $('hS').textContent=f1(fs)+' kW';
+    $('hB').textContent=bd>0?f1(bd)+' kW out':(bc>0?f1(bc)+' kW in':'0.0 kW');
+    $('hG').textContent=exp>0.05?f1(exp)+' kW out':f1(grid)+' kW in';
+    if(H.bat==='grid'){ $('hCl').textContent='Credit an hour at -$0.10'; $('hC').textContent='$'+(grid*NEG).toFixed(2); }
+    else { $('hCl').textContent='Cap needed'; $('hC').textContent=capFor(grid).toFixed(1)+' kW'; }
+    var msg={
+      earn:'Battery set to charge from the grid. The grid supplies '+f1(grid)+' kW to the house and battery. At -$0.10 a kWh that earns about $'+(grid*NEG).toFixed(2)+' an hour. In the evening the battery runs the house.',
+      gridnight:'Charging from the grid at night only pays if prices are low then. Negative prices usually come around midday.',
+      selfsun:'Normal settings: solar runs the house'+(bc>0?' and charges the battery':'')+'. Nothing comes from the grid, so negative prices earn nothing.',
+      none:'Nothing needed from the grid.',
+      met:'Solar and battery cover everything. The default 0.1 kW cap is enough.',
+      flat:'The battery is flat. The grid supplies '+f1(grid)+' kW. This is when the cap matters most.',
+      inv:'The battery gives about '+f1(c)+' kW (80% of '+H.inv+' kW). The other '+f1(grid)+' kW comes from the grid.',
+      shared:'The hybrid is shared: solar uses '+f1(fs)+' kW of its '+H.inv+' kW, so the battery only gets '+f1(bd)+' kW. The other '+f1(grid)+' kW comes from the grid.'
+    }[lim];
+    $('hMsg').textContent=msg; $('diag').setAttribute('aria-label',msg);
+  }
+  document.querySelectorAll('[data-p]').forEach(function(b){ b.addEventListener('click',function(){ var p=HP[b.dataset.p]; for(var k in p) H[k]=p[k]; renderHow(); }); });
+  $('hctl').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return; var d=b.dataset;
+    if(d.hs) H.sys=d.hs; else if(d.ht) H.time=d.ht; else if(d.hb) H.bat=d.hb; else if(d.hi) H.inv=+d.hi; else return;
+    renderHow();
+  });
+  $('hLoad').addEventListener('input',function(e){ H.load=parseFloat(e.target.value); renderHow(); });
+
+  /* ---------- reset ---------- */
+  $('reset').addEventListener('click',function(){
+    A={}; S=freshS(); FINAL=0.1; finalSrc='default';
+    $('knownIn').value=''; $('knownRes').innerHTML='';
+    document.querySelectorAll('#portal input').forEach(function(c){ c.checked=false; c.closest('li').classList.remove('done'); });
+    renderElig(); renderCap(); show(2);
+  });
+
+  renderInt(); renderQuiz(); renderFaq(); renderElig(); renderCap(); renderHow();
+})();
+</script>
+</body>
+</html>

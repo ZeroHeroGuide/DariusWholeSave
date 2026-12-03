@@ -137,6 +137,9 @@ svg.ic{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;str
 .known input,.capin{width:96px;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:10px;font-weight:600}
 .warn{color:var(--spike);font-weight:600;font-size:.95rem}
 
+.elig{margin-top:22px;padding:16px 18px;border:1px solid var(--rule);border-left:6px solid var(--spike);background:var(--surface);border-radius:4px}
+.elig h3{font-size:1.35rem}
+.elig .say{font-size:1.05rem}
 .capbox{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;background:var(--surface);border-left:6px solid var(--cap);border-radius:4px;margin-top:8px}
 .capbox label{font-weight:600}
 .capbox b{font-family:var(--display);font-size:1.6rem}
@@ -170,9 +173,30 @@ svg.ic{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;str
 .bands b{display:block;font-family:var(--display);font-size:1.5rem}
 .bands .n{border-top-color:var(--credit)} .bands .h{border-top-color:var(--spike)}
 
+.pglink{text-decoration:none;background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.pglink+.calcbtn{margin-left:6px}
+.seg2{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin:4px 0 6px}
+.seg2 button{background:transparent;border:0;padding:9px 14px;font-weight:600;color:var(--ink)}
+.seg2 button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.req{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.req span small{display:block;color:var(--muted);font-size:.86rem;margin-top:2px}
+.yn{display:flex;gap:4px}
+.yn button{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:8px 12px;font-weight:600;color:var(--ink);min-width:52px}
+.yn button.y[aria-pressed="true"]{background:var(--credit);color:#fff;border-color:transparent}
+.yn button.n[aria-pressed="true"]{background:var(--spike);color:#fff;border-color:transparent}
+.eres{margin-top:12px;font-weight:600}
+.eres.bad{color:var(--spike)} .eres.ok{color:var(--credit)}
+.pb{margin-top:22px}
+.pb h3{font-size:1.35rem;margin-bottom:4px}
+.feat{border-top:1px solid var(--rule);padding-top:10px;margin-top:12px}
+.feat h3{font-size:1.3rem}
+.must{font-size:.95rem;font-weight:600;color:var(--spike);margin:0 0 8px}
 footer{padding:24px 0 44px;color:var(--muted);font-size:.86rem}
 
 @media (max-width:640px){
+  .top .wrap{flex-wrap:wrap;gap:0 8px;padding-top:8px}
+  .tabs{order:2;width:100%}
+  .calcbtn{margin-left:0}
   .sum{grid-template-columns:1fr auto 1fr auto 1fr;padding:12px 6px}
   .sum b{font-size:1.5rem} .sum i{font-size:1.3rem}
   .calcbtn{font-size:.8rem;padding:6px 8px}
@@ -187,66 +211,210 @@ footer{padding:24px 0 44px;color:var(--muted);font-size:.86rem}
   .load{font-size:.88rem;padding:9px}
   .helper{padding:18px 14px}
 }
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+.big3>div{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:16px 16px 6px}
+.big3 .em{font-size:2rem;line-height:1;margin-bottom:6px}
+.big3 h3{font-size:1.3rem;margin-bottom:4px}
+.big3 p{font-size:.96rem}
+.lab2{background:var(--lab-bg);color:var(--lab-ink);padding:30px 0 30px}
+.lab2 h2{font-size:clamp(1.9rem,5vw,2.6rem);line-height:1}
+.lt2{color:var(--lab-muted);margin:6px 0 14px}
+.dayctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--lab-rule);border-radius:6px;overflow:hidden}
+.seg button{background:transparent;color:var(--lab-ink);border:0;padding:10px 14px;font-weight:600}
+.seg button+button{border-left:1px solid var(--lab-rule)}
+.seg button[aria-pressed="true"]{background:var(--lab-ink);color:var(--lab-bg)}
+.times{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.times button{background:transparent;color:var(--lab-ink);border:1px solid var(--lab-rule);border-radius:6px;padding:8px 4px;font-weight:600;line-height:1.15}
+.times button small{display:block;font-weight:500;color:var(--lab-muted);font-size:.76rem}
+.times button[aria-pressed="true"]{background:var(--lab-cap);color:var(--lab-bg);border-color:var(--lab-cap)}
+.times button[aria-pressed="true"] small{color:var(--lab-bg)}
+.times button.spk{border-color:var(--lab-spike)}
+svg.day{width:100%;height:auto;display:block;margin-top:12px;background:var(--lab-panel);border-radius:8px}
+.day text{fill:var(--lab-ink);font-family:var(--body);font-size:14px}
+.day text.t{font-family:var(--display);font-size:19px;font-weight:700}
+.day text.m{fill:var(--lab-muted);font-size:12.5px}
+.day .wire{fill:none;stroke:var(--lab-rule);stroke-width:2}
+.day .flow{fill:none;stroke-linecap:round;stroke-dasharray:6 10;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.day .hit{cursor:pointer}
+.day .hit:hover rect.box,.day .hit.sel rect.box{stroke:var(--lab-cap);stroke-width:2.5}
+.day rect.box{fill:var(--lab-bg);stroke:var(--lab-rule);stroke-width:1.5}
+.dayinfo{margin-top:14px}
+.dstats{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--lab-ink)}
+.dstats div{padding:10px 10px 4px 0}
+.dstats span{display:block;font-size:.8rem;color:var(--lab-muted)}
+.dstats b{font-family:var(--display);font-size:clamp(1.4rem,3.6vw,2.1rem);line-height:1.05}
+.dmsg{font-size:1.12rem;margin:12px 0 10px;min-height:3.2em}
+.capctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;color:var(--lab-muted);font-size:.92rem}
+.lab2 .chip{background:transparent;color:var(--lab-ink);border:1px solid var(--lab-rule);border-radius:6px;padding:7px 12px;font-weight:600}
+.lab2 .chip[aria-pressed="true"]{background:var(--lab-cap);color:var(--lab-bg);border-color:var(--lab-cap)}
+.dpart{font-size:.95rem;color:var(--lab-muted);border-left:4px solid var(--lab-cap);padding:4px 0 4px 12px;margin:6px 0 0}
+.dpart b{color:var(--lab-ink)}
+.sec2{padding:28px 0 6px}
+.sec2 h2{font-size:clamp(1.9rem,5vw,2.4rem);line-height:1;margin-bottom:6px}
+.myths{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.myth{background:var(--surface);border:1px solid var(--rule);border-left:6px solid var(--spike);border-radius:6px;padding:14px 16px;text-align:left;color:var(--ink);font-size:1rem;line-height:1.4;min-height:96px}
+.myth small{display:block;font-weight:700;font-size:.78rem;color:var(--spike);margin-bottom:4px;letter-spacing:.04em}
+.myth.on{border-left-color:var(--credit)}
+.myth.on small{color:var(--credit)}
+.three3{margin:8px 0 0;padding-left:22px;font-size:1.1rem}
+.three3 li{margin-bottom:8px}
+.qq{padding:12px 0;border-top:1px solid var(--rule)}
+.qq h3{font-family:var(--body);font-size:1.02rem;font-weight:600;margin-bottom:8px}
+.qopts{display:flex;flex-wrap:wrap;gap:8px}
+.qopt{background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:9px 13px;font-weight:500;text-align:left}
+.qopt.right{background:var(--credit);color:#fff;border-color:transparent}
+.qopt.wrong{background:var(--spike);color:#fff;border-color:transparent}
+.qfb{font-size:.94rem;margin:8px 0 0;color:var(--muted)}
+.score{font-family:var(--display);font-size:1.5rem;font-weight:700;margin-top:10px}
+@media (max-width:640px){
+  .big3,.myths{grid-template-columns:1fr}
+  .times{grid-template-columns:repeat(3,1fr)}
+  .dstats{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion: reduce){.day .flow{animation:none;stroke-dasharray:none}}
 </style>
 </head>
 <body>
 <div class="top">
   <div class="wrap">
     <div class="tabs" role="tablist" aria-label="Guide sections">
-      <button class="tab" role="tab" id="t-call" aria-controls="p-call" aria-selected="true">On the call</button>
-      <button class="tab" role="tab" id="t-faq" aria-controls="p-faq" aria-selected="false" tabindex="-1">Cap questions</button>
+      <button class="tab" role="tab" id="t-start" aria-controls="p-start" aria-selected="true">Start here</button>
+      <button class="tab" role="tab" id="t-call" aria-controls="p-call" aria-selected="false" tabindex="-1">On the call</button>
+      <button class="tab" role="tab" id="t-faq" aria-controls="p-faq" aria-selected="false" tabindex="-1">Cap FAQ</button>
       <button class="tab" role="tab" id="t-know" aria-controls="p-know" aria-selected="false" tabindex="-1">Cheat sheet</button>
     </div>
-    <button type="button" class="calcbtn" id="openCalc">Cap calculator</button>
+    <a class="calcbtn pglink" href="playground.html" target="_blank" rel="noopener">Playground</a><button type="button" class="calcbtn" id="openCalc">Cap calculator</button>
     <button type="button" class="reset" id="reset">New call</button>
   </div>
 </div>
 <main>
+<section class="panel" id="p-start" role="tabpanel" aria-labelledby="t-start" hidden>
+  <div class="wrap">
+    <div class="intro">
+      <h1>WholeSave, explained simply.</h1>
+      <p>New to WholeSave? Spend five minutes here and you'll be able to explain it to any customer.</p>
+    </div>
 
-<section class="panel" id="p-call" role="tabpanel" aria-labelledby="t-call">
+    <div class="big3">
+      <div><div class="em">⛽</div><h3>Live prices are like petrol prices</h3><p>The price of power changes every five minutes. Most of the time it's cheap, sometimes it's free or even negative, and once in a while it spikes.</p></div>
+      <div><div class="em">🛡️</div><h3>The cap is like insurance</h3><p>The customer picks how much grid power to protect. During a spike, that much is charged no more than $1 a kWh. They pay a small daily fee for it.</p></div>
+      <div><div class="em">🔋</div><h3>The battery is the hero</h3><p>It stores cheap power and runs the home when prices are high. The better the battery covers the home, the less the cap needs to do.</p></div>
+    </div>
+  </div>
+
+  <div class="lab2">
+    <div class="wrap">
+      <h2>A day on WholeSave</h2>
+      <p class="lt2">Tap a time of day, or press Play. Tap any part of the picture to learn what it does.</p>
+      <div class="dayctl">
+        <button type="button" class="btn go" id="dPlay">▶ Play the day</button>
+        <div class="seg" role="group" aria-label="Home setup"><button type="button" data-home="bat" aria-pressed="true">Solar + battery</button><button type="button" data-home="nobat" aria-pressed="false">Solar, no battery</button></div>
+      </div>
+      <div class="times" id="dTimes" role="group" aria-label="Time of day"></div>
+      <svg class="day" id="daySvg" viewBox="0 0 720 330" role="img" aria-label="Power flow through the day"></svg>
+      <div class="dayinfo">
+        <div class="dstats" id="dStats"></div>
+        <p class="dmsg" id="dMsg" aria-live="polite"></p>
+        <div class="capctl" id="capCtl" hidden>
+          <span>Try a different cap:</span>
+          <div class="chips" id="dCaps" role="group" aria-label="Cap demand"></div>
+        </div>
+        <p class="dpart" id="dPart"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="sec2">
+      <h2>Myth or fact?</h2>
+      <p class="tip">Tap a card to flip it. These are the things customers (and new agents) get wrong most.</p>
+      <div class="myths" id="myths"></div>
+    </div>
+
+    <div class="sec2">
+      <h2>Remember these 3 things</h2>
+      <ol class="three3">
+        <li><b>Live prices</b> change every five minutes, from -$1 to $23.20 a kWh.</li>
+        <li><b>The battery</b> protects the home first. Its power (kW) matters more than its size (kWh).</li>
+        <li><b>The cap</b> protects whatever the home still pulls from the grid in a spike, at $1 a kWh.</li>
+      </ol>
+    </div>
+
+    <div class="sec2">
+      <h2>Quick confidence check</h2>
+      <div id="quiz"></div>
+      <div class="score" id="quizScore" aria-live="polite"></div>
+      <p style="margin-top:18px"><button type="button" class="btn" id="toCall">I'm ready: go to the call guide</button></p>
+    </div>
+  </div>
+</section>
+
+
+<section class="panel" id="p-call" role="tabpanel" aria-labelledby="t-call" hidden>
   <div class="wrap">
     <nav class="prog" id="prog" aria-label="Call steps"></nav>
 
     <div class="step" data-step="0">
-      <h1>1. Is it a fit?</h1>
-      <p class="sub">Ask, tap their answer. The page tells you what to say next.</p>
-      <p class="say">Before I tell you about WholeSave, can I ask a few quick questions? It suits some homes really well and others not at all.</p>
+      <h1>1. Qualify first</h1>
+      <p class="sub">Most callers found WholeSave on Energy Made Easy. Check it suits them and that they're eligible before you sell anything. The customer decides if it suits them; the must-haves are not optional.</p>
+      <p class="say">Thanks for calling. Just so you know, the WholeSave prices on Energy Made Easy are an estimate based on past wholesale prices. On WholeSave the price changes every five minutes, so your bill depends on when you use power. Before I tell you more, can I ask a few quick questions? It suits some homes really well and others not at all.</p>
       <div id="qs"></div>
       <div class="verdict" id="verdict" aria-live="polite"></div>
+
+      <div class="elig">
+        <h3>Must-haves (every customer)</h3>
+        <p class="say">Thanks. I just need to check a few things so I know WholeSave is available to you.</p>
+        <div class="seg2" role="group" aria-label="Customer type"><button type="button" data-ct="res" aria-pressed="true">Residential</button><button type="button" data-ct="bus" aria-pressed="false">Business</button></div>
+        <div id="reqs"></div>
+        <p class="eres" id="eres" aria-live="polite"></p>
+        <p class="tip">Ask each one as written and record the customer's answer. Any "no" means they can't take WholeSave, so offer the right plan instead (see the redirect above).</p>
+      </div>
+
+      <div class="pb">
+        <h3>If they push back</h3>
+        <p class="tip" style="margin-top:0">Tap what they said.</p>
+        <div id="objs"></div>
+      </div>
     </div>
 
     <div class="step pitch" data-step="1" hidden>
-      <h1>2. The pitch</h1>
-      <p class="sub">Three lines: upside, risk, protection.</p>
-      <h3 class="up">The upside</h3>
-      <p class="say">WholeSave gives you wholesale electricity prices. Most of the time they're low, and around midday they often go below zero, so you're paid to use power.</p>
-      <h3 class="risk">The risk</h3>
-      <p class="say">Prices change every five minutes. Now and then they spike, up to $23.20 a kWh, with no warning. Whatever you take from the grid then pays that price.</p>
-      <h3 class="prot">The protection</h3>
-      <p class="say">Your battery covers the house, and your cap protects the rest: during a spike, your usage up to your cap is charged no more than $1 a kWh.</p>
-      <p class="tip"><b>Tip:</b> customers who hear the risk from you are far less likely to call back upset.</p>
+      <h1>2. Explain the key features</h1>
+      <p class="must">Cover all three. Customers must hear how the price works, the cap and the risk.</p>
+      <div class="feat"><h3 class="up">1. Pricing structure</h3>
+      <p class="say">WholeSave has fixed charges and a wholesale usage charge. We work out your usage charge in five-minute blocks, based on how much electricity you use in each block and what the wholesale price is at the time. We also adjust that charge for electricity lost as it travels through the network.</p></div>
+      <div class="feat"><h3 class="prot">2. Price caps</h3>
+      <p class="say">You can buy an optional price cap from GloBird. You choose how much electricity to cover in each five-minute block, and GloBird sets the cap price. If the wholesale price is at or below the cap, you get the wholesale price for all your usage. If it goes above the cap, you pay the cap price on the amount you've covered and the higher wholesale price on any extra usage.</p>
+      <p class="tip"><b>If they want an example:</b></p>
+      <p class="say">Say your cap covers 0.3 kilowatt-hours at $1 per kilowatt-hour. If you use half a kilowatt-hour in five minutes and the wholesale price jumps to $2, you'd pay 30 cents for the covered usage and 40 cents for the rest. That's 70 cents for the wholesale usage charge, before network loss adjustments. Fixed charges and the cost of the cap are separate.</p></div>
+      <div class="feat"><h3 class="risk">3. Price volatility risks</h3>
+      <p class="say">Wholesale prices change every five minutes as supply and demand change. They can fall to minus $1 per kilowatt-hour or rise above $20. When the price goes below zero, you get a credit for all the electricity you use in that five-minute block. Your fixed charges still apply. Depending on when and how much electricity you use, WholeSave could cost you less or more than a fixed-price plan.</p></div>
+      <div class="feat"><h3>Then: how they stay in control</h3>
+      <p class="say">Your battery is your main protection. The cap covers what it can't: if it runs flat, or the house pulls more than it can supply. In the GloBird app you can set price alerts, and once your battery is linked, set rules to charge it when prices are low and use it when prices are high.</p>
+      <p class="tip"><b>Tip:</b> customers who hear the risk from you are far less likely to call back upset. Want to see the $2 example move? Open the <a href="playground.html" target="_blank" rel="noopener">playground</a>.</p></div>
     </div>
 
     <div class="step" data-step="2" hidden>
       <h1>3. Costs and how they earn it back</h1>
-      <p class="sub">No numbers needed. The quote shows the rates for their area.</p>
+      <p class="sub">No numbers needed. Rates change by area and network, so always quote from the sales portal for the customer's address.</p>
       <div class="cols">
         <div><h3>What they pay</h3>
           <ul class="list">
             <li>Daily charge and membership fee</li>
             <li>A small daily cap fee for each kW of cap</li>
-            <li>Usage charges, which vary by state</li>
+            <li>Peak and off-peak usage charges (plus solar soak in VIC), on top of the wholesale price</li>
             <li>The live wholesale price on grid usage</li>
           </ul></div>
         <div><h3>How they earn it back</h3>
           <ul class="list good">
             <li>Paid to use power when prices go negative</li>
-            <li>The GloBird app charges the battery automatically when prices drop</li>
+            <li>Price rules in the GloBird app charge the battery when prices drop and run the home when they rise</li>
             <li>Low prices most of the time</li>
-            <li>Feed-in credits for solar exported</li>
+            <li>Payment for solar exported, on the terms in their quote</li>
           </ul></div>
       </div>
-      <p class="say">There are some fixed costs: a daily charge, a membership fee and a small daily cap fee, plus usage charges. Your quote shows the exact rates for your area. You earn that back with the GloBird app: it charges your battery when prices drop below zero, so you're paid for that power, then the battery runs your home when prices go up.</p>
+      <p class="say">There are some fixed costs: a daily charge, a membership fee and a small daily cap fee, plus usage charges. Your quote shows the exact rates for your area. You earn that back with the GloBird app: set a price rule and it charges your battery when prices drop below zero, so you're paid for that power, then the battery runs your home when prices go up.</p>
     </div>
 
     <div class="step" data-step="3" hidden>
@@ -262,9 +430,10 @@ footer{padding:24px 0 44px;color:var(--muted);font-size:.86rem}
 
       <div class="helper" id="calc">
         <div class="calc-h"><h2>Cap calculator</h2><span>Two taps, the page does the maths.</span></div>
-        <h3><span class="lettr">A</span>Battery inverter size</h3>
-        <p class="tip" style="margin-top:0">It's on their installer paperwork or battery app. If they don't know, pick 5 kW.</p>
+        <h3><span class="lettr">A</span>How much power can the battery give?</h3>
+        <p class="tip" style="margin-top:0">Tap the battery inverter size (installer paperwork or battery app). Not sure? Pick 5 kW. Battery storage in kWh is not the same thing.</p>
         <div class="chips" id="invChips" role="group" aria-label="Battery inverter size"></div>
+        <label class="flat"><input type="checkbox" id="realChk"> This is the battery's real max output from its spec sheet or app (don't reduce it)</label>
         <label class="flat"><input type="checkbox" id="flatChk"> Battery often runs flat by dinner time</label>
 
         <div class="hrow">
@@ -275,13 +444,13 @@ footer{padding:24px 0 44px;color:var(--muted);font-size:.86rem}
 
         <div class="sum" aria-live="polite">
           <div><b id="sLoad">0</b><span>Running</span></div><i>&minus;</i>
-          <div class="bt"><b id="sBat">0</b><span>Battery covers</span></div><i>=</i>
+          <div class="bt"><b id="sBat">0</b><span id="batLbl">Battery covers</span></div><i>=</i>
           <div class="g"><b id="sGrid">0</b><span>From the grid</span></div>
         </div>
 
         <h3 style="margin-top:20px"><span class="lettr">C</span>Pick a cap</h3>
         <div class="capopts" id="capOpts" role="group" aria-label="Cap options"></div>
-        <div class="feerow"><label for="feeIn">Cap fee on their quote, $ per kW per day</label><input type="number" id="feeIn" min="0" step="0.001" value="0.231"></div>
+        <div class="feerow"><label for="feeIn">Cap fee from their quote, $ per kW per day (varies by state, so change it to match)</label><input type="number" id="feeIn" min="0" step="0.001" value="0.374"></div>
         <div class="result">
           <div><span>Chosen cap</span><div class="big" id="sugOut">0.1 kW</div></div>
           <button type="button" class="btn go" id="useSug">Use this cap</button>
@@ -302,6 +471,7 @@ footer{padding:24px 0 44px;color:var(--muted);font-size:.86rem}
         <li><label><input type="checkbox"><span>Email the quote.</span></label></li>
       </ul>
       <p class="say">I'm emailing your quote now. Open it, check the rates and your cap, and follow the steps to sign up online. You can change your cap before any cap period, usually each quarter, by contacting us.</p>
+      <p class="tip"><b>Changing the cap later:</b> once per quarter, before the next cap period. Raise a <b>Change Price Plan</b> activity.</p>
       <div class="done-msg" id="doneMsg" aria-live="polite"></div>
     </div>
 
@@ -335,22 +505,25 @@ footer{padding:24px 0 44px;color:var(--muted);font-size:.86rem}
       <div><b>$1</b><span>Cap price, only above $1</span></div>
       <div><b>0.1 kW</b><span>Default cap on every quote</span></div>
     </div>
-    <div class="card"><h3>Who it suits</h3><p>Engaged customers with a large battery. No battery: basic plan. Set and forget: ZeroHero. Energy Made Easy shows averages of past prices, not what they'd pay live.</p></div>
+    <div class="card"><h3>Who it suits</h3><p>Engaged customers with solar and a large battery who can shift usage and are comfortable with risk. No battery: FullHouse or GloHome. Battery but they want set and forget: ZeroHero. Energy Made Easy shows an estimate from past prices, not what they'd pay live.</p></div>
     <div class="card"><h3>Where the price lands</h3>
       <div class="bands">
         <div class="n"><b>Below $0</b>They're paid for grid usage.</div>
         <div><b>$0 to $1</b>They pay the live price. The cap does nothing.</div>
         <div class="h"><b>Above $1</b>Usage up to the cap pays $1. The rest pays live.</div>
       </div></div>
-    <div class="card"><h3>The cap in one line</h3><p>A <b>3 kW cap</b> protects a home pulling up to <b>3 kW</b> from the grid during a spike. Anything above that pays the live price.</p></div>
-    <div class="card"><h3>kW vs kWh</h3><p><b>kW</b> is how fast power is used right now. <b>kWh</b> is how much over time. The cap is in kW. If a customer thinks "a 1.2 kW cap covers 1.2 kWh", explain that it protects a home pulling up to 1.2 kW at any moment of a spike.</p></div>
-    <div class="card"><h3>The battery</h3><p>The inverter size sets how much of the house the battery can run at once, about 80% of its rating. The cap covers what's left over, or everything if the battery runs flat.</p></div>
+    <div class="card"><h3>The cap in one line</h3><p>A <b>3 kW cap</b> protects a home pulling up to <b>3 kW</b> from the grid (on average across each five minutes) during a spike. Anything above that pays the live price. In energy terms that's 3 ÷ 12 = 0.25 kWh per five minutes, which is how GloBird's FAQ explains it.</p></div>
+    <div class="card"><h3>Must-haves</h3><p>Everyone: smart meter (30-minute or shorter intervals), no extra AEMO-registered meter with its own NMI, no payment difficulty or hardship help in the last 12 months, no life support, email communications. Residential: account holder is a person and a sophisticated investor, or not a pensioner or retiree, no concession and income over $80,000 a year (excluding super). Business: valid ABN, business tariff (single rate or time of use), direct debit.</p></div>
+    <div class="card"><h3>GloBird app</h3><p>Live price, forecast and cap demand on the WholeSave screen. Price alerts (high and low). With a linked battery: price-driven control rules to charge or discharge at set prices.</p></div>
+    <div class="card"><h3>kW vs kWh</h3><p><b>kW</b> is how fast power is used right now. <b>kWh</b> is how much over time. The cap is in kW. If a customer thinks "a 1.2 kW cap covers 1.2 kWh", explain that it covers 0.1 kWh each five minutes, the same as a home pulling 1.2 kW the whole time.</p></div>
+    <div class="card"><h3>The battery: output is not the same as inverter size</h3><p>Two separate limits decide how much power a battery can give: the <b>inverter's rating</b> and the <b>battery's own maximum discharge rating</b>. The lower one wins. A small battery on a big inverter can't use the full inverter. Real output also drops when it's cold or the battery is low, and a hybrid shares its limit with solar in the day. Storage (kWh) is how long it lasts, not how much it gives at once. The calculator plans on 80% of the inverter size as a safe rule of thumb, or uses the real output if the customer can read it from their spec sheet or app.</p></div>
+    <div class="card"><h3>Exports</h3><p>Solar exports are paid on the terms in the quote. Where the quote uses a wholesale export rate, exporting when prices are negative costs money, so price rules in the app should charge the battery instead.</p></div>
     <div class="card"><h3>The cap fee</h3><p>A small daily fee for each kW of cap, spike or not. The rate is on the quote.</p></div>
     <div class="card"><h3>Changing the cap</h3><p>Before any cap period, usually quarterly. Raise a Change Price Plan activity.</p></div>
   </div>
 </section>
 </main>
-<footer><div class="wrap">Guide for agents. Rates differ by state, so always use the customer's quote. Appliance figures are typical. Confirm current GloBird WholeSave terms before quoting.</div></footer>
+<footer><div class="wrap">Guide for agents. Checked against GloBird's WholeSave page and FAQ and the AEMC 2026-27 market price cap ($23,200/MWh from 1 July 2026). The 0.1 kW default and quarterly changes come from internal material; the $0.374 cap fee (inc GST) comes from one NSW rate card. Rates differ by state, so always use the customer's quote. Appliance figures are typical. Confirm current GloBird WholeSave terms before quoting.</div></footer>
 
 <script>
 (function(){
@@ -358,14 +531,14 @@ footer{padding:24px 0 44px;color:var(--muted);font-size:.86rem}
   function nice(x){ return x<=0.1?0.1:Math.ceil(x*2-1e-9)/2; }
   function r1(x){ return Math.round(x*10)/10; }
   function money(v){ return v<1?Math.round(v*100)+'c':'$'+v.toFixed(2); }
-  var FEE=0.231;
+  var FEE=0.374;
   function kw(v){ return (v%1?v.toFixed(1):v.toFixed(0))+' kW'; }
 
-  var tabs=[$('t-call'),$('t-faq'),$('t-know')], panels=[$('p-call'),$('p-faq'),$('p-know')];
-  function showTab(i){ tabs.forEach(function(t,k){ t.setAttribute('aria-selected',String(k===i)); t.tabIndex=k===i?0:-1; panels[k].hidden=k!==i; }); window.scrollTo(0,0); }
+  var tabs=[$('t-start'),$('t-call'),$('t-faq'),$('t-know')], panels=[$('p-start'),$('p-call'),$('p-faq'),$('p-know')];
+  function showTab(i){ tabs.forEach(function(t,k){ t.setAttribute('aria-selected',String(k===i)); t.tabIndex=k===i?0:-1; panels[k].hidden=k!==i; }); try{ localStorage.setItem('wsTab',i); }catch(e){} window.scrollTo(0,0); }
   tabs.forEach(function(t,i){ t.addEventListener('click',function(){ showTab(i); }); });
 
-  var NAMES=['Fit','Pitch','Costs','Cap','Quote'], cur=0, steps=document.querySelectorAll('.step');
+  var NAMES=['Qualify','Features','Costs','Cap','Quote'], cur=0, steps=document.querySelectorAll('.step');
   function go(i){
     cur=Math.max(0,Math.min(4,i));
     steps.forEach(function(s,k){ s.hidden=k!==cur; });
@@ -382,37 +555,81 @@ footer{padding:24px 0 44px;color:var(--muted);font-size:.86rem}
 
   /* step 1 */
   var QS=[
+    {id:'solar',q:'Do you have solar panels?',
+      o:[{t:'Yes',l:'fit'},{t:'No',l:'no'}]},
     {id:'battery',q:'Do you have a home battery? Roughly how big is it?',
       o:[{t:'Large (about 20 kWh or more)',l:'fit'},{t:'Smaller',l:'caution'},{t:'No battery',l:'no'}]},
     {id:'load',q:'If prices spiked at dinner time tonight, what would be running?',
       o:[{t:'Just the basics',l:'fit'},{t:'Bigger things I could turn off',l:'caution'},{t:'Big appliances: ducted air, heaters, hot water',l:'caution'}]},
-    {id:'pref',q:'Which sounds more like you?',
-      o:[{t:'Steady bills, no surprises',l:'no'},{t:'Set and forget',l:'no'},{t:'Keen to watch prices and use power when it\'s cheap',l:'fit'}]}
+    {id:'shift',q:'Could you move things like the dishwasher or washing to the middle of the day, or switch things off when prices jump?',
+      o:[{t:'Yes, easily',l:'fit'},{t:'Sometimes',l:'caution'},{t:'Not really',l:'caution'}]},
+    {id:'pref',q:'Your bill could be lower or higher than a fixed plan, depending on prices. Which sounds more like you?',
+      o:[{t:'Keen to watch prices and use power when it\'s cheap',l:'fit'},{t:'Set and forget',l:'no'},{t:'Steady bills, no surprises',l:'no'}]}
   ];
   var A={};
   $('qs').innerHTML=QS.map(function(q){
     return '<div class="q" id="q-'+q.id+'"><p class="say">'+q.q+'</p><div class="opts">'
       +q.o.map(function(o,k){ return '<button type="button" class="opt '+o.l+'" data-q="'+q.id+'" data-k="'+k+'" aria-pressed="false">'+o.t+'</button>'; }).join('')+'</div></div>';
   }).join('');
-  var ZH='<p class="say">It sounds like ZeroHero suits you better. It\'s set and forget: usage is free from 11am to 2pm so your battery charges for nothing, you can earn $1 a day by staying off the grid at peak times, and you get paid more for solar you export in the evening.</p>';
+  var ZH='<p class="say">We have a plan that suits that better. It\'s called ZeroHero, and it\'s set and forget. You pay zero for usage from 11am to 2pm each day, so your battery charges for nothing. You can earn $1 a day when you draw zero power from the grid at peak times. And you get more for your solar: three feed-in rates through the day, plus a Super Export Credit on your first 15 kWh exported in the evening peak. Let me quote it for you now.</p><p style="font-size:.9rem;color:var(--lab-muted)">Free 11am to 2pm is on standard circuits only. Controlled load and dedicated circuits pay the normal rate. Optional ZeroLimits add-on: $1/kWh on exports in wholesale critical events.</p>';
+  var STD='<p class="say">The prices you saw on Energy Made Easy are an estimate based on past wholesale prices. On WholeSave you pay the live price every five minutes, and it can spike above $20 a kWh. Without a battery, you\'d pay those spikes on everything you use. A plan with set rates would suit you better. Let me tell you about FullHouse and GloHome and quote the one that fits.</p>';
   var STILL='<button type="button" class="btn ghost" data-next>They still want WholeSave</button>';
-  var NEXT='<button type="button" class="btn" data-next>Go to the pitch</button>';
+  var NEXT='<button type="button" class="btn" data-next>Go to the key features</button>';
   function renderFit(){
-    var noBat=A.battery===2;
+    var noSol=A.solar===1, noBat=A.battery===2;
     QS.forEach(function(q){
-      $('q-'+q.id).style.display=(noBat&&q.id!=='battery')?'none':'';
+      $('q-'+q.id).style.display=(noBat&&q.id!=='battery'&&q.id!=='solar')?'none':'';
       document.querySelectorAll('[data-q="'+q.id+'"]').forEach(function(b){ b.setAttribute('aria-pressed',String(A[q.id]===+b.dataset.k)); });
     });
-    var v, all=A.battery!==undefined&&A.load!==undefined&&A.pref!==undefined;
-    if(A.battery===undefined) v='<div class="vh">Start with the battery</div><p>Your next line appears here.</p>';
-    else if(noBat) v='<div class="vh no">Redirect: basic plan</div><p class="say">The prices on Energy Made Easy are averages of past live prices. On WholeSave you pay the live price every five minutes, and it can spike up to $23.20 a kWh. Without a battery, you\'d pay those spikes on everything you use. A plan with set rates would suit you better.</p>';
-    else if(A.pref===0||A.pref===1) v='<div class="vh no">Redirect: ZeroHero</div>'+ZH+STILL;
-    else if(A.battery===1&&A.load===2) v='<div class="vh no">Redirect: ZeroHero</div><p>Smaller battery plus big appliances is risky in a spike.</p>'+ZH+STILL;
+    var v, all=QS.every(function(q){ return A[q.id]!==undefined; });
+    if(A.solar===undefined&&A.battery===undefined) v='<div class="vh">Start with solar and battery</div><p>Your next line appears here.</p>';
+    else if(noBat) v='<div class="vh no">Redirect: FullHouse or GloHome</div><p>No battery: they can\'t ride out a spike.</p>'+STD;
+    else if(A.pref===1||A.pref===2) v='<div class="vh no">Redirect: ZeroHero</div>'+ZH+STILL;
+    else if(A.battery===1&&(A.load===2||A.shift===2)) v='<div class="vh no">Redirect: ZeroHero</div><p>Smaller battery plus big appliances or little flexibility is risky in a spike.</p>'+ZH+STILL;
     else if(!all) v='<div class="vh">Keep going</div><p>Ask the next question.</p>';
-    else if(A.battery===1||A.load>0) v='<div class="vh care">Possible fit</div><p>They\'ll lean on the cap, so take care in step 4.</p><p class="say">WholeSave could work for you. Let me explain how it works, and we\'ll set your cap to suit your home.</p>'+NEXT;
-    else v='<div class="vh go">Good fit</div><p class="say">WholeSave sounds like a great match for your home. Let me take you through how it works.</p>'+NEXT;
+    else if(A.battery===1||A.load>0||A.shift>0||noSol) v='<div class="vh care">Possible fit</div><p>They\'ll lean on the cap, so take care in step 4. Check the must-haves below.</p><p class="say">WholeSave could work for you. Let me check a few things, then explain how it works, and we\'ll set your cap to suit your home.</p>'+NEXT;
+    else v='<div class="vh go">Good fit</div><p>Check the must-haves below, then move on.</p><p class="say">WholeSave sounds like a good match for your home. Let me check a few quick things and take you through how it works.</p>'+NEXT;
     $('verdict').innerHTML=v;
   }
+  /* must-haves */
+  var REQ={
+    common:[
+      ['Smart meter that records usage every 30 minutes or less','Remotely read. Check the meter on the account.'],
+      ['No extra meter behind the main meter with its own NMI','An additional metering installation registered with AEMO rules them out.'],
+      ['No payment plan, hardship help or payment difficulty in the last 12 months',''],
+      ['No life support equipment at the property',''],
+      ['Happy to get bills and notices by email','Digital communications are required.']],
+    res:[
+      ['Account holder is a person, not a business, company or trust',''],
+      ['A sophisticated investor, OR all of these: earns over $80,000 a year (not counting super), not retired or a pensioner, no concession card or Centrelink, DVA or other concession','']],
+    bus:[
+      ['Valid ABN',''],
+      ['Business network tariff: single rate or time of use',''],
+      ['Pays by direct debit','']]
+  };
+  var CT='res', E={};
+  function renderReq(){
+    var list=REQ[CT].concat(REQ.common);
+    document.querySelectorAll('[data-ct]').forEach(function(b){ b.setAttribute('aria-pressed',String(b.dataset.ct===CT)); });
+    $('reqs').innerHTML=list.map(function(r,i){ var k=CT+i, a=E[k];
+      return '<div class="req"><span>'+r[0]+(r[1]?'<small>'+r[1]+'</small>':'')+'</span><span class="yn"><button type="button" class="y" data-e="'+k+'" data-v="1" aria-pressed="'+(a===1)+'">Yes</button><button type="button" class="n" data-e="'+k+'" data-v="0" aria-pressed="'+(a===0)+'">No</button></span></div>'; }).join('');
+    var ans=list.map(function(r,i){ return E[CT+i]; }), no=ans.indexOf(0)>=0, done=ans.every(function(x){ return x!==undefined; });
+    var el=$('eres');
+    if(no){ el.className='eres bad'; el.innerHTML='Not eligible for WholeSave. Offer ZeroHero if they have a battery, otherwise FullHouse or GloHome.<span class="say" style="display:block;color:var(--ink);font-weight:500">Thanks for checking those with me. WholeSave has strict eligibility rules and it isn\'t available for this account, but I can set you up on a plan that suits you.</span>'; }
+    else if(done){ el.className='eres ok'; el.textContent='All must-haves met. Carry on to the key features.'; }
+    else { el.className='eres'; el.textContent=''; }
+  }
+  document.querySelectorAll('[data-ct]').forEach(function(b){ b.addEventListener('click',function(){ CT=b.dataset.ct; renderReq(); }); });
+  $('reqs').addEventListener('click',function(e){ var b=e.target.closest('[data-e]'); if(!b) return; var v=+b.dataset.v; E[b.dataset.e]=E[b.dataset.e]===v?undefined:v; renderReq(); });
+  renderReq();
+  /* objections */
+  var OBJ=[
+    ['My current retailer offers more automation and reminders when prices change.','At GloBird we give you back the control you\'re after. You can set price alerts in the app, and once your battery is linked, price-driven control charges and discharges it automatically at prices you choose. You also get no lock-in contracts or exit fees.'],
+    ['My retailer gives me flat feed-in rates at fixed times every day. My feed-in isn\'t tied to the wholesale market.','We can offer a plan that fits that preference. It\'s called ZeroHero: set feed-in rates at three times of day, plus a Super Export Credit on your first 15 kWh exported in the evening peak.'],
+    ['I\'m not in Victoria, and my plan gives me unhedged, direct access to 5-minute spot prices through peer-to-peer trading.','We have a great plan called WholeSave that gives you access to wholesale market prices, which change every five minutes as set by AEMO. You can also buy a cap, so the part of your usage you choose never pays more than $1 a kWh in a spike.'],
+    ['WholeSave sounds interesting, but I\'d rather not have to stay on top of it all the time.','We can offer a plan that suits that better. It\'s called ZeroHero, and it\'s set and forget: free usage from 11am to 2pm, $1 a day when you stay off the grid at peak times, and more for your solar.']
+  ];
+  $('objs').innerHTML=OBJ.map(function(o){ return '<details class="obj"><summary>"'+o[0]+'"</summary><p class="say">'+o[1]+'</p></details>'; }).join('');
   $('qs').addEventListener('click',function(e){ var b=e.target.closest('.opt'); if(!b) return; var k=+b.dataset.k; A[b.dataset.q]=A[b.dataset.q]===k?undefined:k; renderFit(); renderCap(); });
   $('verdict').addEventListener('click',function(e){ if(e.target.closest('[data-next]')) go(1); });
 
@@ -454,8 +671,8 @@ footer{padding:24px 0 44px;color:var(--muted);font-size:.86rem}
       return '<button type="button" class="load" data-l="'+l.id+'" aria-pressed="'+(c>0)+'">'+icon(l.id)+'<span>'+l.n+(l.tip?'<small>'+l.tip+'</small>':'')+'</span>'+(l.multi&&c>0?'<span class="cnt">×'+c+'</span>':'')+'</button>';
     }).join('');
     var load=0; LOADS.forEach(function(l){ load+=l.kw*C.sel[l.id]; });
-    var bat=$('flatChk').checked?0:inv*0.8, grid=Math.max(0,load-bat);
-    $('sLoad').textContent=kw(r1(load)); $('sBat').textContent=kw(r1(Math.min(bat,load))); $('sGrid').textContent=kw(r1(grid));
+    var bat=$('flatChk').checked?0:inv*($('realChk').checked?1:0.8), grid=Math.max(0,load-bat);
+    $('batLbl').textContent=$('flatChk').checked?'Battery flat':($('realChk').checked?'Battery covers':'Battery covers (80%)'); $('sLoad').textContent=kw(r1(load)); $('sBat').textContent=kw(r1(Math.min(bat,load))); $('sGrid').textContent=kw(r1(grid));
     var s=nice(grid), opts=[{k:'low',t:'Smaller',v:Math.max(0.1,s>1?s-1:(s>0.1?0.1:0.1))},{k:'sug',t:'Suggested',v:s},{k:'high',t:'Extra safe',v:s<=0.1?1:s+1}];
     if(s<=0.1) opts[0].v=0.1;
     var pick=opts.filter(function(o){ return o.k===C.pick; })[0]||opts[1];
@@ -475,9 +692,10 @@ footer{padding:24px 0 44px;color:var(--muted);font-size:.86rem}
     C.sel[l.id]=l.multi?(C.sel[l.id]>=4?0:C.sel[l.id]+1):(C.sel[l.id]?0:1); renderCap();
   });
   $('flatChk').addEventListener('change',renderCap);
+  $('realChk').addEventListener('change',renderCap);
   $('capOpts').addEventListener('click',function(e){ var b=e.target.closest('[data-pick]'); if(!b) return; C.pick=b.dataset.pick; renderCap(); });
   $('feeIn').addEventListener('input',function(e){ var v=parseFloat(e.target.value); if(!isNaN(v)&&v>=0){ FEE=v; renderCap(); } });
-  $('openCalc').addEventListener('click',function(){ showTab(0); go(3); setTimeout(function(){ $('calc').scrollIntoView(); },20); });
+  $('openCalc').addEventListener('click',function(){ showTab(1); go(3); setTimeout(function(){ $('calc').scrollIntoView(); },20); });
   $('useSug').addEventListener('click',function(){ FINAL=sug; go(4); });
   function readKnown(){
     var v=parseFloat($('knownIn').value), m='';
@@ -502,21 +720,28 @@ footer{padding:24px 0 44px;color:var(--muted);font-size:.86rem}
 
   /* FAQ */
   var FAQ=[
+    ['Is the Energy Made Easy price what I\'ll pay?','No. That\'s an estimate based on past wholesale prices. On WholeSave you pay the live price every five minutes, so your bill depends on when and how much you use.'],
+    ['Can I get told when prices change?','Yes. In the GloBird app you can set a high price alert and a low price alert. You get a notification when the price reaches either one.'],
+    ['Can my battery react to prices by itself?','Yes, once it\'s linked in the GloBird app. Price-driven control lets you set rules: charge when the price is at or below a number, discharge when it\'s at or above one, up to a target battery percentage. You can add several rules.'],
+    ['How do I link my battery?','In the GloBird app, the same way as ZeroHero battery binding. Agents: follow the battery binding steps in the knowledge base.'],
+    ['What happens when prices go below zero?','You get a credit for all the power you use in that five minutes. If you export when the price is negative, that export is charged, so it\'s a good time to charge your battery instead.'],
     ['What is the cap?','It protects you during price spikes. Whenever the price goes above $1 a kWh, the power you take from the grid up to your cap is charged no more than $1 a kWh.'],
-    ['Why is it in kW?','kW is how much power your home is pulling at once. A 3 kW cap protects a home pulling up to 3 kW from the grid during a spike.'],
-    ['So a 1.2 kW cap covers 1.2 kWh?','Not quite. Prices are set every five minutes, so it protects a home pulling up to 1.2 kW at any moment of a spike.'],
+    ['Why is it in kW?','kW is how much power your home is pulling at once. Prices change every five minutes, so a 3 kW cap protects a home pulling up to 3 kW from the grid, on average across each five minutes of a spike. That works out to a quarter of a kWh every five minutes.'],
+    ['So a 1.2 kW cap covers 1.2 kWh?','Not quite. Prices are set every five minutes, so it covers 0.1 kWh in each five minutes. That\'s the same as a home pulling up to 1.2 kW the whole time.'],
     ['What\'s the 0.1 kW default?','Every quote starts at 0.1 kW. That covers about a fridge and a few lights. It suits homes where the battery covers almost everything at night.'],
+    ['What\'s the membership fee?','$22 a month to access wholesale prices. It\'s charged as $0.7213 a day on your bill, which is $264 a year.'],
     ['How much does the cap cost?','It\'s a small daily fee for each kW of cap. Your quote shows the rate for your area.'],
     ['Do I pay the cap fee if there\'s no spike?','Yes. It\'s like insurance: you pay it every day whether a spike happens or not.'],
     ['Why not just set it really high?','You can, but you pay for every kW every day. With a big battery, most homes only need a small cap.'],
     ['Does the cap protect my whole bill?','No. Only your usage up to the cap is protected during a spike. Anything above it pays the live price, and daily and other charges still apply.'],
+    ['Does the cap cover my solar exports?','No. The cap only applies to power you take from the grid. Exports are paid on the terms in your quote.'],
     ['What if prices are high but under $1?','The cap only kicks in above $1 a kWh. At 80c, everything pays 80c.'],
     ['When do spikes happen?','They can\'t be predicted. They tend to come when demand is high, like hot evenings or cold nights. They\'re rare and usually short.'],
     ['Does the cap cut my negative-price credits?','No. The cap only does anything above $1. When prices go below zero you get the full credit.'],
     ['I have a big battery. Do I need a cap?','The battery is your main protection. The cap covers what it can\'t: if it runs flat, or the house pulls more than it can supply.'],
     ['What if my battery runs flat?','Then the house runs from the grid at the live price, and only the part under your cap is protected. If it sometimes runs flat, a slightly bigger cap makes sense.'],
     ['I\'ll just watch the price alerts.','Alerts only tell you. If a spike hits overnight while you\'re asleep, your battery and cap are what protect you.'],
-    ['Can I change my cap later?','Yes, before any cap period, usually each quarter, by contacting us.'],
+    ['Can I change my cap later?','Yes, once per quarter, before the next cap period. Just call us and we\'ll make the change.'],
     ['What cap should I choose?','Let\'s work it out together. Tell me about your battery and what you\'d run at dinner time on a cold night.']
   ];
   function renderFaq(){
@@ -528,12 +753,152 @@ footer{padding:24px 0 44px;color:var(--muted);font-size:.86rem}
   $('faqSearch').addEventListener('input',renderFaq);
 
   $('reset').addEventListener('click',function(){
-    A={}; C=freshC(); FINAL=0.1; $('flatChk').checked=false; $('knownIn').value=''; $('knownMsg').textContent='';
+    A={}; E={}; CT='res'; renderReq(); C=freshC(); FINAL=0.1; $('flatChk').checked=false; $('realChk').checked=false; $('knownIn').value=''; $('knownMsg').textContent='';
     document.querySelectorAll('#checks input').forEach(function(c){ c.checked=false; }); $('doneMsg').textContent='';
-    renderFit(); renderCap(); showTab(0); go(0);
+    renderFit(); renderCap(); showTab(1); go(0);
   });
 
+    /* ---------- START HERE: day on WholeSave ---------- */
+  var SC=[
+    {t:'7am',l:'Morning',price:0.15,sun:0.3,solar:1,house:1.5,pct:45,
+      b:{sh:1,bh:0.5},n:{sh:1,gh:0.5},
+      mb:'Early sun and the battery run the home. Almost nothing comes from the grid.',
+      mn:'Early sun covers part of the home. The rest comes from the grid at 15c, a normal price.'},
+    {t:'12pm',l:'Midday',price:-0.08,sun:1,solar:5,house:1,pct:70,
+      b:{sh:1,sb:4,gb:3},n:{sh:1,hx:4},
+      mb:'Sunny, lots of solar on the grid, so the price goes negative. With a price rule in the GloBird app, the battery charges from solar and the grid, and the customer is paid to take that grid power.',
+      mn:'Solar covers the home and the extra goes out to the grid while prices are negative. This is the time to run the dishwasher, washing machine or pool pump, so the home uses that solar instead of exporting it.'},
+    {t:'3pm',l:'Afternoon',price:0.05,sun:0.7,solar:4,house:1,pct:100,
+      b:{sh:4,hx:3},n:{sh:4,hx:3},
+      mb:'The battery is full. Solar runs the home and the extra is exported, paid on the terms in the quote.',
+      mn:'Solar runs the home and the extra is exported, paid on the terms in the quote.'},
+    {t:'6pm',l:'Price spike',price:18,sun:0,solar:0,house:7,pct:85,spike:true,
+      b:{bh:5,gh:2},n:{gh:7}},
+    {t:'10pm',l:'Night',price:0.25,sun:0,solar:0,house:1.5,pct:55,
+      b:{bh:1.5},n:{gh:1.5},
+      mb:'The battery runs the home overnight. The grid is barely touched.',
+      mn:'No sun and no battery, so the whole home runs from the grid at the live price.'}
+  ];
+  var D={i:0,bat:true,cap:2,sel:null,timer:null};
+  var DCAPS=[0.1,2,5];
+  var PARTS={
+    sun:'<b>Solar panels</b> make power when the sun is out. They give nothing at night, which is when spikes usually hit.',
+    bat:'<b>Battery</b> stores power and gives it back later. How <b>fast</b> it can give power (kW) is set by the lower of the inverter rating and the battery\'s own limit. How <b>long</b> it lasts is its storage (kWh).',
+    house:'<b>The home</b> uses power all the time. Big things like ducted air, ovens and heaters can pull more than the battery can give at once.',
+    grid:'<b>The grid</b> fills any gap at the live price, which changes every five minutes. In a spike, the cap protects grid power up to the cap at $1 a kWh.'
+  };
+  function dcur(){ return SC[D.i]; }
+  function fl(s){ return D.bat?s.b:s.n; }
+  function wire2(d,kw,col){ var s='<path class="wire" d="'+d+'"/>'; if(kw>0.05) s+='<path class="flow" d="'+d+'" style="stroke:'+col+';stroke-width:'+(2.5+kw*1.1)+'px"/>'; return s; }
+  function money2(v){ return (v<0?'-':'')+(Math.abs(v)<1?Math.round(Math.abs(v)*100)+'c':'$'+Math.abs(v).toFixed(2)); }
+  function renderDay(){
+    var s=dcur(), f=fl(s), C={s:'var(--lab-cap)',b:'var(--lab-credit)',g:'var(--lab-spike)',h:'var(--lab-ink)'};
+    $('dTimes').innerHTML=SC.map(function(x,k){ return '<button type="button" data-di="'+k+'" class="'+(x.spike?'spk':'')+'" aria-pressed="'+(k===D.i)+'">'+x.t+'<small>'+x.l+'</small></button>'; }).join('');
+    document.querySelectorAll('[data-home]').forEach(function(b){ b.setAttribute('aria-pressed',String((b.dataset.home==='bat')===D.bat)); });
+    var pc=s.price<0?'var(--lab-credit)':(s.price>1?'var(--lab-spike)':'var(--lab-ink)');
+    var g='';
+    // wires
+    g+=wire2('M190 95 C 250 95, 260 160, 300 165',f.sh||0,C.s);
+    if(D.bat){ g+=wire2('M120 125 L120 205',f.sb||0,C.s); g+=wire2('M190 255 C 250 255, 260 205, 300 200',f.bh||0,C.b); g+=wire2('M560 225 C 480 310, 260 310, 190 275',f.gb||0,C.g); }
+    g+=wire2('M560 180 L 440 180',f.gh||0,C.g);
+    g+=wire2('M440 160 L 560 160',f.hx||0,C.s);
+    // sun
+    var sy=70-s.sun*40;
+    if(s.sun>0) g+='<circle cx="60" cy="'+sy+'" r="'+(10+s.sun*10)+'" fill="var(--lab-cap)" opacity="'+(0.4+s.sun*0.6)+'"/>';
+    else g+='<path d="M58 30a14 14 0 1 0 16 18a11 11 0 1 1 -16 -18z" fill="var(--lab-muted)"/>';
+    // solar box
+    g+='<g class="hit'+(D.sel==='sun'?' sel':'')+'" data-part="sun"><rect class="box" x="50" y="68" width="140" height="56" rx="6"/><text class="t" x="62" y="92">Solar panels</text><text class="m" x="62" y="112">'+(s.solar?'making '+s.solar+' kW':'nothing (no sun)')+'</text></g>';
+    // battery
+    if(D.bat){
+      var pct=s.pct, bc=(f.sb||f.gb)?'charging':(f.bh?'giving '+f.bh+' kW':'full, resting');
+      g+='<g class="hit'+(D.sel==='bat'?' sel':'')+'" data-part="bat"><rect class="box" x="50" y="205" width="140" height="100" rx="6"/><text class="t" x="62" y="229">Battery</text>'
+        +'<rect x="62" y="240" width="88" height="22" rx="3" fill="none" stroke="var(--lab-muted)"/><rect x="150" y="246" width="5" height="10" fill="var(--lab-muted)"/>'
+        +'<rect x="64" y="242" width="'+(84*pct/100)+'" height="18" rx="2" fill="var(--lab-credit)"/>'
+        +'<text class="m" x="62" y="284">'+pct+'%, '+bc+'</text></g>';
+    } else {
+      g+='<g class="hit" data-part="bat"><rect class="box" x="50" y="205" width="140" height="100" rx="6" stroke-dasharray="5 5"/><text class="t" x="62" y="240" style="fill:var(--lab-muted)">No battery</text><text class="m" x="62" y="262">Nothing to cover</text><text class="m" x="62" y="280">the evening</text></g>';
+    }
+    // house
+    g+='<g class="hit'+(D.sel==='house'?' sel':'')+'" data-part="house"><path class="box" d="M300 150 L370 110 L440 150 L440 245 L300 245 Z" fill="var(--lab-bg)" stroke="var(--lab-rule)" stroke-width="1.5"/>'
+      +'<text class="t" x="335" y="180">Home</text><text x="322" y="205">using '+s.house+' kW</text></g>';
+    // grid
+    var gIn=f.gh||0, gB=f.gb||0, gOut=f.hx||0;
+    g+='<g class="hit'+(D.sel==='grid'?' sel':'')+'" data-part="grid"><rect class="box" x="560" y="120" width="140" height="120" rx="6"/><text class="t" x="572" y="146">Grid</text>'
+      +'<rect x="572" y="158" width="116" height="34" rx="17" fill="'+pc+'"/><text x="630" y="181" text-anchor="middle" style="fill:var(--lab-bg);font-weight:700;font-size:16px">'+money2(s.price)+' /kWh</text>'
+      +'<text class="m" x="572" y="216">'+(gOut?'exporting '+gOut+' kW':(gIn+gB?'supplying '+(gIn+gB)+' kW':'barely used'))+'</text></g>';
+    if(s.spike){
+      g+='<text x="630" y="108" text-anchor="middle" style="fill:var(--lab-spike);font-weight:700;font-family:var(--display);font-size:22px">⚡ SPIKE</text>';
+      var prot=Math.min(D.cap,gIn);
+      if(gIn>0) g+='<g><rect x="455" y="190" width="96" height="40" rx="6" fill="var(--lab-cap)"/><text x="503" y="207" text-anchor="middle" style="fill:var(--lab-bg);font-weight:700;font-size:12px">CAP '+D.cap+' kW</text><text x="503" y="223" text-anchor="middle" style="fill:var(--lab-bg);font-size:11.5px">'+prot+' kW at $1</text></g>';
+    }
+    $('daySvg').innerHTML=g;
+    // stats + message
+    var stats=[['Price now',money2(s.price),pc],['Solar',s.solar+' kW','var(--lab-cap)'],['Battery',D.bat?(f.bh?f.bh+' kW out':((f.sb||f.gb)?'charging':'idle')):'none','var(--lab-credit)'],['From grid',(gIn+gB)+' kW','var(--lab-spike)']];
+    var msg;
+    $('capCtl').hidden=!s.spike;
+    if(s.spike){
+      var prot2=Math.min(D.cap,gIn), exp=Math.max(0,gIn-D.cap);
+      var hr=0.5, cost=prot2*hr*1+exp*hr*s.price, nocap=gIn*hr*s.price;
+      stats[3]=['From grid',gIn+' kW','var(--lab-spike)'];
+      msg=(D.bat?'Prices jump to $18 a kWh. The battery gives all it can, 5 kW in this example, but the home wants 7 kW, so 2 kW comes from the grid. ':'Prices jump to $18 a kWh and the whole home, 7 kW, runs from the grid. ')
+        +(exp<=0?'The '+D.cap+' kW cap covers all of it at $1 a kWh. ':'The '+D.cap+' kW cap protects '+prot2+' kW at $1. The other '+r1(exp)+' kW pays $18. ')
+        +'A half-hour spike costs about '+money2(cost)+(cost<nocap?' instead of '+money2(nocap)+' with no cap.':'.');
+      $('dCaps').innerHTML=DCAPS.map(function(c){ return '<button type="button" class="chip" data-dcap="'+c+'" aria-pressed="'+(c===D.cap)+'">'+c+' kW</button>'; }).join('');
+    } else msg=D.bat?s.mb:s.mn;
+    $('dStats').innerHTML=stats.map(function(x){ return '<div><span>'+x[0]+'</span><b style="color:'+x[2]+'">'+x[1]+'</b></div>'; }).join('');
+    $('dMsg').textContent=msg;
+    $('dPart').innerHTML=D.sel?PARTS[D.sel]:'Tap the solar panels, battery, home or grid to learn what each one does.';
+  }
+  function stopPlay(){ if(D.timer){ clearInterval(D.timer); D.timer=null; $('dPlay').textContent='▶ Play the day'; } }
+  $('dTimes').addEventListener('click',function(e){ var b=e.target.closest('[data-di]'); if(!b) return; stopPlay(); D.i=+b.dataset.di; renderDay(); });
+  document.querySelectorAll('[data-home]').forEach(function(b){ b.addEventListener('click',function(){ D.bat=b.dataset.home==='bat'; renderDay(); }); });
+  $('daySvg').addEventListener('click',function(e){ var h=e.target.closest('[data-part]'); if(!h) return; D.sel=h.dataset.part; renderDay(); });
+  $('dCaps').addEventListener('click',function(e){ var b=e.target.closest('[data-dcap]'); if(!b) return; D.cap=+b.dataset.dcap; renderDay(); });
+  $('dPlay').addEventListener('click',function(){
+    if(D.timer){ stopPlay(); return; }
+    D.i=0; renderDay(); this.textContent='❚❚ Pause';
+    D.timer=setInterval(function(){ if(D.i>=SC.length-1){ stopPlay(); return; } D.i++; renderDay(); },4500);
+  });
+
+  /* myths */
+  var MY=[
+    ['"A 1 kW cap protects 1 kWh."','It protects a home pulling up to 1 kW, which is 1 ÷ 12 kWh in each five minutes.'],
+    ['"The cap protects my whole bill."','Only grid power up to the cap, and only when the price is above $1. Daily and other charges still apply.'],
+    ['"Battery output is the same as inverter size."','Not always. The lower of the inverter rating and the battery\'s own limit sets it, and cold or a low battery cuts it further.'],
+    ['"A bigger battery (kWh) means a smaller cap."','Storage decides how long it lasts. The cap depends on how much power it can give at once (kW).'],
+    ['"Negative prices mean a $0 bill."','Credits come off usage, but the daily charge, membership and cap fee still apply.'],
+    ['"Price alerts will protect me."','Alerts only notify. Spikes often hit while people are busy or asleep. The battery and cap do the protecting.']
+  ];
+  var MO={};
+  function renderMyths(){ $('myths').innerHTML=MY.map(function(m,k){ return '<button type="button" class="myth'+(MO[k]?' on':'')+'" data-my="'+k+'"><small>'+(MO[k]?'FACT':'MYTH, TAP TO FLIP')+'</small>'+(MO[k]?m[1]:m[0])+'</button>'; }).join(''); }
+  $('myths').addEventListener('click',function(e){ var b=e.target.closest('[data-my]'); if(!b) return; MO[b.dataset.my]=!MO[b.dataset.my]; renderMyths(); });
+
+  /* quiz */
+  var QZ=[
+    {q:'How often does the WholeSave price change?',o:['Every hour','Every five minutes','Every day'],a:1,e:'A new price every five minutes.'},
+    {q:'The price is 85c a kWh. What does the cap do?',o:['Charges $1','Nothing, they pay 85c','Halves it'],a:1,e:'The cap only switches on above $1 a kWh.'},
+    {q:'What protects the home first in an evening spike?',o:['The cap','The battery','Price alerts'],a:1,e:'The battery runs the home. The cap covers what the battery can\'t.'},
+    {q:'A customer\'s home pulls 2 kW from the grid in a spike. What cap covers it all?',o:['0.1 kW','2 kW','20 kW'],a:1,e:'A 2 kW cap protects a home pulling up to 2 kW from the grid.'},
+    {q:'Who is WholeSave NOT right for?',o:['Engaged customer with a big battery','Set-and-forget customer with no battery'],a:1,e:'Redirect them to a basic plan or ZeroHero.'}
+  ];
+  var QA={};
+  function renderQuiz(){
+    var right=0, done=0;
+    $('quiz').innerHTML=QZ.map(function(x,i){
+      var a=QA[i]; if(a!==undefined){ done++; if(a===x.a) right++; }
+      return '<div class="qq"><h3>'+(i+1)+'. '+x.q+'</h3><div class="qopts">'+x.o.map(function(o,k){
+        var c=a===undefined?'':(k===x.a?' right':(k===a?' wrong':''));
+        return '<button type="button" class="qopt'+c+'" data-qz="'+i+'" data-k="'+k+'">'+o+'</button>'; }).join('')+'</div>'
+        +(a!==undefined?'<p class="qfb">'+(a===x.a?'Right. ':'Not quite. ')+x.e+'</p>':'')+'</div>';
+    }).join('');
+    $('quizScore').textContent=done===QZ.length?('Score: '+right+' of '+QZ.length+(right===QZ.length?'. You\'re ready for your first call.':'. Have another look at the day above.')):'';
+  }
+  $('quiz').addEventListener('click',function(e){ var b=e.target.closest('[data-qz]'); if(!b) return; QA[+b.dataset.qz]=+b.dataset.k; renderQuiz(); });
+  $('toCall').addEventListener('click',function(){ showTab(1); go(0); });
+  renderDay(); renderMyths(); renderQuiz();
+
   renderFit(); renderCap(); renderFaq(); go(0);
+  (function(){ var s=0; try{ s=+localStorage.getItem('wsTab')||0; }catch(e){} showTab(s>=0&&s<4?s:0); })();
 })();
 </script>
 </body>
