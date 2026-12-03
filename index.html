@@ -340,6 +340,15 @@ main{min-width:0;padding-top:8px}
   .brand small{display:none}
 }
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.fchips button{background:var(--surface);border:1px solid var(--rule);border-radius:99px;padding:6px 12px;font-size:.88rem;font-weight:600;color:var(--ink)}
+.fchips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fgh{font-size:1.5rem;margin:22px 0 4px;color:var(--muted)}
+.chk{display:inline-block;font-family:var(--body);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--cap);color:var(--paper);border-radius:4px;padding:2px 6px;margin-left:8px;vertical-align:3px;line-height:1.3}
+.obj summary .chk{margin-left:auto}
+.fnote{font-size:.9rem;color:var(--muted);margin:6px 0 12px;padding-left:18px}
+.fnote.chkn{color:var(--cap);font-weight:600}
+.msg .fnote{padding-left:0;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -356,7 +365,7 @@ main{min-width:0;padding-top:8px}
   <a class="sbtn" id="pgLink" href="playground.html" target="_blank" rel="noopener">Playground <span class="ext" aria-hidden="true">&#8599;</span><span class="sr">(opens in a new tab)</span></a>
   <p class="grp">Training refreshers</p>
   <button class="tab" id="t-start" aria-controls="p-start">WholeSave basics</button>
-  <button class="tab" id="t-faq" aria-controls="p-faq">Cap FAQ</button>
+  <button class="tab" id="t-faq" aria-controls="p-faq">Customer FAQ</button>
   <button class="tab" id="t-know" aria-controls="p-know">Cheat sheet</button>
 </nav>
 <main>
@@ -546,10 +555,11 @@ main{min-width:0;padding-top:8px}
 <section class="panel" id="p-faq" aria-labelledby="t-faq" hidden>
   <div class="wrap">
     <div class="intro">
-      <h1>Cap questions</h1>
-      <p>What customers ask, and what to say. Search a word they used.</p>
+      <h1>Customer questions</h1>
+      <p>What customers ask about WholeSave and wholesale plans, and what to say. Search a word they used, or pick a topic. <b class="chk">Check</b> means the answer isn't confirmed for GloBird yet.</p>
     </div>
     <input type="search" class="search" id="faqSearch" placeholder="e.g. change, spike, fee, battery" aria-label="Search cap questions">
+    <div class="fchips" id="faqChips" role="group" aria-label="FAQ topics"></div><p class="tip" id="faqCount"></p>
     <div id="faqList"></div>
   </div>
 </section>
@@ -764,38 +774,126 @@ main{min-width:0;padding-top:8px}
   });
 
   /* FAQ */
+  /* FAQ: g = group, q = what the customer asks, s = what to say, n = note for the agent only, f = 1 when not confirmed for GloBird (check before quoting) */
   var FAQ=[
-    ['Is the Energy Made Easy price what I\'ll pay?','No. That\'s an estimate based on past wholesale prices. On WholeSave you pay the live price every five minutes, so your bill depends on when and how much you use.'],
-    ['Can I get told when prices change?','Yes. In the GloBird app you can set a high price alert and a low price alert. You get a notification when the price reaches either one.'],
-    ['Can my battery react to prices by itself?','Yes, once it\'s linked in the GloBird app. Price-driven control lets you set rules: charge when the price is at or below a number, discharge when it\'s at or above one, up to a target battery percentage. You can add several rules.'],
-    ['How do I link my battery?','In the GloBird app, the same way as ZeroHero battery binding. Agents: follow the battery binding steps in the knowledge base.'],
-    ['What happens when prices go below zero?','You get a credit for all the power you use in that five minutes. If you export when the price is negative, that export is charged, so it\'s a good time to charge your battery instead.'],
-    ['What is the cap?','It protects you during price spikes. Whenever the price goes above $1 a kWh, the power you take from the grid up to your cap is charged no more than $1 a kWh.'],
-    ['Why is it in kW?','kW is how much power your home is pulling at once. Prices change every five minutes, so a 3 kW cap protects a home pulling up to 3 kW from the grid, on average across each five minutes of a spike. That works out to a quarter of a kWh every five minutes.'],
-    ['So a 1.2 kW cap covers 1.2 kWh?','Not quite. Prices are set every five minutes, so it covers 0.1 kWh in each five minutes. That\'s the same as a home pulling up to 1.2 kW the whole time.'],
-    ['What\'s the 0.1 kW default?','Every quote starts at 0.1 kW. That covers about a fridge and a few lights. It suits homes where the battery covers almost everything at night.'],
-    ['What\'s the membership fee?','$22 a month to access wholesale prices. It\'s charged as $0.7213 a day on your bill, which is $264 a year.'],
-    ['How much does the cap cost?','It\'s a small daily fee for each kW of cap. Your quote shows the rate for your area.'],
-    ['Do I pay the cap fee if there\'s no spike?','Yes. It\'s like insurance: you pay it every day whether a spike happens or not.'],
-    ['Why not just set it really high?','You can, but you pay for every kW every day. With a big battery, most homes only need a small cap.'],
-    ['Does the cap protect my whole bill?','No. Only your usage up to the cap is protected during a spike. Anything above it pays the live price, and daily and other charges still apply.'],
-    ['Does the cap cover my solar exports?','No. The cap only applies to power you take from the grid. Exports are paid on the terms in your quote.'],
-    ['What if prices are high but under $1?','The cap only kicks in above $1 a kWh. At 80c, everything pays 80c.'],
-    ['When do spikes happen?','They can\'t be predicted. They tend to come when demand is high, like hot evenings or cold nights. They\'re rare and usually short.'],
-    ['Does the cap cut my negative-price credits?','No. The cap only does anything above $1. When prices go below zero you get the full credit.'],
-    ['I have a big battery. Do I need a cap?','The battery is your main protection. The cap covers what it can\'t: if it runs flat, or the house pulls more than it can supply.'],
-    ['What if my battery runs flat?','Then the house runs from the grid at the live price, and only the part under your cap is protected. If it sometimes runs flat, a slightly bigger cap makes sense.'],
-    ['I\'ll just watch the price alerts.','Alerts only tell you. If a spike hits overnight while you\'re asleep, your battery and cap are what protect you.'],
-    ['Can I change my cap later?','Yes, once per quarter, before the next cap period. Just call us and we\'ll make the change.'],
-    ['What cap should I choose?','Let\'s work it out together. Tell me about your battery and what you\'d run at dinner time on a cold night.']
+    /* --- Understanding the plan --- */
+    {g:'The plan',q:'What is WholeSave, in plain words?',s:'Instead of a fixed price per kWh, you pay the wholesale market price for the power you take from the grid. It changes every five minutes. When power is cheap you pay less, sometimes you even get paid, and when it spikes you pay more, so it suits homes with solar and a battery that can work around prices.'},
+    {g:'The plan',q:'What is the wholesale price?',s:'It\'s what retailers pay for power in the national electricity market. The market operator, AEMO, sets a new price for each state every five minutes based on supply and demand. On most plans the retailer absorbs those swings. On WholeSave you see them, good and bad.'},
+    {g:'The plan',q:'How often does the price change?',s:'Every five minutes, so there are 288 prices a day. Your smart meter records your usage in the same five-minute blocks, and each block is charged at that block\'s price.'},
+    {g:'The plan',q:'Is the Energy Made Easy price what I\'ll pay?',s:'No. That\'s an estimate based on past wholesale prices. On WholeSave you pay the live price every five minutes, so your bill depends on when and how much power you use from the grid.'},
+    {g:'The plan',q:'Is the wholesale price my whole bill?',s:'No. You pay the wholesale price for grid usage, plus usage charges for the network and other costs, a daily charge, the membership fee and the cap fee if you choose a cap. All of these are on your quote.'},
+    {g:'The plan',q:'Who is WholeSave for?',s:'Engaged customers with solar and a large battery, who can move usage to cheaper times and are comfortable with bills that go up and down. If you\'d rather not think about prices, we have plans that suit that better.',n:'No battery: FullHouse or GloHome. Battery but wants set and forget: ZeroHero.'},
+    {g:'The plan',q:'Do I need to watch the app all day?',s:'No. Your battery, price-driven control rules in the GloBird app and your cap do most of the work. But WholeSave suits people who like to check prices and adjust now and then. If you want to set and forget, I\'d suggest a different plan.'},
+    {g:'The plan',q:'Can you guarantee I\'ll save money?',s:'No, I can\'t promise savings. Your bill depends on wholesale prices and when you use power. Some months could cost more than a fixed plan, some less. A battery, shifting usage and a cap all help.'},
+    {g:'The plan',q:'What\'s the upside?',s:'You get the real market price. Midday power is often very cheap or even negative, so if you can run things in the middle of the day and let your battery cover the evening, you can do well.'},
+    {g:'The plan',q:'What\'s the downside?',s:'Prices are volatile. Most of the time they\'re modest, but they can spike above $20 a kWh. Grid power you use in a spike, above your cap, is charged at that live price.'},
+
+    /* --- Price spikes and risk --- */
+    {g:'Spikes and risk',q:'How high can prices go?',s:'From about minus $1 to above $20 a kWh. Spikes to the top are rare and usually short, but they do happen. That\'s why the battery and the cap matter.',n:'Keep the mandatory wording "above $20". Market cap is $23.20/kWh from 1 July 2026.'},
+    {g:'Spikes and risk',q:'When do spikes happen?',s:'They can\'t be predicted exactly. They tend to come when demand is high and supply is tight, like hot summer evenings or cold winter nights, usually between about 4pm and 9pm.'},
+    {g:'Spikes and risk',q:'How often do spikes happen?',s:'Not often, and they\'re usually short, but there\'s no fixed number. Some quarters have none, some have a few. You can see forecasts and set price alerts in the GloBird app.'},
+    {g:'Spikes and risk',q:'Can the risk really be that bad?',s:'It can. Running a 2 kWh appliance at 30c costs 60c. At $17.50 a kWh it would cost $35. That\'s why we only offer WholeSave to homes with a battery, and why the cap exists.'},
+    {g:'Spikes and risk',q:'What should I do when prices spike?',s:'Let the battery run the house and avoid big loads from the grid: ovens, heaters, air con, dryers and electric hot water. Fridges, lights and TVs are fine. Price alerts in the app can tell you when it happens.'},
+    {g:'Spikes and risk',q:'The forecast showed a spike but it didn\'t happen. Why?',s:'Forecasts are based on what generators plan to offer, and that changes through the day. Treat the forecast as a heads-up, not a promise.'},
+    {g:'Spikes and risk',q:'What if a spike hits while I\'m asleep or at work?',s:'That\'s what the battery and cap are for. Alerts only tell you. If you\'ve set price-driven control rules and chosen a cap that covers what runs when the battery can\'t, you\'re protected without doing anything.'},
+    {g:'Spikes and risk',q:'Will one bad month wipe out my savings?',s:'It can happen if a spike hits while you\'re pulling a lot from the grid. Over a year most months are fine, but some can cost more. A good cap and a well-set battery keep the bad months small.'},
+    {g:'Spikes and risk',q:'Is there a limit on what my bill can be?',s:'No overall limit. The cap limits the price to $1 a kWh on usage up to your cap demand in each five minutes. Usage above that pays the live price, and the other charges still apply.'},
+    {g:'Spikes and risk',q:'I\'ll just watch the price alerts.',s:'Alerts only tell you. If a spike hits overnight while you\'re asleep, your battery and cap are what protect you.'},
+
+    /* --- The cap --- */
+    {g:'The cap',q:'What is the cap?',s:'It protects you during price spikes. Whenever the price goes above $1 a kWh, the power you take from the grid up to your cap is charged no more than $1 a kWh.'},
+    {g:'The cap',q:'Why is it in kW?',s:'kW is how much power your home is pulling at once. Prices change every five minutes, so a 3 kW cap protects a home pulling up to 3 kW from the grid, on average across each five minutes.'},
+    {g:'The cap',q:'So a 1.2 kW cap covers 1.2 kWh?',s:'Not quite. Prices are set every five minutes, so it covers 0.1 kWh in each five minutes. That\'s the same as a home pulling up to 1.2 kW the whole time.'},
+    {g:'The cap',q:'What\'s the 0.1 kW default?',s:'Every quote starts at 0.1 kW. That covers about a fridge and a few lights. It suits homes where the battery covers almost everything at night.'},
+    {g:'The cap',q:'What cap should I choose?',s:'Let\'s work it out together. Tell me about your battery and what you\'d run at dinner time on a cold night. If you have usage data from your current retailer, that helps too.',n:'Use the Cap calculator, or the meter data cap finder in the Playground.'},
+    {g:'The cap',q:'How much does the cap cost?',s:'It\'s a small daily fee for each kW of cap. The cost is your cap in kW, times the daily rate on your quote, times the days in the bill. Your quote shows the rate for your area.',n:'Example: 1.2 kW × $0.55 × 28 days = $18.48 (GloBird\'s FAQ example, not a real rate).'},
+    {g:'The cap',q:'Do I pay the cap fee if there\'s no spike?',s:'Yes. It\'s like insurance: you pay it every day whether a spike happens or not.'},
+    {g:'The cap',q:'Why not just set it really high?',s:'You can, but you pay for every kW every day. With a big battery, most homes only need a small cap.'},
+    {g:'The cap',q:'Does the cap protect my whole bill?',s:'No. Only your usage up to the cap is protected during a spike. Anything above it pays the live price, and daily and other charges still apply.'},
+    {g:'The cap',q:'What if prices are high but under $1?',s:'The cap only kicks in above $1 a kWh. At 80c, everything pays 80c.'},
+    {g:'The cap',q:'Does the cap cut my negative-price credits?',s:'No. The cap only does anything above $1. When prices go below zero you get the full credit.'},
+    {g:'The cap',q:'Does the cap cover my solar exports?',s:'No. The cap only applies to power you take from the grid. Exports are paid on the terms in your quote.'},
+    {g:'The cap',q:'I have a big battery. Do I need a cap?',s:'The battery is your main protection. The cap covers what it can\'t: if it runs flat, or the house pulls more than it can supply.'},
+    {g:'The cap',q:'What if my battery runs flat?',s:'Then the house runs from the grid at the live price, and only the part under your cap is protected. If it sometimes runs flat, a slightly bigger cap makes sense.'},
+    {g:'The cap',q:'Can I change my cap later?',s:'Yes, once per quarter, before the next cap period starts. Just contact us before the deadline and we\'ll make the change for the next quarter.',n:'Raise a Change Price Plan activity. Cap periods are calendar quarters. GloBird\'s terms set the deadline at the third business day before the quarter starts.',f:1},
+    {g:'The cap',q:'Can I change my cap in the middle of a quarter, like before a heatwave?',s:'No. The cap is set for the whole quarter, so it\'s worth choosing it with summer or winter in mind. You can change it for the next quarter.',f:1},
+    {g:'The cap',q:'What happens if I don\'t change my cap?',s:'It carries over. Your current cap rolls into the next quarter at the same level.',f:1},
+    {g:'The cap',q:'Do I get the cap fee back if I leave mid-quarter?',s:'Let me check that for you, because it depends on the terms in your contract.',n:'GloBird\'s 2025 terms say cap charges are non-refundable. Confirm with the current terms before you say so.',f:1},
+    {g:'The cap',q:'Can the cap price or cap fee change?',s:'The cap price is $1 a kWh. The cap fee on your quote is set for the cap period. GloBird can review it from quarter to quarter, and any change would be on your next cap confirmation.',f:1},
+
+    /* --- Costs and bills --- */
+    {g:'Costs and bills',q:'What are all the charges?',s:'Wholesale usage, which is the live price for your grid power, plus peak and off-peak usage charges for the network and other costs, and solar soak in Victoria. Then a daily charge, the membership fee, and the cap fee for your cap.'},
+    {g:'Costs and bills',q:'What\'s the membership fee?',s:'$22 a month to access wholesale prices. It\'s charged as $0.7213 a day on your bill, which is $264 a year.'},
+    {g:'Costs and bills',q:'Why do I pay peak and off-peak charges as well as wholesale?',s:'The wholesale price only covers the energy itself. Peak and off-peak usage charges cover getting it to your home, through the network, plus market and environmental costs. Both are on your quote.'},
+    {g:'Costs and bills',q:'Why is the wholesale rate on my bill an average?',s:'You\'re charged every five minutes, so the bill shows one weighted average price for all your grid usage. It\'s weighted by how much you used in each five minutes.'},
+    {g:'Costs and bills',q:'What are DLF and MLF on my bill?',s:'Loss factors. Some power is lost getting from the generator to your home, so the wholesale cost is adjusted by a distribution loss factor and a marginal loss factor. They\'re set by the market rules, usually each 1 July.'},
+    {g:'Costs and bills',q:'Why is my bill still high when prices are low?',s:'Wholesale is only part of the bill. The daily charge, network usage charges and membership fee stay the same whatever the wholesale price does.'},
+    {g:'Costs and bills',q:'How often am I billed?',s:'Monthly, by email. Your bill uses your actual five-minute meter data.',f:1},
+    {g:'Costs and bills',q:'Can I see my usage every five minutes?',s:'Yes. You can download a five-minute breakdown from MyAccount, and the GloBird app shows live and forecast prices.'},
+    {g:'Costs and bills',q:'Can GloBird change my prices?',s:'Wholesale usage follows the market. Other rates, like the daily charge, network charges and membership fee, can change, and we\'d let you know in advance as the rules require.',f:1},
+    {g:'Costs and bills',q:'How do I pay?',s:'Let me confirm the payment options for WholeSave for you.',n:'GloBird\'s 2025 terms required residential WholeSave customers to pay by direct debit from a credit card in their name. Check the current terms.',f:1},
+    {g:'Costs and bills',q:'Can I get paper bills?',s:'No, WholeSave needs you to agree to email communications, including your bills.'},
+    {g:'Costs and bills',q:'Can you give me an estimate of my yearly bill?',s:'I can\'t give you an exact figure, because it depends on future prices and when you use power. Your quote shows all the rates, and if you have usage data from your current retailer we can talk through what it means.'},
+
+    /* --- Solar, exports and negative prices --- */
+    {g:'Solar and exports',q:'What happens when prices go below zero?',s:'You get a credit for all the power you use from the grid in that five minutes. It\'s a great time to charge the battery or run the dishwasher and washing machine.'},
+    {g:'Solar and exports',q:'Does negative pricing mean free power?',s:'Not quite. You get a credit on the wholesale part, but the network usage charges, daily charge and membership fee still apply.'},
+    {g:'Solar and exports',q:'What do I get paid for solar exports?',s:'It depends on your state and your quote. Some quotes pay a set feed-in rate by time of day. Others follow the wholesale price. Your quote shows exactly which.',n:'Victoria sample rate card: 3c 4pm to 9pm, 0c 10am to 2pm, 0.1c other times.'},
+    {g:'Solar and exports',q:'Could I be charged for exporting?',s:'Where your export rate follows the wholesale price, exporting while prices are negative can cost money. That\'s a good time to soak up your solar at home or charge the battery.',n:'GloBird adds an adjustment in VIC and NSW so total wholesale export is never below $0 on a bill.',f:1},
+    {g:'Solar and exports',q:'Should I turn my solar off when prices are negative?',s:'Usually it\'s better to use the solar yourself: charge the battery and run appliances. Limiting exports is something to talk to your installer about.'},
+    {g:'Solar and exports',q:'Is WholeSave worth it with solar but no battery?',s:'Usually not. Without a battery, your evening power comes from the grid right when spikes happen. I\'d suggest one of our plans with set rates instead.',n:'No battery: FullHouse or GloHome.'},
+    {g:'Solar and exports',q:'When is the best time to run appliances?',s:'In the middle of the day, when solar floods the market and prices are lowest. Dishwasher, washing machine, dryer, pool pump and hot water on a timer all work well around midday.'},
+
+    /* --- Battery and the app --- */
+    {g:'Battery and app',q:'Can my battery react to prices by itself?',s:'Yes, once it\'s linked in the GloBird app. Price-driven control lets you set rules: charge when the price is at or below a number, discharge when it\'s at or above one, up to a target battery percentage. You can add several rules.'},
+    {g:'Battery and app',q:'How do I link my battery?',s:'In the GloBird app, the same way as ZeroHero battery binding.',n:'Follow the battery binding steps in the knowledge base. Check the customer\'s battery brand is supported.'},
+    {g:'Battery and app',q:'Does GloBird take control of my battery?',s:'No. You set the rules in the app and you can change them any time.'},
+    {g:'Battery and app',q:'Can I get told when prices change?',s:'Yes. In the GloBird app you can set a high price alert and a low price alert. You get a notification when the price reaches either one.'},
+    {g:'Battery and app',q:'Can I see price forecasts?',s:'Yes. The GloBird app shows the current wholesale price and a forecast, plus your cap demand on the WholeSave screen.'},
+    {g:'Battery and app',q:'How big does my battery need to be?',s:'There\'s no set size, but WholeSave works best with a large battery that can carry your evening. What matters for spikes is how much power it can give at once in kW, and whether it lasts through the evening.'},
+    {g:'Battery and app',q:'Will using my battery more wear it out?',s:'That depends on your battery and its warranty, so it\'s best to check with your installer. Your price rules let you choose how hard it works.'},
+    {g:'Battery and app',q:'Can I still use my battery as backup in a blackout?',s:'That depends on how your battery was installed, not on your plan. You can set a target battery percentage in your price rules so some charge is kept in reserve.'},
+    {g:'Battery and app',q:'What about charging my electric car?',s:'Charge in the middle of the day when prices are lowest, or when they go negative. Avoid charging from the grid in the evening peak.'},
+
+    /* --- Eligibility and signing up --- */
+    {g:'Eligibility',q:'Can anyone sign up?',s:'There are a few requirements: a smart meter that reads every 30 minutes or less, no separately registered meter at the property, no payment plan or hardship help in the last 12 months, and agreeing to email communications.',n:'Life support customers can\'t take WholeSave.'},
+    {g:'Eligibility',q:'Why do you ask about my income or if I\'m retired?',s:'Because prices can spike, WholeSave is only offered to customers who can handle bills that change. For homes, that means a sophisticated investor, or someone who isn\'t retired or on a pension, has no concession, and earns over $80,000 a year.',n:'Older GloBird terms said over $100,000. Check the current figure before you quote it.',f:1},
+    {g:'Eligibility',q:'I\'m retired or on a pension. Can I join?',s:'Unfortunately WholeSave isn\'t open to retirees or pensioners, unless they qualify as a sophisticated investor, because of the price risk. Let\'s find a plan that suits you better.',n:'Sophisticated investor: net assets of at least $2.5 million, or gross income of at least $250,000 in each of the last 2 financial years (GloBird 2025 terms).',f:1},
+    {g:'Eligibility',q:'I have a concession card. Can I join?',s:'Unfortunately WholeSave isn\'t available with a concession, but we have other plans that would suit you, and you\'d keep your concession on those.'},
+    {g:'Eligibility',q:'Someone in my home uses life support equipment.',s:'Thanks for telling me. WholeSave isn\'t available for homes with life support, so let\'s find you a plan with set rates.'},
+    {g:'Eligibility',q:'My meter only reads every 30 minutes. Is that OK?',s:'Yes, a smart meter that reads every 30 minutes or less works.',n:'GloBird\'s terms allow it to upgrade to a 5-minute meter, possibly at the customer\'s cost. Check before mentioning costs.',f:1},
+    {g:'Eligibility',q:'Can my business join?',s:'Yes, with a valid ABN and a business network tariff at the property.'},
+    {g:'Eligibility',q:'Is there a lock-in contract or exit fee?',s:'There\'s no exit fee if you switch to another retailer. Your contract terms on the quote set out the details.',f:1},
+    {g:'Eligibility',q:'Is there a cooling-off period?',s:'Yes, you have a cooling-off period after you sign up, and the details are in the documents we email you.',n:'The energy rules usually give 10 business days. Check GloBird\'s documents for the exact terms.',f:1},
+    {g:'Eligibility',q:'What if my situation changes and I no longer qualify?',s:'Let us know. We\'d give you time to sort it out or move you to another plan that suits.',n:'GloBird\'s terms give 20 business days\' notice.',f:1},
+    {g:'Eligibility',q:'How do I sign up?',s:'I\'ll email your quote now. Open it, check the rates and your cap, and follow the steps to sign up online.'},
+    {g:'Eligibility',q:'How long does the switch take?',s:'Usually a few weeks, depending on your meter and network. You stay connected the whole time, and there\'s no switching fee.'},
+    {g:'Eligibility',q:'Can I get my usage data to help choose a cap?',s:'Yes. Ask your current retailer for your interval data, sometimes called meter data, from their app, website or by email. A month or two is great, ideally including winter.'},
+
+    /* --- Comparing and trust --- */
+    {g:'Comparing',q:'How is this different from a fixed-rate plan?',s:'A fixed-rate plan charges the same price per kWh at set times, so the retailer takes the price risk. On WholeSave you take the risk and get the reward: cheaper and even negative prices, but exposure to spikes.'},
+    {g:'Comparing',q:'How is WholeSave different from other wholesale retailers?',s:'I can only speak to our plan. WholeSave gives you five-minute wholesale prices, an optional cap at $1 a kWh sized to your home, price alerts, and battery rules in the GloBird app.',n:'Don\'t comment on other retailers\' prices or service.'},
+    {g:'Comparing',q:'Should I go with ZeroHero instead?',s:'If you\'d like a battery plan you can set and forget, ZeroHero is a great fit. WholeSave suits people who want to be hands-on with prices.'},
+    {g:'Comparing',q:'I\'ve read online that people get bill shock on wholesale plans.',s:'It can happen, usually to homes without a battery or that use a lot of grid power in spikes. That\'s why we check suitability first, and why the cap and price alerts exist.'},
+    {g:'Comparing',q:'Who do I contact if I have a problem?',s:'You can call us on 133 456 or email cs@globirdenergy.com.au.'}
   ];
+  var FAQG=['The plan','Spikes and risk','The cap','Costs and bills','Solar and exports','Battery and app','Eligibility','Comparing'];
+  var HOLD='That\'s a good question, and I want to give you the right answer. Do you mind if I pop you on hold for a minute while I check?';
+  var faqG='';
   function renderFaq(){
     var t=$('faqSearch').value.trim().toLowerCase();
-    var h=FAQ.filter(function(f){ return !t||(f[0]+' '+f[1]).toLowerCase().indexOf(t)>=0; })
-      .map(function(f){ return '<details class="obj"'+(t?' open':'')+'><summary>"'+f[0]+'"</summary><p class="say">'+f[1]+'</p></details>'; }).join('');
-    $('faqList').innerHTML=h||'<p class="tip">Nothing matches. Try a simpler word.</p>';
+    $('faqChips').innerHTML=['All'].concat(FAQG).map(function(g){ var v=g==='All'?'':g; return '<button type="button" data-g="'+v+'" aria-pressed="'+(faqG===v)+'">'+g+'</button>'; }).join('');
+    var list=FAQ.filter(function(f){ return (!faqG||f.g===faqG)&&(!t||(f.q+' '+f.s+' '+(f.n||'')).toLowerCase().indexOf(t)>=0); });
+    var h='',last='';
+    list.forEach(function(f){
+      if(f.g!==last){ h+='<h2 class="fgh">'+f.g+'</h2>'; last=f.g; }
+      h+='<details class="obj"'+(t?' open':'')+'><summary>"'+f.q+'"'+(f.f?'<span class="chk">Check</span>':'')+'</summary><p class="say">'+f.s+'</p>'+(f.n?'<p class="fnote">'+f.n+'</p>':'')+(f.f?'<p class="fnote chkn">Not confirmed for GloBird yet. Check the current terms or with your team leader before you say this.</p>':'')+'</details>';
+    });
+    $('faqList').innerHTML=h||'<p class="tip">Nothing matches. Try a simpler word, or ask the AI helper.</p>';
+    $('faqCount').textContent=list.length+' of '+FAQ.length+' questions';
   }
   $('faqSearch').addEventListener('input',renderFaq);
+  $('faqChips').addEventListener('click',function(e){ var b=e.target.closest('[data-g]'); if(b){ faqG=b.dataset.g; renderFaq(); } });
 
   $('reset').addEventListener('click',function(){
     A={}; C=freshC(); FINAL=0.1; $('flatChk').checked=false; $('realChk').checked=false; $('knownIn').value=''; $('knownMsg').textContent='';
@@ -961,7 +1059,7 @@ main{min-width:0;padding-top:8px}
     var parts=[['CALL GUIDE (on the call, steps 1-5)','p-call'],['CHEAT SHEET','p-know'],['WHOLESAVE BASICS','p-start']].map(function(p){
       var el=$(p[1]).cloneNode(true); el.querySelectorAll('#calc,svg,.prog,.nav,#quiz').forEach(function(n){ n.remove(); });
       return p[0]+':\n'+clean(el.textContent); });
-    parts.splice(1,0,'CAP FAQ (customer question -> what to say):\n'+FAQ.map(function(f){ return 'Q: '+f[0]+' A: '+f[1]; }).join('\n'));
+    parts.splice(1,0,'CUSTOMER FAQ (customer question -> what to say):\n'+FAQ.map(function(f){ return '['+f.g+'] Q: '+f.q+' SAY: '+f.s+(f.n?' AGENT NOTE: '+f.n:'')+(f.f?' [NOT CONFIRMED FOR GLOBIRD: tell the agent to check before saying it]':''); }).join('\n'));
     return parts.join('\n\n').slice(0,60000);
   }
   function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -980,28 +1078,48 @@ main{min-width:0;padding-top:8px}
       (done&&o.s?'<div class="acts"><button type="button" data-act="copy">Copy line</button>'+(TTS?'<button type="button" data-act="speak">Read aloud</button>':'')+'</div>':'');
     d._say=o.s; scrollLog();
   }
-  /* offline fallback: best FAQ matches */
-  var STOP='the a an and or but if is are was i my me you your it to of in on for with what how do does can will be this that at so just not why when'.split(' ');
-  function words(s){ return s.toLowerCase().replace(/[^a-z0-9$. ]/g,' ').split(/\s+/).filter(function(w){ return w.length>1&&STOP.indexOf(w)<0; }); }
+  /* offline fallback: search the whole guide */
+  var STOP='the a an and or but if is are was i im my me you your it its to of in on for with what how do does can will be this that at so just not why when we our us get got have has there they them would could should about any like'.split(' ');
+  var SYN={dies:'flat',die:'flat',dead:'flat',empty:'flat',expensive:'spike',spiking:'spike',jump:'spike',dear:'spike',cost:'fee',costs:'fee',charge:'fee',pension:'retire',pensioner:'retire',retired:'retire',leave:'exit',cancel:'exit',quit:'exit',lock:'exit',contract:'exit',export:'feed',exports:'feed',sell:'feed',negative:'negative',free:'negative',ev:'car',limit:'cap',protect:'cap',protection:'cap',insurance:'cap'};
+  function key(w){ w=SYN[w]||w; return w.length>5?w.slice(0,5):w; }
+  function words(s){ return s.toLowerCase().replace(/[^a-z0-9$. ]/g,' ').split(/\s+/).filter(function(w){ return w.length>1&&STOP.indexOf(w)<0; }).map(key); }
+  function corpus(){
+    var C=FAQ.map(function(f){ return {t:f.q,b:f.s+' '+(f.n||''),s:f.s,n:f.n,f:f.f,src:'Customer FAQ, '+f.g}; });
+    document.querySelectorAll('#p-call .say, #p-start .say').forEach(function(el){
+      var st=el.closest('.step'), h=st?st.querySelector('h1'):null, s=clean(el.textContent).replace(/^Say\s*/,'');
+      if(s.length>20) C.push({t:h?clean(h.textContent):'WholeSave basics',b:s,s:s,src:st?'Call guide, '+clean(h.textContent):'WholeSave basics'});
+    });
+    document.querySelectorAll('#p-know .card').forEach(function(el){
+      var h=el.querySelector('h3'), p=clean(el.textContent.replace(h?h.textContent:'',''));
+      C.push({t:h?clean(h.textContent):'',b:p,s:'',n:p,src:'Cheat sheet'});
+    });
+    return C;
+  }
   function local(q){
-    var qw=words(q);
-    var sc=FAQ.map(function(f,i){ var a=words(f[0]), b=words(f[1]), s=0; qw.forEach(function(w){ if(a.indexOf(w)>=0) s+=2; else if(b.indexOf(w)>=0) s+=1; }); return [s,i]; })
-      .filter(function(x){ return x[0]>0; }).sort(function(x,y){ return y[0]-x[0]; }).slice(0,2);
-    return sc.map(function(x){ return FAQ[x[1]]; });
+    var qw=words(q); if(!qw.length) return [];
+    return corpus().map(function(c){ var a=words(c.t), b=words(c.b), s=0, hit=0; qw.forEach(function(w){ if(a.indexOf(w)>=0) s+=2; else if(b.indexOf(w)>=0) s+=1; }); a.forEach(function(w){ if(qw.indexOf(w)>=0) hit++; }); c.score=s+(a.length?hit/a.length:0); return c; })
+      .filter(function(c){ return c.score>=2; }).sort(function(x,y){ return y.score-x.score; }).slice(0,2);
+  }
+  function holdMsg(d,why){
+    d.innerHTML='<p>'+why+'</p><p class="say">'+esc(HOLD)+'</p><small>Then check the knowledge base or with your team leader.</small><div class="acts"><button type="button" data-act="copy">Copy line</button></div>';
+    d._say=HOLD; scrollLog();
   }
   function offline(d,q){
     var hits=local(q);
-    if(!hits.length){ d.innerHTML='<p>No close match in the Cap FAQ. Try one or two key words, like "flat", "change" or "fee". If you\'re still stuck, check with your team leader.</p>'; return; }
-    d.innerHTML='<p>Closest answers from the Cap FAQ:</p>'+hits.map(function(f){ return '<p style="margin-top:8px"><b>"'+esc(f[0])+'"</b></p><p class="say">'+esc(f[1])+'</p>'; }).join('')+
-      '<div class="acts"><button type="button" data-act="copy">Copy line</button></div>';
-    d._say=hits[0][1]; scrollLog();
+    if(!hits.length){ holdMsg(d,'Nothing in this guide matches that. Put them on hold while you check:'); return; }
+    var t=hits[0];
+    d.innerHTML='<p><b>Closest match:</b> "'+esc(t.t)+'"</p>'+(t.s?'<p class="say">'+esc(t.s)+'</p>':'')+(t.n?'<p class="fnote">'+esc(t.n)+'</p>':'')+
+      (t.f?'<p class="fnote chkn">Not confirmed for GloBird yet. Check before you say this.</p>':'')+'<small>From: '+esc(t.src)+'</small>'+
+      (hits[1]?'<small>Also see: "'+esc(hits[1].t)+'"</small>':'')+(t.s?'<div class="acts"><button type="button" data-act="copy">Copy line</button></div>':'');
+    d._say=t.s; scrollLog();
   }
   function prompt(q){
     var conv=HIST.slice(-6).map(function(h){ return (h.r==='me'?'Agent: ':'Helper: ')+h.t; }).join('\n');
     return 'You help a GloBird sales agent who is on a live phone call selling the WholeSave electricity plan. The agent types what the customer said or asked. Reply fast and short, using ONLY the guide and key facts below.\n'+
       'Rules:\n- Never invent prices, rates, fees, savings or promises. If a number depends on the customer, say it is on their quote from the sales portal.\n'+
       '- Be honest about risk: WholeSave bills can be lower or higher than a fixed plan. Keep the wording that prices can go "above $20" a kWh.\n'+
-      '- If the guide does not cover it, say so in ANSWER, suggest the agent checks with their team leader, and make SAY an honest holding line.\n'+
+      '- If the guide does not cover it, say so in ANSWER, tell the agent to put the customer on hold and check the knowledge base or their team leader, and make SAY exactly: '+HOLD+'\n'+
+      '- If the FAQ entry is marked NOT CONFIRMED FOR GLOBIRD, start ANSWER with "Check first:" and keep SAY cautious.\n'+
       '- If the customer does not suit WholeSave, say which plan the guide says to offer instead.\n'+
       '- Plain Australian English. SAY is spoken by the agent to the customer: friendly, no jargon, under 60 words.\n'+
       'Reply in exactly this format and nothing else:\nANSWER: one or two sentences telling the agent what is true or what to do\nSAY: the line the agent can read to the customer\nFROM: the guide section it came from\n\n'+
@@ -1018,10 +1136,10 @@ main{min-width:0;padding-top:8px}
         .then(function(r){ var o=split(r.text); paint(d,o,true); HIST.push({r:'me',t:q},{r:'bot',t:(o.a+' Say: '+o.s)}); setState('Ready','on'); })
         .catch(function(e){
           var c=e&&e.code;
-          if(c==='not_granted'){ aiOff=true; setState('AI off, using the FAQ',''); offline(d,q); $('chatNote').textContent='AI helper was not allowed, so answers come from the Cap FAQ.'; return; }
+          if(c==='not_granted'){ aiOff=true; setState('AI off, searching the guide',''); offline(d,q); $('chatNote').textContent='AI helper was not allowed, so answers come from searching this guide.'; return; }
           d.classList.add('err');
-          d.innerHTML='<p>'+(c==='rate_limited'?'Too many questions at once. Wait a few seconds and ask again.':c==='aborted'?'Stopped.':'The helper couldn\'t answer just now. Here\'s the closest FAQ:')+'</p>';
-          if(c!=='rate_limited'&&c!=='aborted'){ var h=local(q)[0]; if(h){ d.innerHTML+='<p class="say">'+esc(h[1])+'</p>'; d._say=h[1]; } }
+          d.innerHTML='<p>'+(c==='rate_limited'?'Too many questions at once. Wait a few seconds and ask again.':c==='aborted'?'Stopped.':'The helper couldn\'t answer just now. Here\'s the closest match in the guide:')+'</p>';
+          if(c!=='rate_limited'&&c!=='aborted'){ var h=local(q)[0]; if(h&&h.s){ d.innerHTML+='<p class="say">'+esc(h.s)+'</p>'; d._say=h.s; } }
           setState('Ready','on');
         });
     }).then(function(){ busy=false; $('send').disabled=false; ctl=null; });
@@ -1041,7 +1159,7 @@ main{min-width:0;padding-top:8px}
   $('chatFab').addEventListener('click',function(){ $('chat').classList.add('open'); $('chatQ').focus(); });
   $('chatX').addEventListener('click',function(){ $('chat').classList.remove('open'); $('chatFab').focus(); });
   SAMPLE.then(function(s){
-    if(s){ setState('Ready','on'); } else { setState('Offline: answers from the Cap FAQ',''); $('chatNote').textContent='The AI helper runs in the claude.ai version of this guide. Here it searches the Cap FAQ.'; }
+    if(s){ setState('Ready','on'); } else { setState('Offline: searching this guide',''); $('chatNote').textContent='The AI helper runs in the claude.ai version of this guide. Here it searches the guide instead.'; }
   });
   if(CL){
     CL.use('tts').then(function(t){ TTS=t; }).catch(function(){});
