@@ -150,12 +150,17 @@ footer{color:var(--muted);font-size:.84rem}
 @media(max-width:980px){.dayctl{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.grid2,.dayctl,.cards{grid-template-columns:1fr}.fig{height:380px}.top nav{width:100%}}
 @media(prefers-reduced-motion:reduce){.bar i,.capmark{transition:none}}
+.jq{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--capsoft);color:var(--cap);font-size:.72rem;font-weight:700;text-decoration:none;vertical-align:1px;line-height:1}
+.jq:hover{background:var(--cap);color:#fff}
+.jxh{font-size:clamp(1.4rem,3vw,1.9rem);margin:30px 0 6px}
+#jxQ{margin-bottom:6px}
+details.gl p.say{color:var(--ink)}
 </style>
 </head>
 <body>
 
 <header class="top"><div class="in"><b>WholeSave playground</b>
-<nav><a href="#block">One 5 minutes</a><a href="#day">A whole day</a><a href="#bill">The bill</a><a href="#cover">Daily costs</a><a href="#meter">Meter data</a><a href="#basics">Basics</a></nav></div></header>
+<nav><a href="#block">One 5 minutes</a><a href="#day">A whole day</a><a href="#bill">The bill</a><a href="#cover">Daily costs</a><a href="#meter">Meter data</a><a href="#basics">Basics</a><a href="#jargon">Jargon</a></nav></div></header>
 
 <section class="band hero"><div class="in">
 <h1>Play with WholeSave until the cap makes sense</h1>
@@ -222,6 +227,9 @@ footer{color:var(--muted);font-size:.84rem}
 <input type="range" id="chg" min="-0.5" max="0.3" step="0.01">
 <label for="dis">Discharge when price is at or above <span class="val" id="vDis"></span></label>
 <input type="range" id="dis" min="0.1" max="5" step="0.05">
+<label for="keep">…but stop selling at battery level <span class="val" id="vKeep"></span></label>
+<input type="range" id="keep" min="10" max="100" step="5">
+<p class="hint">Like the target battery % in the app rule. Selling stops here, so the rest is kept for the home. 100% means never sell from the battery.</p>
 </div>
 </div>
 </div>
@@ -241,6 +249,7 @@ footer{color:var(--muted);font-size:.84rem}
 <span class="lbl" style="margin-top:0">Load a sample set of rates</span>
 <div class="chips" id="rPre" style="margin-bottom:12px"></div>
 <div class="rates" id="rates"></div>
+<p class="hint">DLF and MLF are loss factors. They're set every year for the customer's address, and every retailer uses the same ones. <a href="#j-dlf">How to explain them</a></p>
 <label for="days">Days on the bill <span class="val" id="vDays"></span></label>
 <input type="range" id="days" min="1" max="92" step="1">
 <label for="spk">Days like the day above (with its spikes) <span class="val" id="vSpk"></span></label>
@@ -252,6 +261,7 @@ footer{color:var(--muted);font-size:.84rem}
 <div class="rcpt">
 <p class="hint" style="margin-top:0">Built from the day above, laid out like a real WholeSave bill:</p>
 <table class="bill" id="billT"></table>
+<p class="hint">Bill words explained: <a href="#j-wavg">weighted average</a>, <a href="#j-dlf">DLF</a>, <a href="#j-mlf">MLF</a>, <a href="#j-wexp">wholesale export</a>, <a href="#j-tou">peak, off-peak and solar soak</a>, <a href="#j-capchg">cap charge</a>.</p>
 </div>
 </div>
 </div></section>
@@ -321,17 +331,19 @@ footer{color:var(--muted);font-size:.84rem}
 <div class="card"><h3>Price-driven control</h3><p>With a bound battery, the app can follow rules: charge when the price is at or below a number, discharge when it's at or above one, up to a target battery %. Customers can add several rules. Try it in the day above.</p></div>
 <div class="card"><h3>The battery comes first</h3><p>The battery is the main protection. The cap covers what it can't: when it runs flat, or the home pulls more than it can supply.</p><p class="hint">Change cap demand before any cap period, usually once a quarter, through a Change Price Plan activity.</p></div>
 </div>
-<details class="gl"><summary>Glossary</summary>
-<p><b>Spot price</b>: today's market price for power delivered now. <b>Wholesale price</b>: AEMO's 5-minute market rate. <b>Wholesale usage</b>: what the customer pays for grid power at those prices, after any cap. <b>Wholesale price cap</b>: the most they pay per kWh on covered usage ($1). <b>Wholesale cap demand</b>: the kW they choose to cover. <b>Wholesale cap fee</b>: the price per kW per day. <b>Wholesale cap charge</b>: cap demand × cap fee × days on the bill. <b>Loss factors</b>: an adjustment for power lost travelling through the network, left out of this playground.</p></details>
+<h3 class="jxh" id="jargon">Jargon buster</h3>
+<p class="hint" style="margin-bottom:8px">Words agents and customers trip on: what each one means, and a line to explain it to a customer. Tap a <span class="jq" aria-hidden="true">?</span> anywhere on this page to jump here.</p>
+<input type="search" class="num" id="jxQ" placeholder="Search a word, like DLF, cap or feed-in" aria-label="Search the jargon buster">
+<div id="jxList"></div>
 <div class="flag">Sample C is a real WholeSave bill for a Victorian customer (13 days, August 2026) with personal details removed. Solar soak usage applies to VIC customers only. Sample C uses that customer's VIC rate card: peak 4pm to 9pm, solar soak 11am to 4pm, off-peak 9pm to 11am; feed-in 3c 4pm to 9pm, 0c 10am to 2pm, 0.1c other times. NSW quotes use different times.</div>
 </div></section>
 
-<footer class="band"><div class="in">Training playground for GloBird sales agents. Prices are invented to teach and exclude loss factors. Sample rates from one NSW (2311) rate card and one portal quote; real rates differ by area and network.</div></footer>
+<footer class="band"><div class="in">Training playground for GloBird sales agents. Prices are invented to teach. Sample rates from one NSW (2311) rate card and one portal quote; real rates differ by area and network.</div></footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const S={price:2,use:0.5,cap:3.6,scen:'spike',dcap:0.1,solar:6.6,batK:13.5,batP:5,ctrl:false,chg:0,dis:1,shift:false,days:91,net:true,
+const S={price:2,use:0.5,cap:3.6,scen:'spike',dcap:0.1,solar:6.6,batK:13.5,batP:5,ctrl:false,chg:0,dis:1,keep:50,shift:false,days:91,net:true,
  rates:{daily:0.583,memb:0.72127,fee:0.231,peak:0.3135,off:0.0759,soak:0.0275,fitP:0.03,fitO:0.001,dlf:1.0699,mlf:0.9978},win:{peak:[16,21],soak:[11,16],fz:[10,14]},sel:222,spk:2,
  apps:{fridge:1,lights:1,kettle:1,split:1,oven:1,cook:1,dish:1},kapp:'kettle',kmin:5};
 const m$=v=>(v<0?'-':'')+'$'+Math.abs(v).toFixed(2);
@@ -433,7 +445,7 @@ function sim(calm){
   let net=load-sol,bc=0,bd=0;
   if(net<0){bc=Math.min(-net,S.batP,Math.max(0,(cap-soc)*12));net+=bc;}
   else{const can=!S.ctrl||p>=S.dis;if(can){bd=Math.min(net,S.batP,Math.max(0,(soc-minS)*12));net-=bd;}}
-  if(S.ctrl&&p>=S.dis&&bc===0&&bd<S.batP){const extra=Math.min(S.batP-bd,Math.max(0,(soc-bd/12-minS)*12));bd+=extra;net-=extra;}
+  if(S.ctrl&&p>=S.dis&&bc===0&&bd<S.batP){const extra=Math.min(S.batP-bd,Math.max(0,(soc-bd/12-Math.max(minS,cap*S.keep/100))*12));bd+=extra;net-=extra;}
   if(S.ctrl&&p<=S.chg&&soc<tgt){const g=Math.min(S.batP-bc,Math.max(0,(tgt-soc)*12-bc));if(g>0){bc+=g;net+=g;}}
   soc+=(bc-bd)/12;soc=Math.max(0,Math.min(cap,soc));
   const gk=Math.max(0,net),ek=Math.max(0,-net),g=gk/12,e=ek/12;
@@ -492,7 +504,7 @@ function insp(){const r=D.R[S.sel],ck=S.dcap/12;
 function day(){
  D=sim();D0=sim(true);const T=D.T;
  $('dCap').value=S.dcap;$('vdCap').textContent=kw(S.dcap);$('hdCap').textContent='= '+kwh(S.dcap/12)+' per 5 min · fee about '+m$(S.dcap*S.rates.fee)+' a day';
- ['solar','batK','batP','chg','dis'].forEach(k=>$(k).value=S[k]);
+ ['solar','batK','batP','chg','dis','keep'].forEach(k=>$(k).value=S[k]);$('vKeep').textContent=S.keep+'%';
  $('vSolar').textContent=kw(S.solar);$('vBatK').textContent=S.batK+' kWh';$('vBatP').textContent=kw(S.batP);$('vChg').textContent=m$(S.chg);$('vDis').textContent=m$(S.dis);
  $('ctrl').checked=S.ctrl;$('ctrlBox').hidden=!S.ctrl;$('shift').checked=S.shift;
  document.querySelectorAll('#scChips .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sc===S.scen)));
@@ -510,13 +522,14 @@ function day(){
  bill();}
 $('scChips').onclick=e=>{const b=e.target.closest('[data-sc]');if(b){S.scen=b.dataset.sc;day();}};
 $('apps').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=APPS.find(x=>x.id===b.dataset.a),c=S.apps[a.id]||0;S.apps[a.id]=a.multi?(c>=4?0:c+1):(c?0:1);day();};
-['dCap','solar','batK','batP','chg','dis'].forEach(k=>$(k).oninput=e=>{S[k==='dCap'?'dcap':k]=+e.target.value;day();});
+['dCap','solar','batK','batP','chg','dis','keep'].forEach(k=>$(k).oninput=e=>{S[k==='dCap'?'dcap':k]=+e.target.value;day();});
 $('ctrl').onchange=e=>{S.ctrl=e.target.checked;day();};
 $('shift').onchange=e=>{S.shift=e.target.checked;day();};
 
 /* ---------- bill ---------- */
 const RL=[['daily','Daily charge','$/day'],['memb','Membership fee','$/day'],['fee','Wholesale cap fee','$/kW/day'],['peak','Peak usage','$/kWh'],['off','Off-peak usage','$/kWh'],['soak','Solar soak usage (VIC only)','$/kWh'],['fitP','Feed-in, peak','$/kWh'],['fitO','Feed-in, other times','$/kWh'],['dlf','DLF (loss factor)','×'],['mlf','MLF (loss factor)','×']];
-$('rates').innerHTML=RL.map(r=>`<div><label for="r_${r[0]}">${r[1]} <span class="hint" style="display:inline">${r[2]}</span></label><input class="num" type="number" step="0.0001" min="0" id="r_${r[0]}" value="${S.rates[r[0]]}"></div>`).join('');
+const RJ={daily:'daily',memb:'memb',fee:'capfee',peak:'tou',off:'tou',soak:'tou',fitP:'fit',fitO:'fit',dlf:'dlf',mlf:'mlf'};
+$('rates').innerHTML=RL.map(r=>`<div><label for="r_${r[0]}">${r[1]} <span class="hint" style="display:inline">${r[2]}</span> <a class="jq" href="#j-${RJ[r[0]]}" aria-label="What is ${r[1]}?">?</a></label><input class="num" type="number" step="0.0001" min="0" id="r_${r[0]}" value="${S.rates[r[0]]}"></div>`).join('');
 const RP=[['Sample C (VIC rate card)',{daily:0.583,memb:0.72127,fee:0.231,peak:0.3135,off:0.0759,soak:0.0275,fitP:0.03,fitO:0.001,dlf:1.0699,mlf:0.9978},{peak:[16,21],soak:[11,16],fz:[10,14]}],['Sample B (portal quote)',{daily:1.254,memb:0.72127,fee:0.231,peak:0.1892,off:0.0517,soak:0,fitP:0,fitO:0,dlf:1,mlf:1},{peak:[16,23],soak:null}],['Sample A (NSW 2311 rate card)',{daily:0.715,memb:0.72127,fee:0.374,peak:0.2464,off:0.154,soak:0,fitP:0,fitO:0,dlf:1,mlf:1},{peak:[16,23],soak:null}]];
 const hr=h=>((h+11)%12+1)+(h<12||h===24?'am':'pm');
 function winTxt(){const w=S.win;$('winHint').textContent='Peak '+hr(w.peak[0])+' to '+hr(w.peak[1])+(w.soak?', solar soak (VIC only) '+hr(w.soak[0])+' to '+hr(w.soak[1]):'')+', off-peak the rest of the day. These usage charges are billed on top of the wholesale price, as on a real WholeSave bill.';}
@@ -679,7 +692,43 @@ $('csvDemo').onclick=()=>{/* made-up home: 13.5 kWh battery that runs flat on a 
   lines.push(key+','+v.join(',')+',A');}
  meterLoad(lines.join('\n'),'Made-up sample (not a real customer)');};
 
-block();day();kconv();
+/* ---------- jargon buster ---------- */
+const JX=[
+ ['wholesale','Wholesale price (spot price)','The market price for power right now. AEMO, the market operator, sets a new one for each state every five minutes. Range about -$1 to $23.20 a kWh.','It\'s the price power is trading at in the market right now. It changes every five minutes, and on WholeSave that\'s the price you pay for grid power.'],
+ ['aemo','AEMO and the NEM','AEMO is the Australian Energy Market Operator. It runs the National Electricity Market (NEM), the market that connects QLD, NSW, ACT, VIC, SA and TAS. Not WA or the NT.','AEMO is the independent operator that runs the electricity market. It sets the wholesale price, not GloBird.'],
+ ['interval','5-minute interval','The market settles every five minutes, so there are 288 prices a day. The smart meter records usage in the same blocks, and each block is charged at its own price.','Your meter measures your usage in five-minute blocks, and each block is charged at the price for those five minutes.'],
+ ['kw','kW and kWh','kW is power: how hard something is pulling right now. kWh is energy: how much was used over time. 2 kW for 30 minutes = 1 kWh.','Think of kW as the speed and kWh as the distance. A 2 kW heater running for an hour uses 2 kWh.'],
+ ['wusage','Wholesale usage','The bill line for grid power charged at wholesale prices, after the cap. It shows grid kWh × weighted average price × DLF × MLF.','That\'s the cost of the power you took from the grid, at the market prices when you used it.'],
+ ['wavg','Weighted average price','One price that sums up thousands of five-minute prices, weighted by how much was used in each. Using more when prices are low pulls it down.','The bill can\'t list every five-minute price, so it shows one average, weighted by when you actually used power. Use more at cheap times and your average drops.'],
+ ['dlf','DLF (distribution loss factor)','A small adjustment for power lost in the local poles and wires between the substation and the home. It\'s set for each network area and connection type, approved by the regulator (AER) and published each year, usually from 1 July. Every retailer applies the same DLF to the same address.','A little power is lost as heat in the wires on the way to your home. The DLF adds that back on. It\'s set each year for your area by the industry regulator, so every retailer uses exactly the same number for your address. Changing provider won\'t change it.'],
+ ['mlf','MLF (marginal loss factor)','An adjustment for power lost on the high-voltage transmission lines from power stations to the region. AEMO calculates and publishes it each year, usually from 1 July. It can be a bit above or below 1. Every retailer uses the same MLF for the same location.','This one covers losses on the big transmission lines from the power stations. The market operator sets it every year, and it\'s the same whoever your retailer is. It can even be slightly below 1, which lowers the cost a little.'],
+ ['loss','Why loss factors are on the bill','Wholesale price × DLF × MLF. With the sample bill: 1.0699 × 0.9978 = 1.0675, so the wholesale part is about 6.75% above the raw market price. Fixed-rate plans have the same losses built into their rates. WholeSave just shows them.','Every plan pays for these losses. On a fixed plan they\'re hidden inside the rate. On WholeSave you see them on the bill because you pay the real market price.'],
+ ['wexp','Wholesale export','A credit for power sent to the grid, valued at wholesale prices for that time (weighted average, with loss factors). Whether and how it\'s paid depends on the state and the quote. In VIC and NSW a negative total is adjusted up to $0.','When you send power to the grid, you get a credit based on the market price at that time. Your quote shows exactly how exports are paid.'],
+ ['fit','Feed-in tariff (FiT)','A set rate per kWh exported, often by time band. The VIC sample pays 3c from 4pm to 9pm, 0c from 10am to 2pm and 0.1c at other times.','That\'s a set rate for the solar you send to the grid. It depends on the time of day, and it\'s on your quote.'],
+ ['cap','Price cap ($1/kWh)','The most covered grid usage costs in a spike: 100c ex GST, 110c inc GST. The bill may call it the Wholesale Ceiling. It only applies when the price is above $1.','When prices go above $1 a kWh, the cap means your covered usage costs no more than $1 a kWh.'],
+ ['capd','Cap demand (kW)','How much grid usage the cap covers, in kW. Each five minutes it covers kW ÷ 12 kWh. Default 0.1 kW on every quote.','It\'s how much power the cap protects. A 1.2 kW cap covers a home pulling up to 1.2 kW from the grid during a spike.'],
+ ['capfee','Cap fee','The daily price for each kW of cap demand, on the quote. Charged every day, spike or not.','It\'s a small daily fee for each kW of cap, like an insurance premium.'],
+ ['capchg','Cap charge','The bill line for the cap: cap demand × cap fee × days on the bill. Example: 1.2 kW × $0.55 × 28 days = $18.48.','That\'s your cap fee added up for the bill: your cap in kW, times the daily rate, times the days.'],
+ ['capper','Cap period','A calendar quarter. The cap is set for the whole quarter and can be changed before the next one starts, through a Change Price Plan activity. If nothing changes, it rolls over.','Your cap is set a quarter at a time. You can change it before the next quarter starts.'],
+ ['daily','Daily charge (supply charge)','A fixed charge for each day connected, mainly network costs: poles, wires and the meter. Set by area and network.','It\'s a fixed daily charge to keep you connected, whether you use power or not. It\'s mostly network costs, so it depends on your address.'],
+ ['memb','Membership fee','$22 a month for access to wholesale prices, charged as $0.7213 a day ($264 a year).','It\'s $22 a month to access wholesale prices, shown on your bill as about 72c a day.'],
+ ['tou','Peak, off-peak and solar soak','Network and other usage charges per kWh, billed on top of the wholesale price, by time of day. VIC sample: peak 4pm to 9pm, off-peak 9pm to 11am, solar soak 11am to 4pm. NSW: peak 4pm to 11pm, off-peak the rest. Solar soak is VIC only.','On top of the wholesale price, each kWh from the grid has a usage charge that depends on the time of day. It\'s cheapest in the middle of the day.'],
+ ['dnsp','Network (distributor)','The company that owns the poles and wires in the area, like Ausgrid, Endeavour, Essential, CitiPower, Powercor, AusNet, Jemena or United Energy. It sets the network part of the rates, which is why rates differ by address.','Your network is the company that owns the poles and wires in your street. Its charges are passed through by every retailer, so they depend on where you live.'],
+ ['gst','Inc GST and ex GST','Prices to customers are usually shown including 10% GST. The cap is 100c ex GST, which is 110c inc GST.','Prices on your quote include GST unless it says otherwise.'],
+ ['spike','Price spike and market price cap','A spike is when the price jumps high, usually on hot or cold evenings. The market price cap is the most the price can reach: $23.20 a kWh from 1 July 2026. Agents must say prices can go above $20.','A spike is when prices jump for a short time, usually on very hot or cold evenings. Prices can go above $20 a kWh, which is why the battery and cap matter.'],
+ ['neg','Negative prices','When there\'s more power than demand, often sunny middle of the day, the price drops below zero. Grid usage earns a credit. Wholesale exports at that time can cost money.','Sometimes there\'s so much solar that the price goes below zero, and you\'re paid to use power. It\'s a great time to charge the battery or run appliances.'],
+ ['pdc','Price-driven control','A GloBird app feature for a linked battery: charge when the price is at or below a set number, discharge when at or above one, up to a target battery %.','You set price rules in the GloBird app, and your battery follows them automatically.'],
+ ['inv','Battery output vs storage','Output (kW) is how much the battery can supply at once, the lower of the inverter rating and the battery\'s max discharge. Storage (kWh) is how long it lasts.','Output is how much the battery can power at once. Storage is how long it can keep going.'],
+ ['nmi','NMI','National Metering Identifier, the unique number for the connection point, shown on the bill. Keep it private.','It\'s the ID number for your electricity connection, printed on your bill.'],
+ ['nem12','Interval data (NEM12)','The meter\'s usage readings in 5, 15 or 30-minute blocks. Customers can download it from their retailer, and the Meter data section of this playground reads it to suggest a cap.','It\'s your detailed usage history from your meter. Your current retailer can send it, and it helps us pick the right cap.'],
+ ['smart','Smart meter','A meter that records usage in short intervals and is read remotely. WholeSave needs one that reads every 30 minutes or less.','A smart meter records your usage every few minutes and sends it to us automatically.']
+];
+function jx(){const t=($('jxQ').value||'').toLowerCase();
+ $('jxList').innerHTML=JX.filter(j=>!t||(j[1]+' '+j[2]+' '+j[3]).toLowerCase().includes(t)).map(j=>`<details class="gl" id="j-${j[0]}"${t?' open':''}><summary>${j[1]}</summary><p>${j[2]}</p><p class="say">${j[3]}</p></details>`).join('')||'<p class="hint">No match. Try a simpler word.</p>';}
+$('jxQ').oninput=jx;
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#j-"]');if(!a)return;e.preventDefault();$('jxQ').value='';jx();const d=document.getElementById(a.getAttribute('href').slice(1));if(d){d.open=true;d.scrollIntoView({block:'center'});d.querySelector('summary').focus();}});
+
+block();day();kconv();jx();
 }
 </script>
 </body>
