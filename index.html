@@ -349,6 +349,11 @@ main{min-width:0;padding-top:8px}
 .fnote{font-size:.9rem;color:var(--muted);margin:6px 0 12px;padding-left:18px}
 .fnote.chkn{color:var(--cap);font-weight:600}
 .msg .fnote{padding-left:0;margin:6px 0 0}
+.caprange{margin-top:16px}
+.caprange label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.caprange label small{font-weight:400;color:var(--lab-muted)}
+.caprange input{width:100%;height:32px;accent-color:var(--lab-credit);margin:4px 0 0}
+.caprange .tip{margin:2px 0 0}
 </style>
 </head>
 <body>
@@ -520,6 +525,7 @@ main{min-width:0;padding-top:8px}
 
         <h3 style="margin-top:20px"><span class="lettr">C</span>Pick a cap</h3>
         <div class="capopts" id="capOpts" role="group" aria-label="Cap options"></div>
+        <div class="caprange"><label for="capR"><span>Cap demand <small>(slide to fine-tune)</small></span><b id="vCapR"></b></label><input type="range" id="capR" min="0.1" max="12" step="0.1"><p class="tip" id="hCapR"></p></div>
         <div class="feerow"><label for="feeIn">Cap fee from their quote, $ per kW per day (varies by state, so change it to match)</label><input type="number" id="feeIn" min="0" step="0.001" value="0.374"></div>
         <div class="result">
           <div><span>Chosen cap</span><div class="big" id="sugOut">0.1 kW</div></div>
@@ -732,10 +738,11 @@ main{min-width:0;padding-top:8px}
     if(s<=0.1) opts[0].v=0.1;
     var pick=opts.filter(function(o){ return o.k===C.pick; })[0]||opts[1];
     if(s<=0.1&&pick.k==='low') pick=opts[1];
-    sug=pick.v;
+    if(C.pick==='custom'){ sug=C.custom; pick=null; } else sug=pick.v;
     $('capOpts').innerHTML=opts.filter(function(o,i){ return !(s<=0.1&&i===0); }).map(function(o){
       return '<button type="button" class="copt" data-pick="'+o.k+'" aria-pressed="'+(o===pick)+'"><small>'+o.t+'</small><b>'+kw(o.v)+'</b><small>about '+money(o.v*FEE)+' a day</small></button>'; }).join('');
     $('sugOut').textContent=kw(sug);
+    $('capR').value=sug; $('vCapR').textContent=kw(sug); var k5=sug/12; $('hCapR').textContent='Covers '+k5.toFixed(k5<0.01?3:2)+' kWh in every five minutes ('+r1(sug)+' ÷ 12) · about '+money(sug*FEE)+' a day';
     var cover=sug>=grid-1e-9;
     $('sugSay').textContent=grid<=0.1&&sug<=0.1
       ?'Your battery should carry what you\'d have running, so the standard 0.1 kW cap is enough. That\'s only about '+money(0.1*FEE)+' a day.'
@@ -749,6 +756,7 @@ main{min-width:0;padding-top:8px}
   $('flatChk').addEventListener('change',renderCap);
   $('realChk').addEventListener('change',renderCap);
   $('capOpts').addEventListener('click',function(e){ var b=e.target.closest('[data-pick]'); if(!b) return; C.pick=b.dataset.pick; renderCap(); });
+  $('capR').addEventListener('input',function(e){ C.pick='custom'; C.custom=Math.round(+e.target.value*10)/10; renderCap(); });
   $('feeIn').addEventListener('input',function(e){ var v=parseFloat(e.target.value); if(!isNaN(v)&&v>=0){ FEE=v; renderCap(); } });
   $('openCalc').addEventListener('click',function(){ showTab(1); go(3); setTimeout(function(){ $('calc').scrollIntoView(); },20); });
   $('useSug').addEventListener('click',function(){ FINAL=sug; go(4); });
@@ -832,7 +840,7 @@ main{min-width:0;padding-top:8px}
     {g:'Costs and bills',q:'How much power do I need to sell to cover those costs?',s:'Divide your daily fixed cost by what you earn for each kWh you export. Using the $1.33 a day example: at a 3c feed-in it\'s about 44 kWh a day. If you sell in the evening when you earn around 30c, it\'s about 4.4 kWh. In a $1 price spike, it\'s just over 1 kWh. Power you take from the grid is extra.',n:'kWh to sell = fixed cost per day ÷ earnings per kWh exported. $1.327 ÷ $0.03 = 44.2 kWh. ÷ $0.30 = 4.4 kWh. ÷ $1.00 = 1.3 kWh. Whether exports also earn the wholesale price depends on the quote, so check it. Try other numbers in the Playground\'s Daily costs section.'},
     {g:'Costs and bills',q:'Why do I pay peak and off-peak charges as well as wholesale?',s:'The wholesale price only covers the energy itself. Peak and off-peak usage charges cover getting it to your home, through the network, plus market and environmental costs. Both are on your quote.'},
     {g:'Costs and bills',q:'Why is the wholesale rate on my bill an average?',s:'You\'re charged every five minutes, so the bill shows one weighted average price for all your grid usage. It\'s weighted by how much you used in each five minutes.'},
-    {g:'Costs and bills',q:'What are DLF and MLF on my bill?',s:'Loss factors. Some power is lost getting from the generator to your home, so the wholesale cost is adjusted by a distribution loss factor and a marginal loss factor. They\'re set by the market rules, usually each 1 July.'},
+    {g:'Costs and bills',q:'What are DLF and MLF on my bill?',s:'They\'re loss factors. A little power is lost as it travels from the power station to your home, and these add that back onto the wholesale price. They\'re set every year for your address by the market operator and the regulator, so every retailer uses exactly the same numbers. Changing provider won\'t change them. On a fixed plan the same losses are just hidden inside the rate.',n:'DLF = distribution loss factor (local poles and wires, approved by the AER). MLF = marginal loss factor (transmission lines, set by AEMO). Both usually update on 1 July. Sample: 1.0699 × 0.9978 = 1.0675, about 6.75% on top of the wholesale price.'},
     {g:'Costs and bills',q:'Why is my bill still high when prices are low?',s:'Wholesale is only part of the bill. The daily charge, network usage charges and membership fee stay the same whatever the wholesale price does.'},
     {g:'Costs and bills',q:'How often am I billed?',s:'Monthly, by email. Your bill uses your actual five-minute meter data.',f:1},
     {g:'Costs and bills',q:'Can I see my usage every five minutes?',s:'Yes. You can download a five-minute breakdown from MyAccount, and the GloBird app shows live and forecast prices.'},
