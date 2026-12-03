@@ -358,19 +358,10 @@ svg.day{width:100%;height:auto;display:block;margin-top:12px;background:var(--la
 
     <div class="step" data-step="0">
       <h1>1. Qualify first</h1>
-      <p class="sub">Most callers found WholeSave on Energy Made Easy. Check it suits them and that they're eligible before you sell anything. The customer decides if it suits them; the must-haves are not optional.</p>
+      <p class="sub">Most callers found WholeSave on Energy Made Easy. Check it suits them before you sell anything. The customer decides if it suits them.</p>
       <p class="say">Thanks for calling. Just so you know, the WholeSave prices on Energy Made Easy are an estimate based on past wholesale prices. On WholeSave the price changes every five minutes, so your bill depends on when you use power. Before I tell you more, can I ask a few quick questions? It suits some homes really well and others not at all.</p>
       <div id="qs"></div>
       <div class="verdict" id="verdict" aria-live="polite"></div>
-
-      <div class="elig">
-        <h3>Must-haves (every customer)</h3>
-        <p class="say">Thanks. I just need to check a few things so I know WholeSave is available to you.</p>
-        <div class="seg2" role="group" aria-label="Customer type"><button type="button" data-ct="res" aria-pressed="true">Residential</button><button type="button" data-ct="bus" aria-pressed="false">Business</button></div>
-        <div id="reqs"></div>
-        <p class="eres" id="eres" aria-live="polite"></p>
-        <p class="tip">Ask each one as written and record the customer's answer. Any "no" means they can't take WholeSave, so offer the right plan instead (see the redirect above).</p>
-      </div>
 
       <div class="pb">
         <h3>If they push back</h3>
@@ -587,41 +578,10 @@ svg.day{width:100%;height:auto;display:block;margin-top:12px;background:var(--la
     else if(A.pref===1||A.pref===2) v='<div class="vh no">Redirect: ZeroHero</div>'+ZH+STILL;
     else if(A.battery===1&&(A.load===2||A.shift===2)) v='<div class="vh no">Redirect: ZeroHero</div><p>Smaller battery plus big appliances or little flexibility is risky in a spike.</p>'+ZH+STILL;
     else if(!all) v='<div class="vh">Keep going</div><p>Ask the next question.</p>';
-    else if(A.battery===1||A.load>0||A.shift>0||noSol) v='<div class="vh care">Possible fit</div><p>They\'ll lean on the cap, so take care in step 4. Check the must-haves below.</p><p class="say">WholeSave could work for you. Let me check a few things, then explain how it works, and we\'ll set your cap to suit your home.</p>'+NEXT;
-    else v='<div class="vh go">Good fit</div><p>Check the must-haves below, then move on.</p><p class="say">WholeSave sounds like a good match for your home. Let me check a few quick things and take you through how it works.</p>'+NEXT;
+    else if(A.battery===1||A.load>0||A.shift>0||noSol) v='<div class="vh care">Possible fit</div><p>They\'ll lean on the cap, so take care in step 4.</p><p class="say">WholeSave could work for you. Let me explain how it works, and we\'ll set your cap to suit your home.</p>'+NEXT;
+    else v='<div class="vh go">Good fit</div><p class="say">WholeSave sounds like a good match for your home. Let me take you through how it works.</p>'+NEXT;
     $('verdict').innerHTML=v;
   }
-  /* must-haves */
-  var REQ={
-    common:[
-      ['Smart meter that records usage every 30 minutes or less','Remotely read. Check the meter on the account.'],
-      ['No extra meter behind the main meter with its own NMI','An additional metering installation registered with AEMO rules them out.'],
-      ['No payment plan, hardship help or payment difficulty in the last 12 months',''],
-      ['No life support equipment at the property',''],
-      ['Happy to get bills and notices by email','Digital communications are required.']],
-    res:[
-      ['Account holder is a person, not a business, company or trust',''],
-      ['A sophisticated investor, OR all of these: earns over $80,000 a year (not counting super), not retired or a pensioner, no concession card or Centrelink, DVA or other concession','']],
-    bus:[
-      ['Valid ABN',''],
-      ['Business network tariff: single rate or time of use',''],
-      ['Pays by direct debit','']]
-  };
-  var CT='res', E={};
-  function renderReq(){
-    var list=REQ[CT].concat(REQ.common);
-    document.querySelectorAll('[data-ct]').forEach(function(b){ b.setAttribute('aria-pressed',String(b.dataset.ct===CT)); });
-    $('reqs').innerHTML=list.map(function(r,i){ var k=CT+i, a=E[k];
-      return '<div class="req"><span>'+r[0]+(r[1]?'<small>'+r[1]+'</small>':'')+'</span><span class="yn"><button type="button" class="y" data-e="'+k+'" data-v="1" aria-pressed="'+(a===1)+'">Yes</button><button type="button" class="n" data-e="'+k+'" data-v="0" aria-pressed="'+(a===0)+'">No</button></span></div>'; }).join('');
-    var ans=list.map(function(r,i){ return E[CT+i]; }), no=ans.indexOf(0)>=0, done=ans.every(function(x){ return x!==undefined; });
-    var el=$('eres');
-    if(no){ el.className='eres bad'; el.innerHTML='Not eligible for WholeSave. Offer ZeroHero if they have a battery, otherwise FullHouse or GloHome.<span class="say" style="display:block;color:var(--ink);font-weight:500">Thanks for checking those with me. WholeSave has strict eligibility rules and it isn\'t available for this account, but I can set you up on a plan that suits you.</span>'; }
-    else if(done){ el.className='eres ok'; el.textContent='All must-haves met. Carry on to the key features.'; }
-    else { el.className='eres'; el.textContent=''; }
-  }
-  document.querySelectorAll('[data-ct]').forEach(function(b){ b.addEventListener('click',function(){ CT=b.dataset.ct; renderReq(); }); });
-  $('reqs').addEventListener('click',function(e){ var b=e.target.closest('[data-e]'); if(!b) return; var v=+b.dataset.v; E[b.dataset.e]=E[b.dataset.e]===v?undefined:v; renderReq(); });
-  renderReq();
   /* objections */
   var OBJ=[
     ['My current retailer offers more automation and reminders when prices change.','At GloBird we give you back the control you\'re after. You can set price alerts in the app, and once your battery is linked, price-driven control charges and discharges it automatically at prices you choose. You also get no lock-in contracts or exit fees.'],
@@ -753,7 +713,7 @@ svg.day{width:100%;height:auto;display:block;margin-top:12px;background:var(--la
   $('faqSearch').addEventListener('input',renderFaq);
 
   $('reset').addEventListener('click',function(){
-    A={}; E={}; CT='res'; renderReq(); C=freshC(); FINAL=0.1; $('flatChk').checked=false; $('realChk').checked=false; $('knownIn').value=''; $('knownMsg').textContent='';
+    A={}; C=freshC(); FINAL=0.1; $('flatChk').checked=false; $('realChk').checked=false; $('knownIn').value=''; $('knownMsg').textContent='';
     document.querySelectorAll('#checks input').forEach(function(c){ c.checked=false; }); $('doneMsg').textContent='';
     renderFit(); renderCap(); showTab(1); go(0);
   });
