@@ -398,6 +398,15 @@ main{min-width:0;padding-top:8px}
 .prmiss li{padding:12px 0;border-top:1px solid var(--rule)}
 .prmiss li b{display:block;margin-bottom:4px}
 .prbig{font-family:var(--display);font-size:clamp(2rem,6vw,2.8rem);font-weight:700;line-height:1;margin:6px 0 8px}
+.adj{display:inline-block;font-style:normal;background:var(--pink-soft);color:var(--spike);font-size:.68rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 7px;border-radius:99px;vertical-align:1px;margin-left:4px}
+.lab2 .adj,.dspecs .adj{background:var(--lab-cap);color:#2a1622}
+.dspecs label span .adj{margin-right:auto;flex:none;align-self:center;white-space:nowrap}
+.dspecs label>span{flex-wrap:wrap;align-items:baseline}
+.adjnote{grid-column:1/-1;margin:0;font-size:.9rem;color:var(--lab-muted)}
+.adjnote b{color:var(--lab-ink)}
+abbr.ac{text-decoration:underline dotted;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:3px;cursor:help}
+#acTip{position:fixed;z-index:100;background:#2a1622;color:#fdf6fa;border:1px solid #55324a;border-radius:12px;padding:10px 12px;font-size:.86rem;line-height:1.4;box-shadow:0 8px 24px rgba(42,22,34,.3);pointer-events:none;font-weight:400}
+#acTip b{display:block;font-size:.95rem;margin-bottom:2px;color:#fbae47}
 </style>
 </head>
 <body>
@@ -442,12 +451,13 @@ main{min-width:0;padding-top:8px}
         <div class="seg" role="group" aria-label="Home setup"><button type="button" data-home="bat" aria-pressed="true">Solar + battery</button><button type="button" data-home="nobat" aria-pressed="false">Solar, no battery</button></div>
       </div>
       <div class="dspecs" id="dSpecs">
-        <label><span>Solar system <b id="vdsSol"></b></span><input type="range" id="dsSol" min="0" max="20" step="0.5"><small>Panel size. On a good day it makes about 80% of this at midday.</small></label>
+        <p class="adjnote"><b>Set these to match the customer.</b> <i class="adj">Adjust</i> Use their installer paperwork or battery app. Home usage stays as a typical home's averages for each time of day.</p>
+        <label><span>Solar system <i class="adj">Adjust</i> <b id="vdsSol"></b></span><input type="range" id="dsSol" min="0" max="20" step="0.5"><small>Panel size. On a good day it makes about 80% of this at midday.</small></label>
         <div id="dsBatRow" class="dspecs2">
-        <label><span>Battery storage <b id="vdsKwh"></b></span><input type="range" id="dsKwh" min="5" max="50" step="0.5"><small>kWh: how <b>long</b> it lasts.</small></label>
-        <label><span>Battery output (inverter) <b id="vdsInv"></b></span><input type="range" id="dsInv" min="1" max="15" step="0.5"><small>kW: how <b>much</b> it can give at once.</small></label>
+        <label><span>Battery storage <i class="adj">Adjust</i> <b id="vdsKwh"></b></span><input type="range" id="dsKwh" min="5" max="50" step="0.5"><small>kWh: how <b>long</b> it lasts.</small></label>
+        <label><span>Battery output (inverter) <i class="adj">Adjust</i> <b id="vdsInv"></b></span><input type="range" id="dsInv" min="1" max="15" step="0.5"><small>kW: how <b>much</b> it can give at once.</small></label>
         </div>
-        <button type="button" class="dsreset" id="dsReset">Reset to 10 kW, 30 kWh, 8 kW</button>
+        <button type="button" class="dsreset" id="dsReset">Reset to 10 kW, 30 kWh, 10 kW</button>
         <p class="dsum" id="dSum"></p>
       </div>
       <div class="times" id="dTimes" role="group" aria-label="Time of day"></div>
@@ -926,7 +936,7 @@ main{min-width:0;padding-top:8px}
     {g:'Costs and bills',q:'What goes into the daily supply charge?',s:'It\'s a fixed charge for each day you\'re connected, whether you use power or not. It mainly covers the network that gets power to your home: the poles, wires and your meter. It\'s set by your area\'s network, which is why it changes by address. Your quote shows it.',n:'Sample rates: VIC 58.3c a day. NSW rate card 71.5c, NSW portal quote 125.4c.'},
     {g:'Costs and bills',q:'What network charges will I pay?',s:'Every kWh you take from the grid has a usage charge on top of the wholesale price. It depends on the time of day: peak, off-peak, and solar soak in Victoria. These cover the network and other costs. The times and rates depend on your network, and they\'re on your quote.',n:'VIC sample: peak 31.35c (4pm to 9pm), off-peak 7.59c (9pm to 11am), solar soak 2.75c (11am to 4pm). NSW portal sample: peak 18.92c (4pm to 11pm), off-peak 5.17c (11pm to 4pm).'},
     {g:'Costs and bills',q:'What does each kWh from the grid cost me?',s:'The wholesale price at that moment plus the network usage charge for that time of day. For example, in Victoria at 6pm with a 20c wholesale price, that\'s 20c plus the 31.35c peak charge, about 51c a kWh. At midday with a 2c price it\'s 2c plus 2.75c solar soak, under 5c.',n:'Wholesale is also adjusted by loss factors (DLF × MLF) on the bill.'},
-    {g:'Costs and bills',q:'Roughly how much will I pay each day before I use any power?',s:'There are three fixed charges: the daily charge, the membership fee and your cap fee. With the Victorian example rates and the 0.1 kW cap, that\'s about $1.33 a day, or around $40 a month. Your quote has your exact rates.',n:'Daily 0.583 + membership 0.7213 + cap 0.1 kW × 0.231 = $1.327 a day. × 30 days = $39.82. × 365 = $484.49. With a 1 kW cap: $1.54 a day. NSW portal sample: 1.254 + 0.7213 + 0.0231 = $2.00 a day.'},
+    {g:'Costs and bills',q:'Roughly how much will I pay each day before I use any power?',s:'There are three fixed charges: the daily charge, the membership fee and your cap fee. With the Victorian example rates and the 0.1 kW cap, that\'s about $1.33 a day, or around $37 on a 28-day bill. Your quote has your exact rates.',n:'Daily 0.583 + membership 0.7213 + cap 0.1 kW × 0.231 = $1.327 a day. × 28 days = $37.16. × 365 = $484.49. With a 1 kW cap: $1.54 a day. NSW portal sample: 1.254 + 0.7213 + 0.0231 = $2.00 a day.'},
     {g:'Costs and bills',q:'How much power do I need to sell to cover those costs?',s:'Divide your daily fixed cost by what you earn for each kWh you export. Using the $1.33 a day example: at a 3c feed-in it\'s about 44 kWh a day. If you sell in the evening when you earn around 30c, it\'s about 4.4 kWh. In a $1 price spike, it\'s just over 1 kWh. Power you take from the grid is extra.',n:'kWh to sell = fixed cost per day ÷ earnings per kWh exported. $1.327 ÷ $0.03 = 44.2 kWh. ÷ $0.30 = 4.4 kWh. ÷ $1.00 = 1.3 kWh. Whether exports also earn the wholesale price depends on the quote, so check it. Try other numbers in the Playground\'s Daily costs section.'},
     {g:'Costs and bills',q:'Why do I pay peak and off-peak charges as well as wholesale?',s:'The wholesale price only covers the energy itself. Peak and off-peak usage charges cover getting it to your home, through the network, plus market and environmental costs. Both are on your quote.'},
     {g:'Costs and bills',q:'Why is the wholesale rate on my bill an average?',s:'You\'re charged every five minutes, so the bill shows one weighted average price for all your grid usage. It\'s weighted by how much you used in each five minutes.'},
@@ -940,6 +950,7 @@ main{min-width:0;padding-top:8px}
     {g:'Costs and bills',q:'Can you give me an estimate of my yearly bill?',s:'I can\'t give you an exact figure, because it depends on future prices and when you use power. Your quote shows all the rates, and if you have usage data from your current retailer we can talk through what it means.'},
 
     /* --- Solar, exports and negative prices --- */
+    {g:'Selling and charging',q:'Can the grid run my home and charge my battery at the same time?',s:'Yes. When the price drops below zero, a charge rule in the GloBird app tells your battery to charge as fast as it can. Your solar goes into the battery, the grid tops it up to the battery\'s limit, and your home runs from the grid too. The meter just sees one total coming in, and while the price is negative you\'re paid for it.',n:'Example in WholeSave basics, 11am: 7.6 kW solar into the battery, grid adds 2.4 kW to reach the 10 kW inverter limit, plus 0.8 kW for the home = 3.2 kW in. At -8c wholesale + 2.75c VIC solar soak network charge, about -5c a kWh. The battery output (inverter) limits how fast it can charge.'},
     {g:'Selling and charging',q:'How can I sell power back to the grid?',s:'Any solar or battery power your home doesn\'t use goes out to the grid and earns a credit at the export rates on your quote. Rates are usually best in the evening peak, so many customers save battery power for 4pm to 9pm, or for when the price jumps. In the GloBird app you can set a rule to discharge when the price is at or above a number you choose.',n:'The real VIC bill shows a wholesale export credit as well as feed-in by time band. Check the quote for the customer\'s state.'},
     {g:'Selling and charging',q:'When is the best time to sell?',s:'When the wholesale price is high, usually evenings and especially in a spike. Set a discharge rule in the app, for example at or above 50c, and keep enough charge for your own evening.'},
     {g:'Selling and charging',q:'How can I charge my battery cheaply?',s:'Let solar charge it during the day. You can also add a rule in the GloBird app to charge from the grid when the price is at or below a number, for example 0c, so you charge when power is cheap or you\'re being paid to use it.'},
@@ -1006,10 +1017,10 @@ main{min-width:0;padding-top:8px}
   /* hour-by-hour model: home usage averages by time of day (kW), prices for a cold day with an evening spike */
   var HR={
     house:[0.5,0.5,0.5,0.5,0.5,0.5,1.0,1.5,1.2,0.8,0.8,0.8,1.0,1.0,1.0,1.0,1.5,3.5,7.0,3.0,2.0,1.8,1.5,0.8],
-    price:[0.12,0.12,0.12,0.12,0.12,0.12,0.14,0.15,0.12,0.04,-0.05,-0.08,-0.08,-0.06,0.02,0.05,0.25,1.2,18,0.9,0.35,0.3,0.25,0.18]
+    price:[0.12,0.12,0.12,0.12,0.12,0.12,0.14,0.15,0.12,0.04,0.01,-0.08,-0.08,-0.06,0.02,0.05,0.25,1.2,18,0.9,0.35,0.3,0.25,0.18]
   };
-  var SC=[{h:7,t:'7am',l:'Morning'},{h:12,t:'12pm',l:'Midday'},{h:15,t:'3pm',l:'Afternoon'},{h:18,t:'6pm',l:'Price spike',spike:true},{h:22,t:'10pm',l:'Night'}];
-  var DS0={sol:10,kwh:30,inv:8}, DS={sol:10,kwh:30,inv:8};
+  var SC=[{h:7,t:'7am',l:'Morning',on:'fridge, lights, kettle and toaster'},{h:11,t:'11am',l:'Paid to charge',neg:true,on:'fridge, washing machine and a laptop'},{h:15,t:'3pm',l:'Afternoon',on:'fridge, TV and computers'},{h:18,t:'6pm',l:'Price spike',spike:true,on:'oven, cooktop, two split systems, lights and TV'},{h:22,t:'10pm',l:'Night',on:'fridge, TV, lights and a split system'}];
+  var DS0={sol:10,kwh:30,inv:10}, DS={sol:10,kwh:30,inv:10};
   function sunF(h){ return h<=6||h>=18?0:Math.pow(Math.sin(Math.PI*(h-6)/12),1.3); }
   function hourFlows(h,soc,bat){
     var sol=DS.sol*0.8*sunF(h), house=HR.house[h], p=HR.price[h], cap=DS.kwh, inv=DS.inv;
@@ -1017,7 +1028,9 @@ main{min-width:0;padding-top:8px}
     if(bat){
       var room=cap-soc, avail=Math.max(0,soc-cap*0.1);
       o.sb=Math.min(sur,inv,room); o.hx=sur-o.sb;
-      if(p<=0){ o.gh=def; o.gb=Math.max(0,Math.min(inv-o.sb,room-o.sb)); }
+      if(p<=0){ /* charge rule: battery charges at full speed, solar first, the grid tops it up and runs the home */
+        o.sb=Math.min(sol,inv,room); var rem=sol-o.sb; o.sh=Math.min(rem,house); o.hx=rem-o.sh; o.gh=house-o.sh;
+        o.gb=o.hx>0?0:Math.max(0,Math.min(inv-o.sb,room-o.sb)); }
       else { o.bh=Math.min(def,inv,avail); o.gh=def-o.bh; }
     } else { o.hx=sur; o.gh=def; }
     return o;
@@ -1029,14 +1042,23 @@ main{min-width:0;padding-top:8px}
   }
   function dcur(){
     var sn=SC[D.i], o=daySim(D.bat)[sn.h], fl0={sh:r1(o.sh),sb:r1(o.sb),gb:r1(o.gb),bh:r1(o.bh),gh:r1(o.gh),hx:r1(o.hx)};
-    return {t:sn.t,l:sn.l,spike:sn.spike,price:o.price,sun:sunF(sn.h),solar:r1(o.sol),house:r1(o.house),pct:Math.round(o.soc/DS.kwh*100),b:fl0,n:fl0};
+    return {t:sn.t,l:sn.l,on:sn.on,spike:sn.spike,price:o.price,sun:sunF(sn.h),solar:r1(o.sol),house:r1(o.house),pct:Math.round(o.soc/DS.kwh*100),b:fl0,n:fl0};
   }
   function fl(s){ return D.bat?s.b:s.n; }
   function dmsg(s,f){
     var p=money2(s.price), a=[];
-    a.push(s.solar?'Solar is making '+s.solar+' kW and the home is using '+s.house+' kW.':'No sun, and the home is using '+s.house+' kW.');
+    a.push((s.solar?'Solar is making '+s.solar+' kW and the home is using '+s.house+' kW':'No sun, and the home is using '+s.house+' kW')+' ('+s.on+').');
     if(D.bat){
       if(f.sb) a.push('Spare solar charges the battery ('+f.sb+' kW).');
+      if(f.gh&&s.price<=0&&(f.gb||f.sb)){
+        var net=s.price+0.0275;
+        a=[(s.solar?'Solar is making '+s.solar+' kW and the home is using '+s.house+' kW':'The home is using '+s.house+' kW')+' ('+s.on+').',
+          'The price is '+p+', below zero, so the charge rule in the GloBird app tells the battery to charge as fast as it can.',
+          (f.sb?'All '+f.sb+' kW of solar goes into the battery. ':'')+(f.gb?'That\'s less than its '+DS.inv+' kW limit, so the grid tops it up with '+f.gb+' kW.':'That already fills its '+DS.inv+' kW limit, so the grid can\'t add more.'),
+          'With the solar busy filling the battery, the home\'s '+f.gh+' kW comes from the grid'+(f.gb?' as well':'')+'. The meter just sees '+r1(f.gb+f.gh)+' kW coming in.',
+          'With the Victorian sample rates that\'s '+p+' wholesale plus 2.75c solar soak network charge, about '+money2(net)+' a kWh, so the customer is paid to run the home and fill the battery.'];
+        return a.join(' ');
+      }
       if(f.gb) a.push('The price is '+p+', below zero, so a price rule in the GloBird app charges the battery from the grid too ('+f.gb+' kW), and the customer is paid to take it.');
       if(f.bh) a.push('The battery gives the home '+f.bh+' kW.');
       if(!f.sb&&!f.gb&&!f.bh&&s.pct>=99) a.push('The battery is full.');
@@ -1114,7 +1136,7 @@ main{min-width:0;padding-top:8px}
       var prot2=Math.min(D.cap,gIn), exp=Math.max(0,gIn-D.cap);
       var hr=0.5, cost=prot2*hr*1+exp*hr*s.price, nocap=gIn*hr*s.price;
       stats[3]=['From grid',gIn+' kW','var(--lab-spike)'];
-      msg=(D.bat?'Prices jump to $18 a kWh and the home wants '+s.house+' kW. '+(gIn<=0.05?'The battery covers all of it, so nothing comes from the grid. ':'The battery gives '+f.bh+' kW'+(f.bh>=DS.inv-0.05?', its output limit,':(s.pct<=11?', all it has left,':''))+' so '+gIn+' kW comes from the grid. '):'Prices jump to $18 a kWh and the whole home, '+s.house+' kW, runs from the grid. ')
+      msg=(D.bat?'Prices jump to $18 a kWh and the home wants '+s.house+' kW ('+s.on+'). '+(gIn<=0.05?'The battery covers all of it, so nothing comes from the grid. ':'The battery gives '+f.bh+' kW'+(f.bh>=DS.inv-0.05?', its output limit,':(s.pct<=11?', all it has left,':''))+' so '+gIn+' kW comes from the grid. '):'Prices jump to $18 a kWh and the whole home, '+s.house+' kW, runs from the grid. ')
         +(gIn<=0.05?'The cap isn\'t needed this time. It\'s there for when the battery runs low or the home pulls more than the battery can give.':(exp<=0?'The '+D.cap+' kW cap covers all of it at $1 a kWh. ':'The '+D.cap+' kW cap protects '+prot2+' kW at $1. The other '+r1(exp)+' kW pays $18. ')
         +'A half-hour spike costs about '+money2(cost)+(cost<nocap?' instead of '+money2(nocap)+' with no cap.':'.'));
       $('dCaps').innerHTML=DCAPS.map(function(c){ return '<button type="button" class="chip" data-dcap="'+c+'" aria-pressed="'+(c===D.cap)+'">'+c+' kW</button>'; }).join('');
@@ -1380,6 +1402,69 @@ main{min-width:0;padding-top:8px}
   prStart();
   renderFit(); renderCap(); renderFaq(); go(0);
   (function(){ var s=1; try{ var v=localStorage.getItem('wsTab2'); if(v!==null) s=+v; }catch(e){} showTab(s>=0&&s<5?s:1); })();
+})();
+</script>
+<script>
+/* acronym pop-ups: wraps known acronyms in page text, including text the page redraws */
+(function(){
+  var AC={
+    'kW':'Kilowatt. How much power is used at one moment, like speed. A kettle is about 2 kW.',
+    'kWh':'Kilowatt-hour. An amount of energy, like distance. 1 kW running for 1 hour = 1 kWh.',
+    'DLF':'Distribution loss factor. Adds back power lost on the local poles and wires. Set every year for the address, the same for every retailer.',
+    'MLF':'Marginal loss factor. Adds back power lost on the high-voltage transmission lines. Set by AEMO every year, the same for every retailer.',
+    'AEMO':'Australian Energy Market Operator. Runs the market and sets the wholesale price every five minutes.',
+    'AER':'Australian Energy Regulator. Approves network charges and enforces the energy rules.',
+    'NEM':'National Electricity Market. The wholesale market for QLD, NSW, ACT, VIC, SA and TAS.',
+    'NEM12':'The standard file format for smart meter data. It\'s the usage file a customer can download from their distributor or retailer.',
+    'NMI':'National Meter Identifier. The 10 or 11-character number for the customer\'s connection point, printed on their bill.',
+    'GST':'Goods and services tax: 10% added to most charges.',
+    'FiT':'Feed-in tariff. What the customer is paid for each kWh of solar they send to the grid.',
+    'CSV':'Comma-separated values. A simple spreadsheet file, like a meter data download.'
+  };
+  var RE=/\b(kWh|kW|DLF|MLF|AEMO|AER|NEM12|NEM|NMI|GST|FiT|CSV)\b/;
+  var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1,BUTTON:1,A:1,ABBR:1,TITLE:1,NOSCRIPT:1};
+  function skip(el){ for(;el&&el!==document.body;el=el.parentNode){ if(el.nodeType===1&&(SKIP[el.nodeName]||el.namespaceURI==='http://www.w3.org/2000/svg'||el.id==='acTip')) return true; } return false; }
+  function wrap(root){
+    if(!root||skip(root.nodeType===3?root.parentNode:root)) return;
+    var list=[];
+    if(root.nodeType===3){ list.push(root); }
+    else if(root.nodeType===1){
+      var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ return RE.test(n.nodeValue)&&!skip(n.parentNode)?1:3; }});
+      while(w.nextNode()) list.push(w.currentNode);
+    }
+    list.forEach(function(t){
+      if(!t.parentNode||!RE.test(t.nodeValue)) return;
+      var f=document.createDocumentFragment(), s=t.nodeValue, m;
+      while((m=RE.exec(s))){
+        if(m.index) f.appendChild(document.createTextNode(s.slice(0,m.index)));
+        var a=document.createElement('abbr'); a.className='ac'; a.textContent=m[1]; a.setAttribute('data-tip',AC[m[1]]); f.appendChild(a);
+        s=s.slice(m.index+m[1].length);
+      }
+      if(s) f.appendChild(document.createTextNode(s));
+      t.parentNode.replaceChild(f,t);
+    });
+  }
+  var tip=document.createElement('div'); tip.id='acTip'; tip.setAttribute('role','tooltip'); tip.hidden=true; document.body.appendChild(tip);
+  var cur=null;
+  function show(a){
+    cur=a; tip.innerHTML='<b></b><span></span>'; tip.firstChild.textContent=a.textContent; tip.lastChild.textContent=a.getAttribute('data-tip'); tip.hidden=false;
+    var r=a.getBoundingClientRect(), tw=Math.min(300,window.innerWidth-24); tip.style.width=tw+'px';
+    var x=Math.max(12,Math.min(r.left+r.width/2-tw/2,window.innerWidth-tw-12)), th=tip.offsetHeight, y=r.top-th-8;
+    if(y<8) y=r.bottom+8;
+    tip.style.left=x+'px'; tip.style.top=y+'px';
+  }
+  function hide(){ cur=null; tip.hidden=true; }
+  document.addEventListener('mouseover',function(e){ var a=e.target.closest&&e.target.closest('abbr.ac'); if(a) show(a); else if(cur&&!e.target.closest('#acTip')) hide(); });
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('abbr.ac'); if(a){ if(cur===a&&!tip.hidden) hide(); else show(a); } else if(!e.target.closest('#acTip')) hide(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') hide(); });
+  window.addEventListener('scroll',hide,true); window.addEventListener('resize',hide);
+  var mo=new MutationObserver(function(ms){
+    mo.disconnect();
+    ms.forEach(function(m){ if(m.type==='characterData') wrap(m.target); else m.addedNodes.forEach(wrap); });
+    mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+  });
+  wrap(document.body);
+  mo.observe(document.body,{childList:true,subtree:true,characterData:true});
 })();
 </script>
 </body>
