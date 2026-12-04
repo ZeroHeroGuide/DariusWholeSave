@@ -459,7 +459,7 @@ function block(){
  const p=S.price,u=S.use,ck=S.cap/12;
  $('bPrice').value=p;$('bUse').value=u;$('bCap').value=S.cap;
  $('vPrice').textContent=m$(p)+'/kWh';$('vUse').textContent=kwh(u);$('vCap').textContent=kw(S.cap);
- $('hUse').textContent='= the home pulling '+kw(u*12)+' for five minutes';
+ $('hUse').textContent=u>0?u.toFixed(2)+' kWh in five minutes × 12 = '+kw(u*12)+'. The home needs '+kw(u*12)+' more than the battery can give, so '+kw(u*12)+' comes from the grid for these five minutes. (× 12 because there are 12 five-minute blocks in an hour.)':'Nothing from the grid: the battery and solar are covering the home.';
  $('hCap').textContent='Covers '+kwh(ck)+' in every five minutes ('+S.cap.toFixed(1)+' ÷ 12)';
  document.querySelectorAll('#pChips .chip').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.p===p)));
  $('rPrice').textContent=m$(p)+'/kWh';
