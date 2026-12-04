@@ -260,7 +260,7 @@ html.embed body{background:transparent}
 <details class="factsd"><summary>4 numbers every agent should know</summary>
 <div class="facts">
 <div class="m"><b>5 min</b><span>A new wholesale price, set by AEMO, every five minutes</span></div>
-<div class="s"><b>-$1.10 to $25.52</b><span>Range per kWh, including GST ($23.20 + GST is the top). Below zero, the customer is paid to use power</span></div>
+<div class="s"><b>-$1 to $25.52</b><span>Range per kWh, including GST ($23.20 + GST is the top). Below zero, the customer is paid to use power</span></div>
 <div class="c"><b>$1/kWh</b><span>Price cap. Only kicks in when the price is above $1</span></div>
 <div class="d"><b>kW ÷ 12</b><span>Cap demand in kW = kWh covered in each five minutes</span></div>
 </div>
@@ -272,7 +272,7 @@ html.embed body{background:transparent}
 <div class="grid2">
 <div class="ctl">
 <label for="bPrice">Wholesale price <span class="val" id="vPrice"></span></label>
-<input type="range" id="bPrice" min="-1.1" max="25.52" step="0.01">
+<input type="range" id="bPrice" min="-1" max="25.52" step="0.01">
 <div class="chips" id="pChips"></div>
 <label for="bUse">Home pulls from the grid <span class="val" id="vUse"></span></label>
 <input type="range" id="bUse" min="0" max="1.25" step="0.01">
@@ -613,9 +613,10 @@ function draw(){
  s+=`<line x1="${L}" x2="${W-Rm}" y1="${ub}" y2="${ub}" class="axis"/>`;
  if(eh)s+=`<text x="${L-6}" y="${ub+eh/2+4}" text-anchor="end">out</text>`;
  /* protection: solar + battery first, then the cap sits on top */
- const CE=D.R.map(ceil);let pl='',bt='',bb='';
+ const CR=D.R.map(ceil),CE=CR.map(c=>Math.min(c,maxU-S.dcap));let pl='',bt='',bb='';
  CE.forEach((c,i)=>{const y1=yu(c).toFixed(1),y2=yu(c+S.dcap).toFixed(1),xa=x(i).toFixed(1),xb=x(i+1).toFixed(1);pl+=(i?'L':'M')+xa+' '+y1+'L'+xb+' '+y1;bt+=(i?'L':'M')+xa+' '+y2+'L'+xb+' '+y2;bb=`L${xb} ${y1}L${xa} ${y1}`+bb;});
  s+=`<clipPath id="pclip"><rect x="${L}" y="${u0}" width="${pw}" height="${uh+1}"/></clipPath><g clip-path="url(#pclip)"><path d="${bt}${bb}Z" class="capband"/><path d="${bt}" class="captop"/><path d="${pl}" class="ceil"/></g>`;
+ runs(i=>CR[i]>maxU-S.dcap).forEach(([a,b])=>{if(x(b)-x(a)<(nar?70:110))return;s+=`<text x="${((x(a)+x(b))/2).toFixed(1)}" y="${u0+14}" text-anchor="middle">${nar?'↑ more than '+(+maxU.toFixed(1))+' kW':'↑ solar + battery can give more than '+(+maxU.toFixed(1))+' kW'}</text>`;});
  if(!nar)s+=`<text x="${W-Rm}" y="${u0-12}" text-anchor="end"><tspan class="ceilk">━</tspan> ${hasB?'solar + battery can give':'solar can give'}  <tspan class="capk">▬</tspan> your ${kw(S.dcap)} cap on top</text>`;
  let mi=-1;D.R.forEach((r,i)=>{if(r.p>CAPP&&r.gk>0.05&&(mi<0||r.gk>D.R[mi].gk))mi=i;});
  if(mi>=0){const r=D.R[mi],lab=kw(r.gk)+(nar?' from the grid':' from the grid in the spike'),hw=lab.length*3.4+4,tx=Math.max(L+hw,Math.min(W-Rm-hw,x(mi+.5))),ty=Math.max(u0+12,yu(r.load)-8);s+=`<text x="${tx.toFixed(1)}" y="${ty}" text-anchor="middle" class="k">${lab}</text>`;}
@@ -920,7 +921,7 @@ $('csvDemo').onclick=()=>{/* made-up home: 13.5 kWh battery that runs flat on a 
 
 /* ---------- jargon buster ---------- */
 const JX=[
- ['wholesale','Wholesale price (spot price)','The market price for power right now. AEMO, the market operator, sets a new one for each state every five minutes. Range about -$1.10 to $25.52 a kWh including GST ($23.20 + GST at the top).','It\'s the price power is trading at in the market right now. It changes every five minutes, and on WholeSave that\'s the price you pay for grid power.'],
+ ['wholesale','Wholesale price (spot price)','The market price for power right now. AEMO, the market operator, sets a new one for each state every five minutes. Range about -$1 to $25.52 a kWh including GST ($23.20 + GST at the top).','It\'s the price power is trading at in the market right now. It changes every five minutes, and on WholeSave that\'s the price you pay for grid power.'],
  ['aemo','AEMO and the NEM','AEMO is the Australian Energy Market Operator. It runs the National Electricity Market (NEM), the market that connects QLD, NSW, ACT, VIC, SA and TAS. Not WA or the NT.','AEMO is the independent operator that runs the electricity market. It sets the wholesale price, not GloBird.'],
  ['interval','5-minute interval','The market settles every five minutes, so there are 288 prices a day. The smart meter records usage in the same blocks, and each block is charged at its own price.','Your meter measures your usage in five-minute blocks, and each block is charged at the price for those five minutes.'],
  ['kw','kW and kWh','kW is power: how hard something is pulling right now. kWh is energy: how much was used over time. 2 kW for 30 minutes = 1 kWh.','Think of kW as the speed and kWh as the distance. A 2 kW heater running for an hour uses 2 kWh.'],

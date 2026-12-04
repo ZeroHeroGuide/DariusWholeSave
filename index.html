@@ -476,7 +476,7 @@ details.ans p{margin:8px 0 0}
     <div class="sec2">
       <h2>Remember these 3 things</h2>
       <ol class="three3">
-        <li><b>Live prices</b> change every five minutes, from -$1.10 to $25.52 a kWh, including GST.</li>
+        <li><b>Live prices</b> change every five minutes, from -$1 to $25.52 a kWh, including GST.</li>
         <li><b>The battery</b> protects the home first. Its output (kW) sets how much it can cover at once, and its storage (kWh) sets whether it lasts the evening.</li>
         <li><b>The cap</b> protects whatever the home still pulls from the grid in a spike, at $1 a kWh.</li>
       </ol>
@@ -517,7 +517,7 @@ details.ans p{margin:8px 0 0}
       <p class="tip"><b>If they want an example:</b></p>
       <p class="say">Say your cap covers 0.3 kilowatt-hours at $1 per kilowatt-hour. If you use half a kilowatt-hour in five minutes and the wholesale price jumps to $2, you'd pay 30 cents for the covered usage and 40 cents for the rest. That's 70 cents for the wholesale usage charge, before network loss adjustments. Fixed charges and the cost of the cap are separate.</p></div>
       <div class="feat"><h3 class="risk">3. Price volatility risks</h3>
-      <p class="say">Wholesale prices change every five minutes as supply and demand change. Including GST, they can fall to minus $1.10 per kilowatt-hour or rise above $20. When the price goes below zero, you may get a credit for the electricity you use in that five-minute block. Your fixed charges still apply. Depending on when and how much electricity you use, WholeSave could cost you less or more than a fixed-price plan.</p></div>
+      <p class="say">Wholesale prices change every five minutes as supply and demand change. Including GST, they can fall to minus $1 per kilowatt-hour or rise above $20. When the price goes below zero, you may get a credit for the electricity you use in that five-minute block. Your fixed charges still apply. Depending on when and how much electricity you use, WholeSave could cost you less or more than a fixed-price plan.</p></div>
       <div class="feat"><h3>Then: how they stay in control</h3>
       <p class="say">Your battery should be your main protection. The cap can help cover what it can't, up to the amount you choose: if it runs flat, or the house pulls more than it can supply. In the GloBird app you can set price alerts, and once your battery is linked, set rules to charge it when prices are low and use it when prices are high.</p>
       <p class="tip"><b>Tip:</b> customers who hear the risk from you are far less likely to get a surprise on their first bill.</p></div>
@@ -633,11 +633,11 @@ details.ans p{margin:8px 0 0}
     <details class="keyf" id="p-know"><summary>Key facts</summary>
     <div class="facts">
       <div><b>5 min</b><span>New price every five minutes</span></div>
-      <div><b>$25.52</b><span>Highest price per kWh inc GST ($23.20 + GST, from 1 July 2026). Lowest is -$1.10.</span></div>
+      <div><b>$25.52</b><span>Highest price per kWh inc GST ($23.20 + GST, from 1 July 2026). Lowest is -$1.</span></div>
       <div><b>$1</b><span>Cap price a kWh, only above $1</span></div>
       <div><b>0.1 kW</b><span>Default cap on every quote</span></div>
     </div>
-    <div class="card"><h3>Always quote including GST</h3><p>Every price you say to a customer includes GST. The cap price is <b>$1 a kWh</b>. Prices range from <b>-$1.10</b> to <b>$25.52</b> a kWh ($23.20 + GST). Keep the required wording that prices can rise <b>"above $20"</b>.</p></div>
+    <div class="card"><h3>Always quote including GST</h3><p>Every price you say to a customer includes GST. The cap price is <b>$1 a kWh</b>. Prices range from <b>-$1</b> to <b>$25.52</b> a kWh ($23.20 + GST). Keep the required wording that prices can rise <b>"above $20"</b>.</p></div>
     <div class="card"><h3>Who it suits</h3><p>Engaged customers with solar and a large battery who can shift usage and are comfortable with risk. No battery: FullHouse or GloHome. Battery but they want set and forget: ZeroHero. Energy Made Easy shows an estimate from past prices, not what they'd pay live.</p></div>
     <div class="card"><h3>Where the price lands</h3>
       <div class="bands">
@@ -932,7 +932,7 @@ details.ans p{margin:8px 0 0}
     {g:'The plan',q:'What\'s the downside?',s:'Prices are volatile. Most of the time they\'re modest, but they can spike above $20 a kWh. Grid power you use in a spike, above your cap, is charged at that live price.'},
 
     /* --- Price spikes and risk --- */
-    {g:'Spikes and risk',q:'How high can prices go?',s:'Including GST, from about minus $1.10 to above $20 a kWh. Spikes to the top are rare and usually short, but they do happen. That\'s why the battery and the cap matter.',n:'Keep the mandatory wording "above $20". Market cap is $23.20/kWh + GST ($25.52 inc GST) from 1 July 2026.'},
+    {g:'Spikes and risk',q:'How high can prices go?',s:'Including GST, from about minus $1 to above $20 a kWh. Spikes to the top are rare and usually short, but they do happen. That\'s why the battery and the cap matter.',n:'Keep the mandatory wording "above $20". Market cap is $23.20/kWh + GST ($25.52 inc GST) from 1 July 2026.'},
     {g:'Spikes and risk',q:'When do spikes happen?',s:'They can\'t be predicted exactly. They tend to come when demand is high and supply is tight, like hot summer evenings or cold winter nights, usually between about 4pm and 9pm.'},
     {g:'Spikes and risk',q:'How often do spikes happen?',s:'Not often, and they\'re usually short, but there\'s no fixed number. Some quarters have none, some have a few. You can see forecasts and set price alerts in the GloBird app.'},
     {g:'Spikes and risk',q:'What should I do when prices spike?',s:'Let the battery run the house and avoid big loads from the grid: ovens, heaters, air con, dryers and electric hot water. Fridges, lights and TVs are usually fine. Price alerts in the app can tell you when it happens.'},
@@ -1038,7 +1038,7 @@ details.ans p{margin:8px 0 0}
   var CL=window.claude&&claude.use?claude:null;
   var SAMPLE=CL?CL.use('sample').catch(function(){return null;}):Promise.resolve(null);
   var HIST=[], busy=false, ctl=null, aiOff=false, TTS=null, KB='';
-  var EXTRA='Key facts (always true): Always quote prices to customers including GST. Wholesale price changes every 5 minutes, from about -$1.10 to above $20 a kWh inc GST (market cap $23.20 + GST = $25.52). Use the mandatory wording "above $20". '+
+  var EXTRA='Key facts (always true): Always quote prices to customers including GST. Wholesale price changes every 5 minutes, from about -$1 to above $20 a kWh inc GST (market cap $23.20 + GST = $25.52). Use the mandatory wording "above $20". '+
     'Cap price is $1/kWh and only applies when the price is above $1. Cap demand is in kW; kW divided by 12 = kWh covered in each 5 minutes. '+
     'Every quote starts at a 0.1 kW cap. The cap can be changed once per quarter, before the next cap period, through a Change Price Plan activity. There is no lock-in contract and no exit fee. '+
     'Cap fee: a small daily fee for each kW of cap (kW x daily rate x days), charged spike or not; the rate is on the quote and varies by area. '+
