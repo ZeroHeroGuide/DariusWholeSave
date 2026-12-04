@@ -189,7 +189,7 @@ section[id]{scroll-margin-top:64px}
 :root{--sol:light-dark(#e0a800,#facc15);--batg:light-dark(#15803d,#4ade80);--batsoft:light-dark(#dcfce7,#14341f);--grd:light-dark(#8b8f98,#9aa1ad);--gb:light-dark(#7c3aed,#a78bfa);--red:light-dark(#dc2626,#f87171);--exp:light-dark(#0891b2,#22d3ee)}
 .stories{margin:0 0 16px}
 .story{margin-top:10px;background:var(--panel);border:1px solid var(--rule);border-left:5px solid var(--mag);border-radius:12px;padding:12px 16px;line-height:1.55}
-.legend i{border-radius:3px}
+.legend i{border-radius:3px;width:16px;height:16px;vertical-align:-3px}
 section[hidden]{display:none}
 html.embed .top,html.embed .hero,html.embed .sh,html.embed .stepn,html.embed body::before{display:none}
 html.embed .band{padding:6px 2px 18px;border:0;background:transparent}
@@ -200,10 +200,11 @@ html.embed body{background:transparent}
 :root{--mag:light-dark(#c80075,#ff4fae);--cap:light-dark(#1d4ed8,#76a3ff);--dem:light-dark(#0f7a46,#3ddc84);--sol:light-dark(#c08a00,#c2930f);--batg:light-dark(#15803d,#1f8a4c);--grid:light-dark(#2563eb,#5b8ff0);--over:light-dark(#dc2626,#ef5b5b);--exp:light-dark(#0891b2,#14a3bd)}
 .dbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22em);gap:12px 28px;align-items:end;margin-bottom:10px}
 .dcapq label{display:block;font-weight:600;font-size:.95rem;margin:0 0 4px}
+.cnt{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0 8px}.cnt div{background:var(--surface,#fff);border:1px solid var(--rule);border-radius:12px;padding:8px 12px}.cnt span{display:block;font-size:.78rem;color:var(--muted)}.cnt b{display:block;font:700 1.35rem/1.2 Rubik,Arial,sans-serif;font-variant-numeric:tabular-nums}.cnt small{display:block;font-size:.8rem;color:var(--muted)}@media (max-width:560px){.cnt{grid-template-columns:1fr 1fr;gap:6px}.cnt div{padding:6px 10px}.cnt b{font-size:1.1rem}}
 .playrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0 2px}
 .pbtn{font:inherit;font-weight:700;background:var(--mag);color:light-dark(#fff,#2a1622);border:0;border-radius:99px;padding:9px 18px;cursor:pointer;min-height:40px}
 .pbtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.fig .s-own{fill:var(--batg)}.fig .s-cov{fill:var(--grid)}.fig .capband{fill:var(--grid);opacity:.28}.fig .captop{fill:none;stroke:var(--grid);stroke-width:1.5;stroke-dasharray:5 3}.fig .ceil{fill:none;stroke:var(--ceil);stroke-width:2.2}.fig text .ceilk{fill:var(--ceil)}.fig text .capk{fill:var(--grid)}:root{--ceil:light-dark(#0b4d26,#9ff0bf);--gridn:light-dark(#7c8591,#8b95a3)}.fig .s-sol{fill:var(--sol)}.fig .s-bat{fill:var(--batg)}.fig .s-grid{fill:var(--gridn)}.fig .s-gridc{fill:var(--grid);opacity:.45}.fig .s-over{fill:var(--over)}.fig .s-exp{fill:var(--exp)}
+.fig .s-own{fill:var(--batg)}:root{--sol:light-dark(#e8a100,#f5b82e);--batg:light-dark(#15803d,#22a35a);--gridn:light-dark(#64748b,#94a3b8);--grid:light-dark(#2563eb,#5b8ff0);--over:light-dark(#dc2626,#f05252);--exp:light-dark(#0891b2,#22c3dd);--gchg:light-dark(#9333ea,#b77cf5)}.fig .s-gchg{fill:var(--gchg)}.fig .capband2{fill:var(--grid);opacity:.3}.fig .batlim2{stroke:var(--ceil);stroke-width:2}.fig .capk2{fill:var(--grid);font-weight:600}.fig .s-cov{fill:var(--grid)}.fig .capband{fill:var(--grid);opacity:.28}.fig .captop{fill:none;stroke:var(--grid);stroke-width:1.5;stroke-dasharray:5 3}.fig .ceil{fill:none;stroke:var(--ceil);stroke-width:2.2}.fig text .ceilk{fill:var(--ceil)}.fig text .capk{fill:var(--grid)}:root{--ceil:light-dark(#0b4d26,#9ff0bf);--gridn:light-dark(#7c8591,#8b95a3)}.fig .s-sol{fill:var(--sol)}.fig .s-bat{fill:var(--batg)}.fig .s-grid{fill:var(--gridn)}.fig .s-gridc{fill:var(--grid);opacity:.45}.fig .s-over{fill:var(--over)}.fig .s-exp{fill:var(--exp)}
 .fig .gl{stroke:var(--rule)}.fig .axis{stroke:var(--muted)}
 .fig .spkzone{fill:color-mix(in srgb,var(--spk) 9%,transparent)}
 .fig .negzone{fill:color-mix(in srgb,var(--dem) 10%,transparent)}
@@ -303,6 +304,7 @@ html.embed body{background:transparent}
 <p class="hint" id="hdCap"></p></div>
 </div>
 <div class="playrow"><button type="button" class="pbtn" id="dPlay" aria-pressed="false">&#9654; Play the day</button><span class="hint" style="margin:0">Jump to</span><div class="chips" id="mChips" role="group" aria-label="Jump to a moment" style="margin:0"></div></div>
+<div class="cnt" id="cnt" aria-live="off"></div>
 <div class="fig" id="fig"><svg id="daySvg" role="img" tabindex="0" aria-label="Chart of the day: wholesale price at the top, where the home's power comes from in the middle, battery level at the bottom. Use the left and right arrow keys to move through the day."></svg></div>
 <div class="legend" id="dLeg"></div>
 <div class="moment"><div class="flowbox"><svg id="flowSvg" viewBox="0 0 440 210" role="img" aria-label="Where the power is flowing in these five minutes"></svg></div><div class="mtxt" id="insp" aria-live="polite"></div></div>
@@ -443,7 +445,7 @@ html.embed body{background:transparent}
 {
 const $=id=>document.getElementById(id);
 const CAPP=1; /* cap price per kWh */
-const S={price:2,use:0.5,cap:3.6,scen:'spike',dcap:0.1,solar:10,batK:30,batP:10,ctrl:false,chg:0,dis:1,keep:50,shift:false,days:28,net:true,soc0:40,story:'',extra:[],
+const S={price:2,use:0.5,cap:3.6,scen:'spike',dcap:0.1,solar:10,batK:30,batP:10,ctrl:true,chg:0,dis:1,keep:100,shift:false,days:28,net:true,soc0:40,story:'',extra:[],
  rates:{daily:0.583,memb:0.72127,fee:0.231,peak:0.3135,off:0.0759,soak:0.0275,fitP:0.03,fitO:0.001,dlf:1.0699,mlf:0.9978},win:{peak:[16,21],soak:[11,16],fz:[10,14]},sel:222,spk:2,
  apps:{fridge:1,lights:1,tv:1,kettle:1,micro:1,split:1,oven:1,cook:1,dish:1,washer:1},kapp:'kettle',kmin:5};
 const m$=v=>(v<0?'-':'')+'$'+Math.abs(v).toFixed(2);
@@ -527,9 +529,9 @@ const APPS=[
  {id:'dryer',n:'Dryer',kw:2.5,w:[[19.5,20.5]],alt:[[12,13]]},
  {id:'hws',n:'Electric hot water',kw:3.6,w:[[0,2.5]],alt:[[11,13.5]],s:'heats at night'}];
 const SC={
- sunny:{n:'Sunny, no spike',k:[[0,.09],[5,.1],[7.5,.24],[9.5,.06],[11,-.04],[13,-.07],[15,.05],[17,.3],[19,.42],[21,.2],[24,.1]],sp:[],sun:[6,19.5,1]},
- spike:{n:'Hot evening spike',k:[[0,.09],[5,.1],[7.5,.24],[9.5,.06],[11,-.04],[13,-.07],[15,.05],[17,.32],[19,.45],[21,.2],[24,.1]],sp:[[216,[1.4,3.5,9.8,17.5,25.52,25.52,14,6.2,2.4,1.3]]],sun:[6,19.5,1]},
- night:{n:'Night spikes (10 min)',k:[[0,.09],[5,.1],[7.5,.24],[9.5,.06],[11,-.04],[13,-.07],[15,.05],[17,.28],[19,.35],[21,.25],[24,.1]],sp:[[234,[19.5,25.52]],[260,[15.5,17.5]]],sun:[6,19.5,1]},
+ sunny:{n:'Sunny, no spike',k:[[0,.09],[5,.1],[7.5,.24],[8.5,.05],[9.5,-.02],[11.5,-.09],[13.5,-.08],[15,.03],[17,.3],[19,.42],[21,.2],[24,.1]],sp:[],sun:[6,19.5,1]},
+ spike:{n:'Hot evening spike',k:[[0,.09],[5,.1],[7.5,.24],[8.5,.05],[9.5,-.02],[11.5,-.09],[13.5,-.08],[15,.03],[17,.32],[19,.45],[21,.2],[24,.1]],sp:[[216,[1.4,3.5,9.8,17.5,25.52,25.52,14,6.2,2.4,1.3]]],sun:[6,19.5,1]},
+ night:{n:'Night spikes (10 min)',k:[[0,.09],[5,.1],[7.5,.24],[8.5,.05],[9.5,-.02],[11.5,-.09],[13.5,-.08],[15,.03],[17,.28],[19,.35],[21,.25],[24,.1]],sp:[[234,[19.5,25.52]],[260,[15.5,17.5]]],sun:[6,19.5,1]},
  winter:{n:'Cold winter night',k:[[0,.12],[6,.16],[7.5,.45],[9,.2],[12,.08],[15,.15],[17,.42],[19,.5],[22,.22],[24,.13]],sp:[[91,[1.8,2.6,1.6]],[222,[1.2,2.8,5.5,8.9,8.9,6,4.1,2.2,1.3]]],sun:[7,17,.5]}};
 $('scChips').innerHTML=Object.keys(SC).map(k=>`<button type="button" class="chip" data-sc="${k}">${SC[k].n}</button>`).join('');
 function prices(sc,calm){let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;const out=[];
@@ -577,7 +579,7 @@ const pr=p=>Math.abs(p)<1?cc(p):m$(p);
 function runs(f){const o=[];let st=-1;for(let i=0;i<=288;i++){const t=i<288&&f(i);if(t&&st<0)st=i;if(!t&&st>=0){o.push([st,i]);st=-1;}}return o;}
 function niceMax(v){return [1,1.5,2,3,4,5,6,8,10,12,15,20,25,30,40,50].find(x=>x>=v)||Math.ceil(v/10)*10;}
 function parts(r){const sp=r.p>CAPP,cv=sp?Math.min(r.gh,S.dcap):0;
- return {own:r.sh+r.bh,grid:sp?0:r.gh,cov:cv,over:sp?Math.max(0,r.gh-cv):0};}
+ return {sol:r.sh,bat:r.bh,grid:sp?0:r.gh,cov:cv,over:sp?Math.max(0,r.gh-cv):0};}
 function ceil(r){return r.sol+(S.batK>0?(Math.max(r.bh,Math.min(S.batP,Math.max(0,r.soc-S.batK*.1)*12))):0);}
 function draw(){
  if(fig.clientHeight<120||fig.clientWidth<120)return;
@@ -602,30 +604,35 @@ function draw(){
  if(S.ctrl&&hasB){const yc=yp(S.chg);s+=`<line x1="${L}" x2="${W-Rm}" y1="${yc}" y2="${yc}" class="rule"/><text x="${L+8}" y="${yc+13}">charge rule: ${cc(S.chg)} or less</text>`;}
  s+=`<polyline class="pline" points="${D.P.map((p,i)=>x(i+.5).toFixed(1)+','+yp(p).toFixed(1)).join(' ')}"/>`;
  let lastX=-1e9;SR.forEach(([a,b])=>{let m=a;for(let i=a;i<b;i++)if(D.P[i]>D.P[m])m=i;const tx=Math.min(W-Rm-40,x(m+.5)+7);if(tx<lastX+8)return;const t=m$(D.P[m]);s+=`<text x="${tx}" y="${Math.max(top+28,yp(D.P[m])+4)}" class="k">${t}</text>`;lastX=tx+t.length*7;});
- /* home power panel: what the home uses, and what protects it */
- s+=`<text x="${L}" y="${u0-12}" class="k">${nar?'Where power comes from, kW':'Where the home\'s power comes from, kW'}</text>`;
+ /* home power panel: one bar every five minutes, coloured by where the power came from */
+ s+=`<text x="${L}" y="${u0-12}" class="k">${nar?'Home power, kW (half-hours)':'Power the home is using, kW · each block is half an hour'}</text>`;
  [0,maxU/2,maxU].forEach(t=>{const y=yu(t);s+=`<line x1="${L}" x2="${W-Rm}" y1="${y}" y2="${y}" class="gl"/><text x="${L-6}" y="${y+4}" text-anchor="end">${+t.toFixed(1)}</text>`;});
- const P={own:'',grid:'',cov:'',over:'',exp:''},w=(bw+0.4).toFixed(2);
- D.R.forEach((r,i)=>{const X=x(i).toFixed(1),q=parts(r);let y=ub;
-  ['own','grid','cov','over'].forEach(k=>{const v=q[k];if(v<=0.004)return;const h=v*uh/maxU;y-=h;const g=h>3?1:0;P[k]+=`M${X} ${(y+g).toFixed(1)}h${w}v${(h-g).toFixed(1)}h-${w}z`;});
-  if(r.ek>0.004)P.exp+=`M${X} ${ub+1}h${w}v${(eh*r.ek/maxE).toFixed(1)}h-${w}z`;});
+ /* half-hour blocks (average of six 5-minute readings), wide enough to read */
+ const P={sol:'',bat:'',grid:'',cov:'',over:'',exp:''},BK=6,gp=nar?1:2,w=Math.max(1,bw*BK-gp).toFixed(1);
+ for(let j=0;j<288;j+=BK){const q={sol:0,bat:0,grid:0,cov:0,over:0};let ek=0;for(let i=j;i<j+BK;i++){const t=parts(D.R[i]);for(const k in q)q[k]+=t[k]/BK;ek+=D.R[i].ek/BK;}
+  const X=(x(j)+gp/2).toFixed(1);let y=ub;
+  ['sol','bat','grid','cov','over'].forEach(k=>{const v=q[k];if(v<=0.004)return;const h=v*uh/maxU;y-=h;const g=h>3?1:0;P[k]+=`M${X} ${(y+g).toFixed(1)}h${w}v${(h-g).toFixed(1)}h-${w}z`;});
+  if(ek>0.004)P.exp+=`M${X} ${ub+1}h${w}v${(eh*ek/maxE).toFixed(1)}h-${w}z`;}
  Object.keys(P).forEach(k=>{if(P[k])s+=`<path d="${P[k]}" class="s-${k}"/>`;});
  s+=`<line x1="${L}" x2="${W-Rm}" y1="${ub}" y2="${ub}" class="axis"/>`;
  if(eh)s+=`<text x="${L-6}" y="${ub+eh/2+4}" text-anchor="end">out</text>`;
- /* protection: solar + battery first, then the cap sits on top */
- const CR=D.R.map(ceil),CE=CR.map(c=>Math.min(c,maxU-S.dcap));let pl='',bt='',bb='';
- CE.forEach((c,i)=>{const y1=yu(c).toFixed(1),y2=yu(c+S.dcap).toFixed(1),xa=x(i).toFixed(1),xb=x(i+1).toFixed(1);pl+=(i?'L':'M')+xa+' '+y1+'L'+xb+' '+y1;bt+=(i?'L':'M')+xa+' '+y2+'L'+xb+' '+y2;bb=`L${xb} ${y1}L${xa} ${y1}`+bb;});
- s+=`<clipPath id="pclip"><rect x="${L}" y="${u0}" width="${pw}" height="${uh+1}"/></clipPath><g clip-path="url(#pclip)"><path d="${bt}${bb}Z" class="capband"/><path d="${bt}" class="captop"/><path d="${pl}" class="ceil"/></g>`;
- runs(i=>CR[i]>maxU-S.dcap).forEach(([a,b])=>{if(x(b)-x(a)<(nar?70:110))return;s+=`<text x="${((x(a)+x(b))/2).toFixed(1)}" y="${u0+14}" text-anchor="middle">${nar?'↑ more than '+(+maxU.toFixed(1))+' kW':'↑ solar + battery can give more than '+(+maxU.toFixed(1))+' kW'}</text>`;});
- if(!nar)s+=`<text x="${W-Rm}" y="${u0-12}" text-anchor="end"><tspan class="ceilk">━</tspan> ${hasB?'solar + battery can give':'solar can give'}  <tspan class="capk">▬</tspan> your ${kw(S.dcap)} cap on top</text>`;
+ /* in a spike: the battery covers the home first, then the cap sits on top */
+ SR.forEach(([a,b])=>{const r=D.R[a],bv=hasB?Math.max(r.bh,Math.min(S.batP,Math.max(0,(D.R[Math.max(0,a-1)].soc-S.batK*.1)*12))):0,
+  ya=yu(Math.min(bv,maxU)),yc2=yu(Math.min(bv+S.dcap,maxU)),xa=Math.max(L,x(a)-(nar?40:90)),xb=Math.min(W-Rm,x(b)+8);
+  s+=`<rect x="${xa}" y="${Math.min(yc2,ya-3)}" width="${xb-xa}" height="${Math.max(3,ya-yc2)}" class="capband2"/><line x1="${xa}" x2="${xb}" y1="${ya}" y2="${ya}" class="batlim2"/>`;
+  const lab=hasB?(bv>0.05?(nar?'battery ':'battery can give ')+kw(bv):'battery empty'):'no battery',tx=Math.max(L+4,xa-4);
+  if(bv<=0.05){s+=`<text x="${x(a)-6}" y="${u0+14}" text-anchor="end" class="k">${hasB?'Battery empty':'No battery'}: only the ${kw(S.dcap)} cap covers grid power</text>`;return;}
+  s+=`<text x="${xa-4}" y="${ya+4}" text-anchor="end" class="k">${lab}</text><text x="${xa-4}" y="${Math.min(yc2,ya-3)-6}" text-anchor="end" class="capk2">+ ${kw(S.dcap)} cap</text>`;});
  let mi=-1;D.R.forEach((r,i)=>{if(r.p>CAPP&&r.gk>0.05&&(mi<0||r.gk>D.R[mi].gk))mi=i;});
  if(mi>=0){const r=D.R[mi],lab=kw(r.gk)+(nar?' from the grid':' from the grid in the spike'),hw=lab.length*3.4+4,tx=Math.max(L+hw,Math.min(W-Rm-hw,x(mi+.5))),ty=Math.max(u0+12,yu(r.load)-8);s+=`<text x="${tx.toFixed(1)}" y="${ty}" text-anchor="middle" class="k">${lab}</text>`;}
  /* battery level */
  if(hasB){const yb=v=>b1-bh*v;
   s+=`<text x="${L}" y="${b0-10}" class="k">Battery level${S.batP>0?` <tspan class="nk">· ${nar?'up to':'gives up to'} ${kw(S.batP)}${nar?'':' at once'}</tspan>`:''}</text><line x1="${L}" x2="${W-Rm}" y1="${b0}" y2="${b0}" class="gl"/><line x1="${L}" x2="${W-Rm}" y1="${b1}" y2="${b1}" class="axis"/><text x="${L-6}" y="${b0+4}" text-anchor="end">100%</text><text x="${L-6}" y="${b1+4}" text-anchor="end">0%</text>`;
-  if(S.ctrl){const yk=yb(S.keep/100);s+=`<line x1="${L}" x2="${W-Rm}" y1="${yk}" y2="${yk}" class="rule"/><line x1="${W-Rm-(nar?96:134)}" x2="${W-Rm-(nar?78:116)}" y1="${b0-14}" y2="${b0-14}" class="rule"/><text x="${W-Rm}" y="${b0-10}" text-anchor="end">${nar?'sell to':'stop selling at'} ${S.keep}%</text>`;}
+  if(S.ctrl&&S.keep<100){const yk=yb(S.keep/100);s+=`<line x1="${L}" x2="${W-Rm}" y1="${yk}" y2="${yk}" class="rule"/><line x1="${W-Rm-(nar?96:134)}" x2="${W-Rm-(nar?78:116)}" y1="${b0-14}" y2="${b0-14}" class="rule"/><text x="${W-Rm}" y="${b0-10}" text-anchor="end">${nar?'sell to':'stop selling at'} ${S.keep}%</text>`;}
   const pts=D.R.map((r,i)=>x(i+.5).toFixed(1)+','+yb(r.soc/S.batK).toFixed(1));
-  s+=`<polygon class="socf" points="${x(.5)},${b1} ${pts.join(' ')} ${x(287.5)},${b1}"/><polyline class="socl" points="${pts.join(' ')}"/>`;
+  s+=`<polygon class="socf" points="${x(.5)},${b1} ${pts.join(' ')} ${x(287.5)},${b1}"/>`;
+  let gcp='';D.R.forEach((r,i)=>{if(r.gb>0.05)gcp+=`M${x(i).toFixed(1)} ${b1}V${yb(r.soc/S.batK).toFixed(1)}h${(bw+0.4).toFixed(2)}V${b1}z`;});if(gcp)s+=`<path d="${gcp}" class="s-gchg"/>`;
+  s+=`<polyline class="socl" points="${pts.join(' ')}"/>`;
   if(D.T.flatAt!=null){const fx=x(D.T.flatAt+.5),right=fx>W-Rm-120;s+=`<circle cx="${fx}" cy="${b1}" r="4.5" class="flatdot"/><text x="${right?fx-8:fx+8}" y="${b1-8}" ${right?'text-anchor="end"':''} class="k">Empty at ${hm(D.T.flatAt)}</text>`;}}
  const step=nar?6:3;for(let hh=0;hh<=24;hh+=step){s+=`<text x="${x(hh*12)}" y="${H-7}" text-anchor="${hh===0?'start':hh===24?'end':'middle'}">${hh===0||hh===24?'12am':hh===12?'12pm':(hh%12)+(hh<12?'am':'pm')}</text>`;}
  s+=`<rect x="${L}" y="0" width="${pw}" height="${H}" fill="transparent" id="hit"/><g id="dSel"></g>`;
@@ -633,7 +640,10 @@ function draw(){
 function drawSel(){const g=svg.querySelector('#dSel');if(!g||!G)return;const r=D.R[S.sel],sx=G.x(S.sel+.5),t=hm(S.sel),tw=t.length*7+16,lx=Math.max(G.L+tw/2,Math.min(G.L+G.pw-tw/2,sx));
  g.innerHTML=`<line x1="${sx}" x2="${sx}" y1="${G.top}" y2="${G.yEnd}" class="selln"/><circle cx="${sx}" cy="${G.yp(r.p)}" r="5" class="seldot"/><circle cx="${sx}" cy="${G.yu(r.load)}" r="4" class="seldot2"/><rect x="${lx-tw/2}" y="${G.H-22}" width="${tw}" height="20" rx="10" class="selpill"/><text x="${lx}" y="${G.H-8}" text-anchor="middle" class="selt">${t}</text>`;}
 let playT=null;
-function selChanged(){drawSel();insp();flow();document.querySelectorAll('#mChips .chip').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===S.sel)));}
+function counters(){const R=D.R,i=S.sel;let use=0,gr=0,ex=0,cost=0;for(let k=0;k<=i;k++){const r=R[k];use+=r.load/12;gr+=r.g;ex+=r.e;cost+=r.cost+r.netc;}
+ const r=R[i],b0=S.batK>0,prev=i?R[i-1].soc:S.batK*S.soc0/100,d=r.soc-prev,st=!b0?'':r.soc>=S.batK*.995?'full':d>0.005?(r.gb>0.05?'&#9650; charging from the grid':'&#9650; charging from solar'):d<-0.005?'&#9660; running the home':'holding';
+ $('cnt').innerHTML=`<div><span>Time</span><b>${hm(i)}</b><small>${pr(r.p)} a kWh</small></div><div><span>Home has used today</span><b>${use.toFixed(1)} kWh</b><small>now ${kw(r.load)}</small></div>`+(b0?`<div><span>In the battery</span><b>${r.soc.toFixed(1)} kWh</b><small>${Math.round(r.soc/S.batK*100)}% · ${st}</small></div>`:'')+`<div><span>Bought from the grid</span><b>${gr.toFixed(1)} kWh</b><small>${m$(cost)} so far</small></div><div><span>Sent to the grid</span><b>${ex.toFixed(1)} kWh</b><small>so far today</small></div>`;}
+function selChanged(){drawSel();insp();flow();counters();document.querySelectorAll('#mChips .chip').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===S.sel)));}
 function stopPlay(){if(playT){clearTimeout(playT);playT=null;}const b=$('dPlay');b.innerHTML='&#9654; Play the day';b.setAttribute('aria-pressed','false');$('insp').setAttribute('aria-live','polite');}
 function tick(){if(S.sel>=287){stopPlay();return;}S.sel++;selChanged();playT=setTimeout(tick,D.P[S.sel]>CAPP?320:55);}
 $('dPlay').onclick=()=>{if(playT){stopPlay();return;}if(S.sel>=284)S.sel=0;const b=$('dPlay');b.innerHTML='&#10074;&#10074; Pause';b.setAttribute('aria-pressed','true');$('insp').setAttribute('aria-live','off');selChanged();playT=setTimeout(tick,55);};
@@ -681,13 +691,13 @@ function moments(){const M=[[84,'7am'],[144,'Midday']];const sr=runs(i=>D.P[i]>C
  $('mChips').innerHTML=M.map(([i,n])=>`<button type="button" class="chip" data-m="${i}" aria-pressed="${i===S.sel}">${n}</button>`).join('');}
 function legend(){const has=k=>D.R.some(r=>parts(r)[k]>0.004);const L=[];
  L.push('<span><i class="lnk" style="background:var(--mag)"></i>Wholesale price</span>');
- if(has('own'))L.push('<span><i style="background:var(--batg)"></i>'+(S.batK>0?'Solar and battery':'Solar')+'</span>');
- if(has('grid'))L.push('<span><i style="background:var(--gridn)"></i>Grid, normal price</span>');
- L.push('<span><i class="lnk" style="background:var(--ceil)"></i>'+(S.batK>0?'Most solar and battery can give':'Most solar can give')+'</span>');
- L.push('<span><i style="background:var(--grid);opacity:.5"></i>Your cap, on top of that</span>');
+ if(has('sol'))L.push('<span><i style="background:var(--sol)"></i>Solar</span>');
+ if(has('bat'))L.push('<span><i style="background:var(--batg)"></i>Battery</span>');
+ if(has('grid'))L.push('<span><i style="background:var(--gridn)"></i>Grid</span>');
  if(has('cov'))L.push('<span><i style="background:var(--grid)"></i>Grid in a spike, covered by the cap ($1)</span>');
  if(has('over'))L.push('<span><i style="background:var(--over)"></i>Grid in a spike, above the cap: spike price</span>');
  if(D.R.some(r=>r.ek>0.004))L.push('<span><i style="background:var(--exp)"></i>Sent to the grid</span>');
+ if(D.R.some(r=>r.gb>0.05))L.push('<span><i style="background:light-dark(#9333ea,#b77cf5)"></i>Battery charging from the grid</span>');
  if(runs(i=>D.P[i]>CAPP).length)L.push('<span><i class="band"></i>Spike: price above $1</span>');
  $('dLeg').innerHTML=L.join('');}
 function dtable(){let h='<tr><th>Hour</th><th>Price (highest)</th><th>Home used</th><th>From solar</th><th>From battery</th><th>From grid</th><th>Sent out</th>'+(S.batK>0?'<th>Battery at end</th>':'')+'</tr>';
@@ -737,7 +747,7 @@ function day(){
  $('appsN').textContent=APPS.filter(a=>S.apps[a.id]).map(a=>a.n==='TV'?a.n:a.n.toLowerCase()).join(', ');
  $('apps').innerHTML=APPS.map(a=>{const c=S.apps[a.id]||0;return `<button type="button" class="app" data-a="${a.id}" aria-pressed="${c>0}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[a.id]}</svg>${a.n}<small>${a.kw} kW${a.s?' '+a.s:''}</small>${a.multi&&c>0?'<span class="cnt">×'+c+'</span>':''}</button>`;}).join('');
  $('dAdjN').textContent=kw(S.solar)+' solar · '+(S.batK?S.batK+' kWh battery · '+kw(S.batP)+' output':'no battery');
- draw();insp();flow();storyTxt();moments();legend();dtable();window.wsDay={D,S};
+ draw();insp();flow();counters();storyTxt();moments();legend();dtable();window.wsDay={D,S};
  if(typeof PART==='undefined'||!PART||PART==='day')try{localStorage.setItem('wsDayS',JSON.stringify(DK.reduce((o,k)=>(o[k]=S[k],o),{})));}catch(e){}
  const saved=T.nocap-T.whole,fee=S.dcap*S.rates.fee;
  $('kpis').innerHTML=`<div><span>Grid usage</span><b>${kwh(T.grid)}</b></div><div><span>Wholesale usage cost</span><b>${m$(T.whole)}</b></div><div class="${saved>0.005?'good':''}"><span>Cap saved today</span><b>${m$(saved)}</b></div><div><span>Cap fee today</span><b>${m$(fee)}</b></div><div><span>Exports earned</span><b>${m$(T.expv)}</b></div><div class="${T.spikeKW>S.dcap+.05?'bad':'good'}"><span>Grid draw in spikes (peak)</span><b>${kw(T.spikeKW)}</b></div>`;
