@@ -463,7 +463,7 @@ details.ans p{margin:8px 0 0}
     <div class="sec2">
       <h2>One 5-minute block</h2>
       <p class="tip">The whole plan in one picture. Move the price and see what the cap does. Every bill is 288 of these a day.</p>
-      <iframe class="pgf" data-src="playground.html?part=block" title="One 5-minute block" loading="lazy"></iframe>
+      <iframe class="pgf" data-src="playground.html?v=20261204&part=block" title="One 5-minute block" loading="lazy"></iframe>
     </div>
   </div>
   <div class="wrap">
@@ -557,7 +557,7 @@ details.ans p{margin:8px 0 0}
       <p class="tip">Not sure? Suggest one together below. If they have their meter data, that's the most accurate way.</p>
       <details class="meterd" id="meterD"><summary>Use the customer's meter data <small>(most accurate)</small></summary>
         <p class="tip" style="margin:10px 0 4px">Load their usage file. You'll see how much they buy from the grid each day, the cap we'd suggest from their evenings, and how often they went over it.</p>
-        <iframe class="pgf" data-src="playground.html?part=meter" title="Suggest a cap from meter data" loading="lazy"></iframe>
+        <iframe class="pgf" data-src="playground.html?v=20261204&part=meter" title="Suggest a cap from meter data" loading="lazy"></iframe>
       </details>
 
       <div class="helper" id="calc">
@@ -667,7 +667,7 @@ details.ans p{margin:8px 0 0}
       <h1>A day on WholeSave</h1>
       <p>Pick a customer story and press Play. The top shows the price, the middle shows where the home's power comes from, and the bottom shows the battery. Tap the chart to stop on any five minutes.</p>
     </div>
-    <iframe class="pgf" data-src="playground.html?part=day" title="A day on WholeSave" loading="lazy"></iframe>
+    <iframe class="pgf" data-src="playground.html?v=20261204&part=day" title="A day on WholeSave" loading="lazy"></iframe>
   </div>
 </section>
 
@@ -677,7 +677,7 @@ details.ans p{margin:8px 0 0}
       <h1>Jargon</h1>
       <p>Every word agents and customers trip on, with a line to explain it to a customer.</p>
     </div>
-    <iframe class="pgf" data-src="playground.html?part=jargon" title="Jargon" loading="lazy"></iframe>
+    <iframe class="pgf" data-src="playground.html?v=20261204&part=jargon" title="Jargon" loading="lazy"></iframe>
   </div>
 </section>
 
@@ -687,7 +687,7 @@ details.ans p{margin:8px 0 0}
       <h1>Bill estimate</h1>
       <p>Turns the day from "A day on WholeSave" into a bill, plus the fixed cost each day and how much the customer would need to sell to cover it. Use the rates from the customer's quote.</p>
     </div>
-    <iframe class="pgf" data-src="playground.html?part=bill" title="Bill estimate" loading="lazy"></iframe>
+    <iframe class="pgf" data-src="playground.html?v=20261204&part=bill" title="Bill estimate" loading="lazy"></iframe>
   </div>
 </section>
 
@@ -891,7 +891,7 @@ details.ans p{margin:8px 0 0}
     var d=e.data||{}; var fr=[].slice.call(document.querySelectorAll('iframe.pgf')).filter(function(f){ return f.contentWindow===e.source; })[0];
     if(d.wsH&&fr){ fr.style.height=(d.wsH+4)+'px'; if(fr.getAttribute('data-src').indexOf('meter')>=0||fr.getAttribute('data-src').indexOf('bill')>=0) fr.contentWindow.postMessage({wsFee:FEE},'*'); }
     if(d.wsCap){ var v=Math.max(0.1,Math.round(+d.wsCap*10)/10); C.pick='custom'; C.custom=v; renderCap(); $('calc').scrollIntoView({block:'start'}); }
-    if(d.wsGo==='jargon'){ var f=$('p-jx').querySelector('iframe'); f.setAttribute('src','playground.html?part=jargon#'+(d.id||'')); showTab(5); }
+    if(d.wsGo==='jargon'){ var f=$('p-jx').querySelector('iframe'); f.setAttribute('src','playground.html?v=20261204&part=jargon#'+(d.id||'')); showTab(5); }
   });
   $('meterD').addEventListener('toggle',function(){ if(this.open) loadFrames(this); });
   $('toPrac').addEventListener('click',function(){ showTab(3); });
