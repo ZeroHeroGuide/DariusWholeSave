@@ -454,6 +454,9 @@ details.meterd{border:2px solid var(--pink);border-radius:12px;background:var(--
 details.meterd>summary small,details.spkbox>summary small{font-family:var(--body);font-weight:500;font-size:.85rem;color:var(--muted)}
 details.spkbox>summary{color:var(--lab-ink)}
 details.spkbox>summary small{color:var(--lab-muted)}
+.billed{display:block;font-size:.82rem;opacity:.75;margin-top:2px}
+.kwcard ul{margin:4px 0 8px;padding-left:20px}
+.kwcard li{margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -721,7 +724,7 @@ details.spkbox>summary small{color:var(--lab-muted)}
     <div class="card"><h3>The cap in one line</h3><p>A <b>3 kW cap</b> protects a home pulling up to <b>3 kW</b> from the grid (on average across each five minutes) during a spike. Anything above that pays the live price. In energy terms that's 3 ÷ 12 = 0.25 kWh per five minutes, which is how GloBird's FAQ explains it.</p></div>
     <div class="card"><h3>Must-haves</h3><p>Everyone: smart meter (30-minute or shorter intervals), no extra AEMO-registered meter with its own NMI, no payment difficulty or hardship help in the last 12 months, no life support, email communications. Residential: account holder is a person and a sophisticated investor, or not a pensioner or retiree, no concession and income over $80,000 a year (excluding super). Business: valid ABN, business tariff (single rate or time of use), direct debit.</p></div>
     <div class="card"><h3>GloBird app</h3><p>Live price, forecast and cap demand on the WholeSave screen. Price alerts (high and low). With a linked battery: price-driven control rules to charge or discharge at set prices.</p></div>
-    <div class="card"><h3>kW vs kWh</h3><p><b>kW</b> is how fast power is used right now. <b>kWh</b> is how much over time. The cap is in kW. If a customer thinks "a 1.2 kW cap covers 1.2 kWh", explain that it covers 0.1 kWh each five minutes, the same as a home pulling 1.2 kW the whole time.</p></div>
+    <div class="card kwcard"><h3>kW or kWh? Agents only need kW</h3><p>They're the same cap, shown in two units.</p><ul><li><b>1.5 kW</b> is the cap the customer picks, the number on the quote, and what the daily cap fee is charged on.</li><li><b>0.13 kWh every five minutes</b> is how that same 1.5 kW is applied on the bill: 1.5 kW running for 5 minutes = 1.5 ÷ 12 = 0.13 kWh. GloBird's FAQ explains it that way.</li></ul><p><b>Talk in kW only.</b> Use the ÷ 12 line in just two situations:</p><ul><li>The customer reads their app or meter data in kWh per 5 minutes. Multiply by 12 to get kW.</li><li>The customer asks "so 1.5 kW covers 1.5 kWh?" No: it covers 0.13 kWh in each 5 minutes, all day long.</li></ul></div>
     <div class="card"><h3>The battery: output is not the same as inverter size</h3><p>Two separate limits decide how much power a battery can give: the <b>inverter's rating</b> and the <b>battery's own maximum discharge rating</b>. The lower one wins. A small battery on a big inverter can't use the full inverter. Real output also drops when it's cold or the battery is low, and a hybrid shares its limit with solar in the day. Storage (kWh) is how long it lasts, not how much it gives at once. The calculator plans on 80% of the inverter size as a safe rule of thumb, or uses the real output if the customer can read it from their spec sheet or app.</p></div>
     <div class="card"><h3>Exports</h3><p>Solar exports are paid on the terms in the quote. Where the quote uses a wholesale export rate, exporting when prices are negative costs money, so price rules in the app should charge the battery instead.</p></div>
     <div class="card"><h3>The cap fee</h3><p>A small daily fee for each kW of cap, spike or not. The rate is on the quote.</p></div>
@@ -1005,7 +1008,7 @@ details.spkbox>summary small{color:var(--lab-muted)}
     $('capOpts').innerHTML=opts.filter(function(o,i){ return !(s<=0.1&&i===0); }).map(function(o){
       return '<button type="button" class="copt" data-pick="'+o.k+'" aria-pressed="'+(o===pick)+'"><small>'+o.t+'</small><b>'+kw(o.v)+'</b><small>about '+money(o.v*FEE)+' a day</small></button>'; }).join('');
     $('sugOut').textContent=kw(sug);
-    $('capR').value=sug; $('vCapR').textContent=kw(sug); var k5=sug/12; $('hCapR').textContent='Covers '+k5.toFixed(k5<0.01?3:2)+' kWh in every five minutes ('+r1(sug)+' ÷ 12) · about '+money(sug*FEE)+' a day';
+    $('capR').value=sug; $('vCapR').textContent=kw(sug); var k5=sug/12; $('hCapR').innerHTML='About '+money(sug*FEE)+' a day. <span class="billed">How it\'s billed: '+k5.toFixed(k5<0.01?3:2)+' kWh in every five minutes ('+r1(sug)+' ÷ 12). Talk to the customer in kW.</span>';
     var cover=sug>=grid-1e-9;
     renderSpk(grid,load,sug);
     renderLoadDay(inv*($('realChk').checked?1:0.8),sug,$('flatChk').checked);
