@@ -457,6 +457,79 @@ details.spkbox>summary small{color:var(--lab-muted)}
 .billed{display:block;font-size:.82rem;opacity:.75;margin-top:2px}
 .kwcard ul{margin:4px 0 8px;padding-left:20px}
 .kwcard li{margin-bottom:4px}
+/* ---- training rebuild ---- */
+.zstep{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:18px 20px;margin:14px 0}
+.zstep>h2{font-size:1.5rem;display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.zstep>h2 i{font-style:normal;flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--pink);color:var(--on-pink);font-size:1.1rem}
+.zstep p{max-width:66ch}
+.zpair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.zpair>div{border-radius:10px;padding:12px 14px;background:var(--paper);border-top:4px solid var(--c,var(--pink))}
+.zpair b.big{display:block;font-family:var(--display);font-size:1.7rem;line-height:1.1;color:var(--c,var(--pink))}
+.zpair p{margin:4px 0 0;font-size:.95rem}
+.zpair.three{grid-template-columns:repeat(3,1fr)}
+.zeq{font-family:var(--display);font-weight:700;font-size:1.25rem;background:var(--pink-soft);border-radius:10px;padding:10px 14px;margin:10px 0}
+.zeq small{display:block;font-family:var(--body);font-weight:500;font-size:.9rem;color:var(--muted)}
+details.zchk{margin-top:12px;border:1px dashed var(--pink);border-radius:10px;padding:10px 14px}
+details.zchk>summary{cursor:pointer;font-weight:700;color:var(--pink)}
+details.zchk>summary::before{content:"Check yourself: ";color:var(--muted);font-weight:600}
+details.zchk p{margin:8px 0 0}
+.zscen{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:18px 20px;margin:16px 0}
+.zscen>h2{font-size:1.55rem;margin-bottom:4px}
+.zscen>p.lead{color:var(--muted);margin-bottom:10px}
+.zcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.zcols>div{background:var(--paper);border-radius:10px;padding:12px 14px}
+.zcols h3{font-size:1.05rem;margin-bottom:6px}
+.zcols ul{margin:0;padding-left:20px}.zcols li{margin-bottom:5px;font-size:.96rem}
+.ztips{margin-top:12px;background:var(--pink-soft);border-radius:10px;padding:12px 14px}
+.ztips h3{font-size:1.05rem;margin-bottom:6px}
+.ztips ul{margin:0;padding-left:20px}.ztips li{margin-bottom:5px}
+.ztrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.ztrap>div{border:2px solid var(--spike);border-radius:10px;padding:10px 14px}
+.ztrap b{display:block;font-family:var(--display);font-size:1.15rem;color:var(--spike)}
+.ztrap p{margin:4px 0 0;font-size:.94rem}
+.zalert{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.zalert>div{border-radius:10px;padding:12px 14px;background:var(--paper);border-left:6px solid var(--c)}
+.zalert h3{font-size:1.15rem;color:var(--c);margin-bottom:6px}
+.zalert ul{margin:0;padding-left:20px}.zalert li{margin-bottom:5px;font-size:.96rem}
+.zfacts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.zfacts div{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
+.zfacts b{display:block;font-family:var(--display);font-size:1.35rem;color:var(--pink)}
+.zfacts span{font-size:.94rem;color:var(--muted)}
+.zlist{padding-left:22px}.zlist li{margin-bottom:6px}
+.zprog{height:14px;border-radius:99px;background:var(--rule);overflow:hidden;margin:8px 0 4px}
+.zprog i{display:block;height:100%;background:var(--pink);transition:width .3s}
+.zplan h3{font-size:1.15rem;margin:18px 0 6px}
+.zplan label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--rule);cursor:pointer}
+.zplan input{width:20px;height:20px;accent-color:var(--pink);flex:none;margin-top:2px}
+.zplan label.done span{color:var(--muted);text-decoration:line-through}
+.zpick{background:var(--surface);border:2px solid var(--pink);border-radius:12px;padding:14px 16px;margin:6px 0 16px}
+.zpick h3{font-size:1.2rem;margin-bottom:8px}
+.zopt{display:grid;gap:8px}
+.zopt button{text-align:left;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;font-weight:600}
+.zopt button small{display:block;font-weight:500;color:var(--muted)}
+.zopt button[aria-pressed="true"]{border:2px solid var(--pink);background:var(--pink-soft)}
+.zin{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.zin label{font-size:.95rem}
+.zin input{width:80px;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink)}
+.zres{font-family:var(--display);font-weight:700;font-size:1.3rem;margin:10px 0 4px}
+@media (max-width:700px){.zpair,.zpair.three,.zcols,.ztrap,.zalert,.zfacts{grid-template-columns:1fr}}
+.zin[hidden],#zpOut[hidden]{display:none}
+.zth{font-size:1.1rem;margin:16px 0 6px}
+.ztab{width:100%;border-collapse:collapse;font-size:.94rem}
+.ztab th{text-align:left;font-size:.78rem;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:2px solid var(--rule)}
+.ztab td{padding:8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.ztab td:last-child,.ztab th:last-child{text-align:right;white-space:nowrap;font-weight:700}
+.ztab tr.zt td{font-family:var(--display);font-weight:700;font-size:1.05rem;border-bottom:0}
+.ztab.cr td:last-child{color:var(--credit)}
+.zbill{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 10px}
+.zbill>div{flex:1 1 8em;background:var(--paper);border-radius:10px;padding:10px 14px}
+.zbill>i{font-style:normal;font-weight:800;font-size:1.4rem;color:var(--muted)}
+.zbill span{display:block;font-size:.82rem;color:var(--muted)}
+.zbill b{font-family:var(--display);font-size:1.6rem}
+.zbill .z{background:var(--pink-soft)}.zbill .z b{color:var(--pink)}
+.zbill small{display:block;color:var(--muted)}
+.zrow{grid-template-columns:repeat(3,1fr)}
+@media (max-width:700px){.zrow{grid-template-columns:1fr}.ztab{font-size:.86rem}}
 </style>
 </head>
 <body>
@@ -468,36 +541,31 @@ details.spkbox>summary small{color:var(--lab-muted)}
 <nav class="side" aria-label="Guide">
   <p class="grp">On a call</p>
   <button class="tab main" id="t-call" aria-controls="p-call">Call guide</button>
-  <button type="button" class="sbtn" id="openCalc">Cap calculator</button>
+  <button type="button" class="sbtn" id="openCalc" style="display:none">Cap calculator</button>
   <button class="tab" id="t-faq" aria-controls="p-faq">Customer questions</button>
   <p class="grp">Training</p>
-  <button class="tab" id="t-start" aria-controls="p-start">How WholeSave works</button>
-  <button class="tab" id="t-day" aria-controls="p-day">A day on WholeSave</button>
+  <button class="tab" id="t-basic" aria-controls="p-basic">1. WholeSave from zero</button>
+  <button class="tab" id="t-start" aria-controls="p-start">2. The 5-minute block</button>
+  <button class="tab" id="t-day" aria-controls="p-day">3. Scenarios</button>
+  <button class="tab" id="t-agent" aria-controls="p-agent">4. Agent checklist</button>
+  <p class="grp">Extras</p>
   <button class="tab" id="t-prac" aria-controls="p-prac">Practice mode</button>
   <button class="tab" id="t-jx" aria-controls="p-jx">Jargon</button>
-  <p class="grp">Extras</p>
   <button class="tab" id="t-bill" aria-controls="p-bill">Bill estimate</button>
 </nav>
 <main>
 <section class="panel" id="p-start" aria-labelledby="t-start" hidden>
   <div class="wrap">
     <div class="intro">
-      <h1>How WholeSave works</h1>
-      <p>New to WholeSave? Spend five minutes here and you'll be able to explain it to any customer.</p>
+      <h1>The 5-minute block</h1>
+      <p>Every bill is just 288 of these a day. Get this one picture and you understand WholeSave. Move the price, the usage and the cap and watch the bill line change.</p>
     </div>
-
-    <div class="big3">
-      <div><div class="em">⛽</div><h3>Live prices are like petrol prices</h3><p>The price of power changes every five minutes. Most of the time it's cheap, sometimes it's free or even negative, and once in a while it spikes.</p></div>
-      <div><div class="em">🛡️</div><h3>The cap is like insurance</h3><p>The customer picks how much grid power to protect. During a spike, that much is charged no more than $1 a kWh. They pay a small daily fee for it.</p></div>
-      <div><div class="em">🔋</div><h3>The battery is the hero</h3><p>It stores cheap power and runs the home when prices are high. The better the battery covers the home, the less the cap needs to do.</p></div>
-    </div>
+    <div class="zeq">Cap kW ÷ 12 = kWh covered in each 5 minutes<small>Try it: tap "Load the script example" ($2 price, 0.5 kWh, 3.6 kW cap). Then pick a price under $1, where the cap does nothing.</small></div>
   </div>
 
   <div class="wrap">
     <div class="sec2">
-      <h2>One 5-minute block</h2>
-      <p class="tip">The whole plan in one picture. Move the price and see what the cap does. Every bill is 288 of these a day.</p>
-      <iframe class="pgf" data-src="playground.html?part=block" title="One 5-minute block" loading="lazy"></iframe>
+            <iframe class="pgf" data-src="playground.html?part=block" title="One 5-minute block" loading="lazy"></iframe>
     </div>
   </div>
   <div class="lab2" hidden>
@@ -532,27 +600,6 @@ details.spkbox>summary small{color:var(--lab-muted)}
     </div>
   </div>
 
-  <div class="wrap">
-    <div class="sec2">
-      <h2>Myth or fact?</h2>
-      <p class="tip">Tap a card to flip it. These are the things customers (and new agents) get wrong most.</p>
-      <div class="myths" id="myths"></div>
-    </div>
-
-    <div class="sec2">
-      <h2>Remember these 3 things</h2>
-      <ol class="three3">
-        <li><b>Live prices</b> change every five minutes, from -$1 to $23.20 a kWh.</li>
-        <li><b>The battery</b> protects the home first. Its power (kW) matters more than its size (kWh).</li>
-        <li><b>The cap</b> protects whatever the home still pulls from the grid in a spike, at $1 a kWh.</li>
-      </ol>
-    </div>
-
-    <div class="sec2">
-      <div hidden><div id="quiz"></div><div class="score" id="quizScore" aria-live="polite"></div></div>
-      <p style="margin-top:6px"><button type="button" class="btn" id="toPrac">Test yourself in Practice mode</button> <button type="button" class="prghost" id="toCall">Go to the call guide</button></p>
-    </div>
-  </div>
 </section>
 
 
@@ -621,13 +668,25 @@ details.spkbox>summary small{color:var(--lab-muted)}
         <button type="button" class="btn" id="useKnown">Use it</button>
         <span id="knownMsg" class="warn" aria-live="polite"></span>
       </div>
-      <p class="tip">Not sure? Suggest one together below. If they have their meter data, that's the most accurate way.</p>
+      <p class="tip">Not sure? Ask the dinner-time question below. If they have their meter data, that's the most accurate way.</p>
+      <div class="zpick" id="zPick">
+        <h3>No number yet? Ask what happens at dinner time</h3>
+        <div class="zopt" role="group" aria-label="What happens at dinner time">
+          <button type="button" data-zp="cover" aria-pressed="false">The battery runs the whole home<small>Suggest the default 0.1 kW cap.</small></button>
+          <button type="button" data-zp="over" aria-pressed="false">The home sometimes needs more than the battery can give<small>Cap = home's biggest kW minus the battery's output.</small></button>
+          <button type="button" data-zp="flat" aria-pressed="false">The battery often runs flat by the evening<small>Cap = what the home runs in the evening, often 2 to 3 kW.</small></button>
+        </div>
+        <div class="zin" id="zpOver" hidden><label>Home's biggest load <input type="number" id="zpHome" min="0" step="0.5" value="12"> kW</label><label>Battery output <input type="number" id="zpBat" min="0" step="0.5" value="10"> kW</label></div>
+        <div class="zin" id="zpFlat" hidden><label>Home in the evening <input type="number" id="zpEve" min="0" step="0.5" value="2"> kW</label></div>
+        <div id="zpOut" hidden><p class="zres" id="zpRes"></p><p class="say" id="zpSay"></p><button type="button" class="btn" id="zpUse">Use this cap</button></div>
+      </div>
+
       <details class="meterd" id="meterD"><summary>Use the customer's meter data <small>(most accurate)</small></summary>
         <p class="tip" style="margin:10px 0 4px">Load their usage file. You'll see how much they buy from the grid each day, the cap we'd suggest from their evenings, and how often they went over it.</p>
         <iframe class="pgf" data-src="playground.html?part=meter" title="Suggest a cap from meter data" loading="lazy"></iframe>
       </details>
 
-      <div class="helper" id="calc">
+      <div class="helper" id="calc" style="display:none">
         <div class="calc-h"><h2>Cap calculator</h2><span>No meter data? Suggest a cap from what they'd run.</span></div>
         <h3>A typical day on WholeSave</h3>
         <p class="tip" style="margin-top:0">For this home: the appliances in B, the solar and battery in A, and the cap in C. Tap either chart to read any five minutes.</p>
@@ -639,7 +698,7 @@ details.spkbox>summary small{color:var(--lab-muted)}
         <div class="dlx-read" id="dlxRead" aria-live="polite"></div>
         <div class="dlx-kpi" id="dlxTot"></div>
         <p class="tip">Wholesale usage only. Network charges, daily supply, membership and the cap fee are on top.</p>
-        <button type="button" class="btn ghost" id="toDay" style="color:var(--lab-ink);border-color:var(--lab-ink)">Open this home in A day on WholeSave</button>
+        <button type="button" class="btn ghost" id="toDay" style="display:none;color:var(--lab-ink);border-color:var(--lab-ink)">Open this home in A day on WholeSave</button>
         <h3 style="margin-top:22px"><span class="lettr">A</span>How much power can the battery give?</h3>
         <p class="tip" style="margin-top:0">Tap the battery inverter size (installer paperwork or battery app). Not sure? Pick 5 kW. Battery storage in kWh is not the same thing.</p>
         <div class="chips" id="invChips" role="group" aria-label="Battery inverter size"></div>
@@ -738,15 +797,258 @@ details.spkbox>summary small{color:var(--lab-muted)}
 
 
 
-<section class="panel" id="p-day" aria-labelledby="t-day" hidden>
-  <div class="wrap wide">
+<section class="panel" id="p-basic" aria-labelledby="t-basic" hidden>
+  <div class="wrap">
     <div class="intro">
-      <h1>A day on WholeSave</h1>
-      <p>Pick a customer story and watch the day play out. Every bar is 5 minutes. Change the solar, battery or appliances to match the customer, and the chart follows.</p>
+      <h1>WholeSave from zero</h1>
+      <p>Eight short steps for someone who knows nothing about solar, batteries or the wholesale market. Go through them in order. Each one ends with a question to check you've got it.</p>
     </div>
-    <iframe class="pgf" data-src="playground.html?part=day" title="A day on WholeSave" loading="lazy"></iframe>
+
+    <div class="zstep"><h2><i>1</i>kW and kWh: speed and distance</h2>
+      <p>Power has two numbers, just like a car trip.</p>
+      <div class="zpair">
+        <div style="--c:var(--pink)"><b class="big">kW = how fast</b><p>A rate, like km/h. A kettle runs at about 2 kW. Solar size, battery output and the cap are all kW.</p></div>
+        <div style="--c:#2563eb"><b class="big">kWh = how much</b><p>An amount, like km travelled. Battery storage and everything on the bill are kWh.</p></div>
+      </div>
+      <div class="zeq">kW × hours = kWh<small>A 2 kW kettle running for half an hour uses 2 × 0.5 = 1 kWh. Like 60 km/h for 2 hours = 120 km.</small></div>
+      <details class="zchk"><summary>A battery stores 40 kWh. The home runs at 2 kW. How long does it last?</summary><p><b>20 hours.</b> 40 kWh ÷ 2 kW = 20 hours.</p></details>
+    </div>
+
+    <div class="zstep"><h2><i>2</i>Solar makes power in the day</h2>
+      <p>Panels turn sunlight into power. More sun, more power. Nothing at night.</p>
+      <div class="zpair three">
+        <div style="--c:#c78a00"><b class="big">☀️ Midday</b><p>An 11 kW system makes up to about 9 kW on a good day.</p></div>
+        <div style="--c:#c78a00"><b class="big">⛅ Cloudy</b><p>Much less. The battery may not fill up.</p></div>
+        <div style="--c:#c78a00"><b class="big">🌙 Night</b><p>Zero. The home runs on the battery or the grid.</p></div>
+      </div>
+      <p>Solar goes to the home first, then fills the battery, then any extra goes out to the grid.</p>
+      <details class="zchk"><summary>It's 9pm. Where does the home's power come from?</summary><p><b>The battery, or the grid if the battery is empty.</b> Solar makes nothing at night.</p></details>
+    </div>
+
+    <div class="zstep"><h2><i>3</i>A battery has two numbers</h2>
+      <div class="zpair">
+        <div style="--c:#15803d"><b class="big">🔋 40 kWh storage</b><p>How <b>long</b> it lasts. The size of the tank.</p></div>
+        <div style="--c:#15803d"><b class="big">⚡ 10 kW output</b><p>How <b>much</b> it can give at once. The width of the hose.</p></div>
+      </div>
+      <p>So a battery lets the home down in only two ways:</p>
+      <div class="ztrap">
+        <div><b>It runs flat (kWh)</b><p>The tank is empty, so the whole home comes from the grid.</p></div>
+        <div><b>The home needs more than its output (kW)</b><p>Home needs 12 kW, battery gives 10 kW, so 2 kW comes from the grid.</p></div>
+      </div>
+      <details class="zchk"><summary>Home needs 11 kW. Battery output is 10 kW and it's half full. What comes from the grid?</summary><p><b>1 kW.</b> Being half full doesn't matter. The battery can only give 10 kW at once.</p></details>
+    </div>
+
+    <div class="zstep"><h2><i>4</i>The grid and the wholesale market</h2>
+      <p>Power stations, wind and solar farms sell into one big market. <b>AEMO</b> sets a new price <b>every 5 minutes</b>. That's 288 prices a day. Think petrol prices, but changing every 5 minutes.</p>
+      <div class="zpair three">
+        <div style="--c:#0f7a46"><b class="big">Below zero</b><p>Sunny middle of the day. Too much solar, so you're paid to use power.</p></div>
+        <div style="--c:var(--pink)"><b class="big">Cheap</b><p>Most of the time. A few cents to around 30c a kWh.</p></div>
+        <div style="--c:#e08600"><b class="big">Spike</b><p>Hot or cold evenings, briefly. Can go above $20 a kWh, up to the market cap of $23.20.</p></div>
+      </div>
+      <details class="zchk"><summary>When is power most likely to be free or below zero?</summary><p><b>Sunny middle of the day</b>, when there's lots of solar on the grid.</p></details>
+    </div>
+
+    <div class="zstep"><h2><i>5</i>What WholeSave is</h2>
+      <p>On most plans the retailer sets one price and takes the risk. <b>On WholeSave the customer pays the live wholesale price</b> for the power they take from the grid, every 5 minutes.</p>
+      <div class="zpair">
+        <div style="--c:var(--pink)"><b class="big">They pay</b><p>Daily charge, $22 a month membership, network usage charges, the live wholesale price, and a small cap fee if they choose a cap.</p></div>
+        <div style="--c:#0f7a46"><b class="big">They win</b><p>Cheap or below-zero prices most of the time, and power they export earns the wholesale price at that moment.</p></div>
+      </div>
+      <details class="zchk"><summary>Who decides the price the customer pays for grid power?</summary><p><b>The wholesale market</b>, every 5 minutes. Not GloBird.</p></details>
+    </div>
+
+    <div class="zstep"><h2><i>6</i>The cap is insurance</h2>
+      <p>The customer picks a cap in <b>kW</b>. In a spike (price above $1), grid power up to the cap costs no more than <b>$1 a kWh</b>. Anything above the cap pays the live price. They pay a small fee per kW every day, spike or not.</p>
+      <div class="zeq">Cap kW ÷ 12 = kWh covered in each 5 minutes<small>A 1 kW cap covers 0.083 kWh in every 5-minute block. Default on a quote is 0.1 kW. It can change once a quarter.</small></div>
+      <details class="zchk"><summary>The price is 80c. What does the cap do?</summary><p><b>Nothing.</b> It only kicks in when the price is above $1.</p></details>
+    </div>
+
+    <div class="zstep"><h2><i>7</i>What lands on the bill</h2>
+      <p>A real 13-day bill from a Victorian customer with a 0.1 kW cap (9 to 21 August 2026, personal details removed). Prices include GST. Rates differ by state and network, so always quote from the portal.</p>
+      <h3 class="zth">Costs: what they pay</h3>
+      <table class="ztab"><thead><tr><th>Line on the invoice</th><th>How it's worked out</th><th>This bill</th></tr></thead><tbody>
+        <tr><td><b>Daily charge</b></td><td>Every day, even with zero usage. 13 × $0.583</td><td>$7.58</td></tr>
+        <tr><td><b>Membership fee</b></td><td>$22 a month for wholesale prices. 13 × $0.72127</td><td>$9.38</td></tr>
+        <tr><td><b>Wholesale cap charge</b></td><td>Cap kW × fee × days. 0.1 kW × $0.231 × 13</td><td>$0.30</td></tr>
+        <tr><td><b>Wholesale usage</b></td><td>Grid kWh × the average 5-minute price they paid, plus small loss adjustments. 547.68 kWh at about 3.8c</td><td>$22.30</td></tr>
+        <tr><td><b>Solar soak usage</b> (VIC only)</td><td>Network charge, 11am to 4pm. 497.68 kWh × 2.75c</td><td>$13.69</td></tr>
+        <tr><td><b>Off-peak usage</b></td><td>Network charge, 9pm to 11am. 49.81 kWh × 7.59c</td><td>$3.78</td></tr>
+        <tr><td><b>Peak usage</b></td><td>Network charge, 4pm to 9pm. 0.20 kWh × 31.35c</td><td>$0.06</td></tr>
+        <tr class="zt"><td colspan="2">Total costs</td><td>$57.09</td></tr>
+      </tbody></table>
+      <h3 class="zth">Credits: what they earn back from the market</h3>
+      <table class="ztab cr"><thead><tr><th>Line on the invoice</th><th>How they earn it</th><th>This bill</th></tr></thead><tbody>
+        <tr><td><b>Wholesale export</b></td><td>Power sent to the grid earns the wholesale price at that moment. 28.97 kWh at about 2.6c</td><td>-$0.80</td></tr>
+        <tr><td><b>Feed-in</b></td><td>The feed-in rate on their quote. 4.16 kWh × 3c, 24.52 kWh × 0.1c</td><td>-$0.14</td></tr>
+        <tr><td><b>Below-zero prices</b></td><td>Not a separate line: grid power bought below zero lowers the wholesale usage line, sometimes to a credit.</td><td>in usage</td></tr>
+        <tr><td><b>Cap in a spike</b></td><td>Not a separate line either: it keeps covered usage at $1 a kWh, so the usage line stays low.</td><td>in usage</td></tr>
+        <tr class="zt"><td colspan="2">Total credits</td><td>-$0.94</td></tr>
+      </tbody></table>
+      <div class="zbill">
+        <div><span>Costs</span><b>$57.09</b></div><i>−</i><div><span>Credits</span><b id="zbCr">$0.94</b></div><i>=</i><div class="z"><span>The bill</span><b id="zbTot">$56.15</b><small id="zbDay">about $4.32 a day</small></div>
+      </div>
+      <p class="tip" style="margin-bottom:6px"><b>What if they sold in evening spikes?</b> Each 10-minute $5 spike with 8 kW spare sells 1.33 kWh, about $6.67.</p>
+      <div class="zopt zrow" role="group" aria-label="Spikes sold into">
+        <button type="button" data-zs="0" aria-pressed="true">The real bill</button>
+        <button type="button" data-zs="2" aria-pressed="false">+ sold in 2 spikes</button>
+        <button type="button" data-zs="4" aria-pressed="false">+ sold in 4 spikes</button>
+      </div>
+      <p class="tip" style="margin-top:8px">Why this bill was low: 91% of their grid usage was in the cheap middle of the day, so they paid under 4c a kWh on average. The cap cost 30c for the whole bill. Spike selling is an example only; real spikes and prices vary.</p>
+      <details class="zchk"><summary>Which two lines are charged even if the customer uses no grid power at all?</summary><p><b>The daily charge and the membership fee</b>, plus the cap charge if they have a cap.</p></details>
+    </div>
+
+    <div class="zstep"><h2><i>8</i>Who it suits</h2>
+      <ul class="zlist">
+        <li>✅ <b>Solar and a large battery</b>, and they like checking their app and shifting usage.</li>
+        <li>❌ <b>No battery:</b> FullHouse or GloHome instead.</li>
+        <li>❌ <b>Battery, but they want set and forget:</b> ZeroHero instead.</li>
+      </ul>
+      <p>The battery is the hero. The better it covers the home, the less the cap needs to do.</p>
+      <details class="zchk"><summary>A caller has solar but no battery. Do you pitch WholeSave?</summary><p><b>No.</b> Without a battery they can't avoid spikes. Offer FullHouse or GloHome.</p></details>
+    </div>
+  </div>
+    <div class="wrap">
+    <div class="sec2">
+      <h2>Myth or fact?</h2>
+      <p class="tip">Tap a card to flip it. These are the things customers (and new agents) get wrong most.</p>
+      <div class="myths" id="myths"></div>
+    </div>
+
+    <div class="sec2">
+      <h2>Remember these 3 things</h2>
+      <ol class="three3">
+        <li><b>Live prices</b> change every five minutes, from -$1 to $23.20 a kWh.</li>
+        <li><b>The battery</b> protects the home first. Its power (kW) matters more than its size (kWh).</li>
+        <li><b>The cap</b> protects whatever the home still pulls from the grid in a spike, at $1 a kWh.</li>
+      </ol>
+    </div>
+
+  </div>
+
+</section>
+
+
+<section class="panel" id="p-day" aria-labelledby="t-day" hidden>
+  <div class="wrap">
+    <div class="intro">
+      <h1>Scenarios</h1>
+      <p>The three things customers ask about most: staying off the grid, selling to the grid, and what to do when the app sends a price alert. For each one: what the customer does, what the plan gives them, and tips to pass on. Then three real days to play with.</p>
+    </div>
+
+    <div class="zscen"><h2>🔋 1. Staying off the grid</h2>
+      <p class="lead">Every kWh the battery covers is a kWh they don't buy at the live price. The battery fails in only two ways:</p>
+      <div class="ztrap">
+        <div><b>Running flat (kWh)</b><p>Battery empty before the sun comes back, so the home buys from the grid, maybe in a spike.</p></div>
+        <div><b>Going over the output (kW)</b><p>Too many big appliances at once. Above 10 kW, the rest comes from the grid.</p></div>
+      </div>
+      <div class="zcols">
+        <div><h3>What the customer does</h3><ul>
+          <li>Runs the dishwasher, washer, dryer, hot water and EV in the middle of the day, on solar.</li>
+          <li>Spreads big appliances out in the evening instead of running them all at once.</li>
+          <li>Keeps a reserve so the battery lasts until sunrise.</li>
+          <li>On cloudy days, tops up the battery when the price is low.</li></ul></div>
+        <div><h3>What the plan gives them</h3><ul>
+          <li>Live price and forecast in the GloBird app.</li>
+          <li>Price rules for a linked battery: charge from the grid when the price is at or below a number they set.</li>
+          <li>The cap covers whatever still comes from the grid in a spike, up to the cap.</li></ul></div>
+      </div>
+      <div class="ztips"><h3>Tips to tell the customer</h3><ul>
+        <li>"Don't run the oven, aircon, dryer and kettle together at 6pm. One at a time keeps you on the battery."</li>
+        <li>"If it's going to be cloudy, charge the battery when the price drops, so you aren't empty at night."</li>
+        <li>"Know your battery's output. If your home can go over it, that gap is the cap you need."</li></ul></div>
+    </div>
+
+    <div class="zscen"><h2>💰 2. Selling to the grid</h2>
+      <p class="lead">Power they send to the grid earns the wholesale price for that 5 minutes. High price, good pay. Below zero, it costs them.</p>
+      <div class="zeq">Battery output is shared: home first, the rest is sold<small>10 kW battery, home using 2 kW → 8 kW sold. 8 ÷ 12 = 0.67 kWh every 5 minutes. A 10-minute $5 spike = 1.33 kWh ≈ $6.67, before loss factors.</small></div>
+      <div class="zcols">
+        <div><h3>What the customer does</h3><ul>
+          <li>Sells when the price is high, usually evening spikes.</li>
+          <li>Sets a level to stop selling at, so there's enough left for the night.</li>
+          <li>Doesn't export when the price is below zero. Charges the battery or uses the power instead.</li></ul></div>
+        <div><h3>What the plan gives them</h3><ul>
+          <li>Exports paid at the wholesale price for each 5 minutes (shown on the bill as wholesale export).</li>
+          <li>Price rules for a linked battery: discharge when the price is at or above a number they set, and stop at a battery level they set.</li></ul></div>
+      </div>
+      <div class="ztips"><h3>Tips to tell the customer</h3><ul>
+        <li>"Selling at 6pm, then buying back at 9pm in another spike, is the worst result. Always keep enough for the night."</li>
+        <li>"Your battery can only give its output once. Whatever the home is using comes off what you can sell."</li>
+        <li>"When the price is below zero, don't export. Soak it up instead."</li></ul></div>
+    </div>
+
+    <div class="zscen"><h2>🔔 3. When the app sends a price alert</h2>
+      <p class="lead">The GloBird app can alert them when the price goes very high or very low. Alerts only tell them. The battery and the cap do the protecting.</p>
+      <div class="zalert">
+        <div style="--c:#e08600"><h3>Price is super high</h3><ul>
+          <li>Let the battery run the home, and sell what's spare.</li>
+          <li>Switch off or delay big appliances: dryer, oven, EV, pool pump.</li>
+          <li>Don't charge the battery from the grid now.</li>
+          <li>The cap covers grid power up to the cap at $1.</li></ul></div>
+        <div style="--c:#0f7a46"><h3>Price is super low or below zero</h3><ul>
+          <li>Charge the battery from the grid.</li>
+          <li>Run the dishwasher, washer, hot water or EV now.</li>
+          <li>Don't export: below zero, exporting costs money.</li></ul></div>
+      </div>
+      <div class="ztips"><h3>Tips to tell the customer</h3><ul>
+        <li>"Set a high alert at $1 and a low alert at zero, so you hear about the moments that matter."</li>
+        <li>"Price rules do this for you automatically once the battery is linked, even when you're asleep or at work."</li>
+        <li>"Check the forecast the night before a very hot or very cold day."</li></ul></div>
+    </div>
+
+    <div class="sec2"><h2>Three real days</h2>
+      <p class="tip">The same home every time: 11 kW solar, 40 kWh storage, 10 kW battery output. Change the cap on each one and see whether it pays.</p></div>
+    <iframe class="pgf" data-src="playground.html?part=examples" title="Three real days" loading="lazy"></iframe>
   </div>
 </section>
+
+
+<section class="panel" id="p-agent" aria-labelledby="t-agent" hidden>
+  <div class="wrap">
+    <div class="intro">
+      <h1>Agent checklist</h1>
+      <p>What every agent must know, and a learning plan to tick off. Your ticks are saved on this device.</p>
+    </div>
+
+    <div class="sec2"><h2>Numbers to know by heart</h2>
+      <div class="zfacts">
+        <div><b>5 minutes</b><span>A new wholesale price, 288 a day</span></div>
+        <div><b>-$1 to $23.20</b><span>Price range per kWh. Can go above $20</span></div>
+        <div><b>$1 a kWh</b><span>The cap price. Only works above $1</span></div>
+        <div><b>kW ÷ 12</b><span>kWh covered by the cap in each 5 minutes</span></div>
+        <div><b>0.1 kW</b><span>Default cap on a quote. Changes once a quarter</span></div>
+        <div><b>$22 a month</b><span>Membership, charged as $0.72127 a day</span></div>
+      </div>
+    </div>
+
+    <div class="sec2"><h2>Always on every call</h2>
+      <ul class="zlist">
+        <li>Qualify first: solar, a battery, and happy to watch prices.</li>
+        <li>Cover all three key features: how the price works, the cap, and the risk.</li>
+        <li>Say prices can go above $20 a kWh.</li>
+        <li>Suggest a cap. Never tell them which cap to have.</li>
+        <li>Read the cap back and get a clear yes before ticking the acknowledgement.</li>
+        <li>Talk only about WholeSave, never other retailers.</li>
+      </ul>
+    </div>
+
+    <div class="sec2"><h2>Mistakes to avoid</h2>
+      <ul class="zlist">
+        <li>"1 kW covers 1 kWh." No: 1 kW covers 0.083 kWh in each 5 minutes.</li>
+        <li>"The cap covers the whole bill." No: only grid power up to the cap, in a spike.</li>
+        <li>Pitching WholeSave to someone without a battery.</li>
+        <li>Skipping the risk, or ticking the box before the customer says yes.</li>
+      </ul>
+    </div>
+
+    <div hidden><div id="quiz"></div><div class="score" id="quizScore" aria-live="polite"></div></div>
+    <div class="sec2 zplan"><h2>Learning plan</h2>
+      <div class="zprog"><i id="zProg"></i></div><p class="tip" id="zProgTxt"></p>
+      <div id="zPlan"></div>
+      <p style="margin-top:14px"><button type="button" class="btn" id="toPrac">Test yourself in Practice mode</button> <button type="button" class="prghost" id="toCall">Go to the call guide</button> <button type="button" class="prghost" id="zReset">Clear my ticks</button></p>
+    </div>
+  </div>
+</section>
+
 
 <section class="panel" id="p-jx" aria-labelledby="t-jx" hidden>
   <div class="wrap">
@@ -762,7 +1064,7 @@ details.spkbox>summary small{color:var(--lab-muted)}
   <div class="wrap wide">
     <div class="intro">
       <h1>Bill estimate</h1>
-      <p>Turns the day from "A day on WholeSave" into a bill, plus the fixed cost each day and how much the customer would need to sell to cover it. Use the rates from the customer's quote.</p>
+      <p>Turns a sample spike day into a bill, plus the fixed cost each day and how much the customer would need to sell to cover it. Use the rates from the customer's quote.</p>
     </div>
     <iframe class="pgf" data-src="playground.html?part=bill" title="Bill estimate" loading="lazy"></iframe>
   </div>
@@ -807,7 +1109,7 @@ details.spkbox>summary small{color:var(--lab-muted)}
   var FEE=0.374;
   function kw(v){ return (v%1?v.toFixed(1):v.toFixed(0))+' kW'; }
 
-  var tabs=[$('t-start'),$('t-call'),$('t-faq'),$('t-prac'),$('t-day'),$('t-jx'),$('t-bill')], panels=[$('p-start'),$('p-call'),$('p-faq'),$('p-prac'),$('p-day'),$('p-jx'),$('p-bill')];
+  var tabs=[$('t-start'),$('t-call'),$('t-faq'),$('t-prac'),$('t-day'),$('t-jx'),$('t-bill'),$('t-basic'),$('t-agent')], panels=[$('p-start'),$('p-call'),$('p-faq'),$('p-prac'),$('p-day'),$('p-jx'),$('p-bill'),$('p-basic'),$('p-agent')];
   function showTab(i){ tabs.forEach(function(t,k){ if(k===i) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current'); panels[k].hidden=k!==i; }); loadFrames(panels[i]); try{ localStorage.setItem('wsTab3',i); }catch(e){} window.scrollTo(0,0); }
   function loadFrames(el){ if(el) el.querySelectorAll('iframe.pgf[data-src]').forEach(function(f){ if(!f.getAttribute('src')) f.setAttribute('src',f.getAttribute('data-src')); }); }
   tabs.forEach(function(t,i){ t.addEventListener('click',function(){ showTab(i); }); });
@@ -1134,7 +1436,7 @@ details.spkbox>summary small{color:var(--lab-muted)}
   /* embedded playground parts: auto height, cap suggestions, jargon links */
   window.addEventListener('message',function(e){
     var d=e.data||{}; var fr=[].slice.call(document.querySelectorAll('iframe.pgf')).filter(function(f){ return f.contentWindow===e.source; })[0];
-    if(d.wsH&&fr){ fr.style.height=(d.wsH+4)+'px'; if(fr.getAttribute('data-src').indexOf('meter')>=0||fr.getAttribute('data-src').indexOf('bill')>=0) fr.contentWindow.postMessage({wsFee:FEE},'*'); }
+    if(d.wsH&&fr){ fr.style.height=(d.wsH+4)+'px'; if(/meter|bill|examples/.test(fr.getAttribute('data-src'))) fr.contentWindow.postMessage({wsFee:FEE},'*'); }
     if(d.wsCap){ var v=Math.max(0.1,Math.round(+d.wsCap*10)/10); C.pick='custom'; C.custom=v; renderCap(); $('calc').scrollIntoView({block:'start'}); }
     if(d.wsGo==='jargon'){ var f=$('p-jx').querySelector('iframe'); f.setAttribute('src','playground.html?part=jargon#'+(d.id||'')); showTab(5); }
   });
@@ -1644,7 +1946,7 @@ details.spkbox>summary small{color:var(--lab-muted)}
   $('prLoud').addEventListener('change',function(){ if(PR.picked===null){ PR.shown=!$('prLoud').checked; prRender(); } });
   prStart();
   renderFit(); renderCap(); renderFaq(); go(0);
-  (function(){ var s=1; try{ var v=localStorage.getItem('wsTab3'); if(v!==null) s=+v; }catch(e){} showTab(s>=0&&s<7?s:1); })();
+  (function(){ var s=1; try{ var v=localStorage.getItem('wsTab3'); if(v!==null) s=+v; }catch(e){} showTab(s>=0&&s<9?s:1); })();
 })();
 </script>
 <script>
@@ -1710,5 +2012,51 @@ details.spkbox>summary small{color:var(--lab-muted)}
   mo.observe(document.body,{childList:true,subtree:true,characterData:true});
 })();
 </script>
+<script>
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  /* simple cap picker */
+  var mode='';
+  function capStr(v){ return (Math.round(v*10)/10)+' kW'; }
+  function pick(){
+    document.querySelectorAll('[data-zp]').forEach(function(b){ b.setAttribute('aria-pressed',String(b.dataset.zp===mode)); });
+    $('zpOver').hidden=mode!=='over'; $('zpFlat').hidden=mode!=='flat'; $('zpOut').hidden=!mode;
+    if(!mode) return;
+    var c=0.1, say='';
+    if(mode==='cover'){ say='Your battery covers your home, so the smallest cap, 0.1 kW, is enough. It costs only a few cents a day.'; }
+    if(mode==='over'){ var h=+$('zpHome').value||0, b=+$('zpBat').value||0; c=Math.max(0.1,Math.ceil((h-b)*2)/2); say='Your home can pull '+capStr(h)+' and your battery gives '+capStr(b)+', so up to '+capStr(Math.max(0,h-b))+' comes from the grid. A '+capStr(c)+' cap would cover that gap at $1 in a spike.'; }
+    if(mode==='flat'){ var e=+$('zpEve').value||0; c=Math.max(0.1,Math.ceil(e*2)/2); say='If your battery is empty in the evening, the whole home comes from the grid. Your home runs about '+capStr(e)+' then, so a '+capStr(c)+' cap would cover it. Charging the battery when prices are low is the cheaper fix.'; }
+    $('zpRes').textContent='Suggest '+capStr(c)+' (covers '+(c/12).toFixed(3)+' kWh every 5 minutes)';
+    $('zpSay').textContent=say; $('zpUse').dataset.cap=c;
+  }
+  $('zPick').addEventListener('click',function(e){ var b=e.target.closest('[data-zp]'); if(b){ mode=b.dataset.zp; pick(); } });
+  ['zpHome','zpBat','zpEve'].forEach(function(id){ $(id).addEventListener('input',pick); });
+  $('zpUse').addEventListener('click',function(){ var k=$('knownIn'); k.value=this.dataset.cap; k.dispatchEvent(new Event('input')); $('useKnown').click(); });
+  $('reset').addEventListener('click',function(){ mode=''; pick(); });
+
+  /* bill example */
+  document.querySelectorAll('[data-zs]').forEach(function(b){ b.addEventListener('click',function(){ var n=+b.dataset.zs, cr=0.94+n*(8/12*2*5), tot=57.09-cr;
+    document.querySelectorAll('[data-zs]').forEach(function(x){ x.setAttribute('aria-pressed',String(x===b)); });
+    $('zbCr').textContent='$'+cr.toFixed(2); $('zbTot').textContent='$'+tot.toFixed(2); $('zbDay').textContent='about $'+(tot/13).toFixed(2)+' a day'; }); });
+  /* learning plan */
+  var PLAN=[
+    ['Day 1: the basics',['Go through all 8 steps in WholeSave from zero','Answer every "Check yourself" question without peeking','Flip all the myth cards','Explain kW vs kWh to a colleague using the car example']],
+    ['Day 2: the 5-minute block',['Load the $2 script example and explain the bill line out loud','Work out what a 1 kW and a 3 kW cap cover in 5 minutes (÷ 12)','Show a price under $1 and explain why the cap does nothing']],
+    ['Day 3: scenarios',['Explain the two ways a battery lets the home down','Explain selling: home first, the rest is sold, keep enough for the night','Explain what to do on a high alert and on a low alert','Play all three real days and say whether the cap paid each time']],
+    ['Day 4: the call',['Score 80% or more in Practice mode','Role-play the whole call guide with your team leader','Practise suggesting a cap with the dinner-time question']],
+    ['Week 1 and 2: live calls',['Listen to two live WholeSave calls','Take your first call with your team leader listening','Team leader check: qualified, all 3 key features, risk said, cap suggested and read back','Signed off by your team leader']]
+  ];
+  var T={}; try{ T=JSON.parse(localStorage.getItem('wsPlan')||'{}'); }catch(e){}
+  function plan(){
+    var n=0,d=0,h='';
+    PLAN.forEach(function(g,gi){ h+='<h3>'+g[0]+'</h3>'; g[1].forEach(function(t,ti){ var id=gi+'.'+ti, on=!!T[id]; n++; if(on) d++; h+='<label class="'+(on?'done':'')+'"><input type="checkbox" data-pl="'+id+'"'+(on?' checked':'')+'><span>'+t+'</span></label>'; }); });
+    $('zPlan').innerHTML=h; $('zProg').style.width=(d/n*100)+'%'; $('zProgTxt').textContent=d+' of '+n+' done'+(d===n?'. Nice work, you\'re ready.':'');
+  }
+  $('zPlan').addEventListener('change',function(e){ var c=e.target.closest('[data-pl]'); if(!c) return; if(c.checked) T[c.dataset.pl]=1; else delete T[c.dataset.pl]; try{ localStorage.setItem('wsPlan',JSON.stringify(T)); }catch(e){} plan(); });
+  $('zReset').addEventListener('click',function(){ T={}; try{ localStorage.removeItem('wsPlan'); }catch(e){} plan(); });
+  plan();
+})();
+</script>
+
 </body>
 </html>
