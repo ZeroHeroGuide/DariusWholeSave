@@ -531,6 +531,15 @@ details.zchk p{margin:8px 0 0}
 .zrow{grid-template-columns:repeat(3,1fr)}
 @media (max-width:700px){.zrow{grid-template-columns:1fr}.ztab{font-size:.86rem}}
 </style>
+<style>/* 5-minute block, built in (was an embedded page) */
+#zb{
+--bg:light-dark(#fdf6fa,#170c13);--ink:light-dark(#2a1622,#fdf6fa);--muted:light-dark(#5f4b57,#c9b3bf);--rule:light-dark(#f0dbe7,#3a2432);--panel:light-dark(#ffffff,#22131c);
+--mag:light-dark(#ec008c,#ff4fae);--magsoft:light-dark(#fde3f2,#3a1430);--cap:light-dark(#2563eb,#76a3ff);--capsoft:light-dark(#e3ecff,#18264a);--dem:light-dark(#1aa260,#3ddc84);--demsoft:light-dark(#e4f6ec,#123222);--spk:light-dark(#e08600,#fbae47);--spksoft:light-dark(#fff1dd,#3a2610);--sun:light-dark(#c78a00,#f2c14e);--bat:light-dark(#0f8f6e,#3fd7ae);--sol:light-dark(#e0a800,#facc15);--batg:light-dark(#15803d,#4ade80);--batsoft:light-dark(#dcfce7,#14341f);--grd:light-dark(#8b8f98,#9aa1ad);--gb:light-dark(#7c3aed,#a78bfa);--red:light-dark(#dc2626,#f87171);--exp:light-dark(#0891b2,#22d3ee);color:var(--ink);font:16px/1.55 Figtree,"Helvetica Neue",Arial,sans-serif;margin-top:18px}
+#zb *{box-sizing:border-box;min-width:0}
+#zb h3{font-family:Rubik,"Helvetica Neue",Arial,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+#zb p{margin:0 0 .8em}
+#zb .band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}#zb .in{max-width:1240px;margin:0 auto}#zb .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--rule);padding-block:10px}#zb .top .in{display:flex;gap:14px;align-items:center;flex-wrap:wrap}#zb .top b{font-weight:800;font-size:1.15rem;color:var(--mag);margin-right:auto}#zb .top nav{display:flex;gap:4px;flex-wrap:wrap}#zb .top a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem;padding:6px 10px;border-radius:99px}#zb .top a:hover{background:var(--magsoft)}#zb .hero h1{font-size:clamp(2rem,5vw,3.1rem)}#zb .hero p{color:var(--muted);max-width:62ch;margin-top:10px;font-size:1.05rem}#zb .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin-top:20px}#zb .facts div{border-top:3px solid var(--rule);padding-top:8px}#zb .facts b{display:block;font-size:clamp(1.3rem,4vw,1.7rem);font-weight:800}#zb .facts span{color:var(--muted);font-size:.9rem;line-height:1.35;display:block}#zb .facts .m{border-color:var(--mag)}#zb .facts .m b{color:var(--mag)}#zb .facts .c{border-color:var(--cap)}#zb .facts .c b{color:var(--cap)}#zb .facts .d{border-color:var(--dem)}#zb .facts .d b{color:var(--dem)}#zb .facts .s{border-color:var(--spk)}#zb .facts .s b{color:var(--spk)}#zb .alt{background:var(--panel);border-block:1px solid var(--rule)}#zb .sh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}#zb .sh h2{font-size:clamp(1.6rem,3.6vw,2.3rem)}#zb .sh span{color:var(--muted)}#zb .grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);align-items:start}#zb .ctl label,#zb .lbl{display:block;font-weight:600;font-size:.95rem;margin:14px 0 4px}#zb .ctl label:first-child{margin-top:0}#zb .val{float:right;font-weight:700;white-space:nowrap}#zb .hint{color:var(--muted);font-size:.86rem;line-height:1.4;margin:3px 0 0}#zb input[type=range]{width:100%;height:32px;accent-color:var(--mag);margin:0}#zb .r-cap{accent-color:var(--dem)!important}#zb .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#zb .chip{font:inherit;font-size:.88rem;font-weight:600;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:99px;padding:7px 12px;cursor:pointer;min-height:36px}#zb .chip:hover{border-color:var(--mag)}#zb .chip[aria-pressed=true]{background:var(--mag);border-color:var(--mag);color:light-dark(#fff,#2a1622)}#zb .chip.ex{border-color:var(--mag);color:var(--mag)}#zb .num{font:inherit;font-size:16px;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px 10px}#zb .tog{display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:600;cursor:pointer}#zb .tog input{width:20px;height:20px;accent-color:var(--mag)}#zb .rcpt{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:clamp(16px,2.4vw,26px)}#zb .alt .rcpt{background:var(--bg)}#zb .pbig{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}#zb .pbig div span{display:block;color:var(--muted);font-size:.85rem}#zb .pbig b{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:800;line-height:1;white-space:nowrap}#zb .state{font-weight:700;padding:5px 12px;border-radius:99px;font-size:.9rem;margin-left:auto}#zb .st-neg{background:var(--demsoft);color:var(--dem)}#zb .st-ok{background:var(--magsoft);color:var(--mag)}#zb .st-spk{background:color-mix(in srgb,var(--spk) 16%,transparent);color:var(--spk)}#zb .barwrap{position:relative;margin:34px 0 12px}#zb .bar{display:flex;height:56px;border-radius:8px;overflow:hidden;background:var(--panel);border:1px solid var(--rule)}#zb .bar i{display:block;height:100%;transition:width .25s}#zb .capmark{position:absolute;top:-30px;bottom:-6px;border-left:3px dashed var(--dem);transition:left .25s}#zb .capmark span{position:absolute;top:0;left:6px;white-space:nowrap;font-size:.8rem;font-weight:700;color:var(--dem)}#zb .capmark.r span{left:auto;right:6px}#zb .scale{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem}#zb .lines{margin:14px 0 0;border-top:1px solid var(--rule)}#zb .ln{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}#zb .ln i{width:14px;height:14px;border-radius:4px}#zb .ln b{white-space:nowrap;font-size:1.05rem}#zb .ln.tot b{font-size:1.4rem}#zb .ln.tot{border-bottom:0}#zb .vs{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}#zb .vs div{flex:1 1 10em;background:var(--panel);border-radius:10px;padding:10px 12px}#zb .vs span{display:block;color:var(--muted);font-size:.85rem}#zb .vs b{font-size:1.3rem;white-space:nowrap}#zb .say{border-left:4px solid var(--mag);padding:2px 0 2px 14px;margin:14px 0 0;font-size:1.02rem}#zb .say::before{content:"Say it like this";display:block;font-size:.78rem;font-weight:600;color:var(--muted)}#zb .dayctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 26px}#zb .need{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:clamp(14px,2.2vw,22px);margin-bottom:clamp(18px,3vw,30px)}#zb .need h3{font-size:1.15rem;margin:0 0 4px}#zb .need h3 i{font-style:normal;color:var(--mag)}#zb .bapps{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;margin:10px 0 4px}#zb .bapps .app{min-height:74px;padding:7px 4px;font-size:.78rem}#zb .bapps .app svg{width:24px;height:24px}#zb .bapps .app small{font-size:.7rem}#zb .needrow{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;margin:6px 0 16px}#zb .needrow label{display:block;font-weight:600;font-size:.95rem;margin:12px 0 4px}#zb .mixtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:8px 0 4px;font-weight:700}#zb .mixtop span{color:var(--muted);font-weight:500;font-size:.88rem}#zb .mixbar{display:flex;height:46px;border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:var(--panel)}#zb .mixbar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:.82rem;color:#fff;white-space:nowrap;overflow:hidden;transition:width .25s}#zb .mixkey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}#zb .mixkey div{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;background:var(--panel)}#zb .mixkey div span{display:block;color:var(--muted);font-size:.8rem;line-height:1.3}#zb .mixkey div b{font-size:1.15rem}#zb .mixkey .buy{border:2px solid var(--mag);background:var(--magsoft)}#zb .mixkey .buy span{color:var(--mag);font-weight:700}#zb .needsay{border-left:4px solid var(--mag);padding:6px 12px;margin:4px 0 0;background:var(--panel);border-radius:0 8px 8px 0}#zb .manualnote{color:var(--spk);font-weight:600}@media(max-width:760px){#zb .needrow{grid-template-columns:1fr}#zb .mixkey{grid-template-columns:1fr}}#zb .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}#zb .app{font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:12px;cursor:pointer;font-size:.84rem;font-weight:600;line-height:1.2;text-align:center;position:relative;min-height:92px}#zb .app small{color:var(--muted);font-weight:500;font-size:.75rem}#zb .app svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#zb .app[aria-pressed=true]{border-color:var(--mag);background:var(--magsoft);color:var(--mag)}#zb .app .cnt{position:absolute;top:6px;right:8px;font-weight:800}#zb .fig{position:relative;height:430px;margin-top:10px;background:var(--bg);border:1px solid var(--rule);border-radius:14px;touch-action:pan-y}#zb .fig>svg{position:absolute;inset:0;width:100%;height:100%}#zb .fig text{font-family:Rubik,Arial,sans-serif;font-size:12px;fill:var(--muted);paint-order:stroke;stroke:var(--bg);stroke-width:4px}#zb .fig text.k{fill:var(--ink);font-weight:600}#zb .insp{min-height:4.6em;margin-top:10px;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;font-size:.96rem}#zb .insp b{white-space:nowrap}#zb .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin-top:14px}#zb .kpis div{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:10px 12px}#zb .kpis span{display:block;color:var(--muted);font-size:.82rem;line-height:1.3}#zb .kpis b{font-size:1.45rem;font-weight:800;white-space:nowrap}#zb .kpis .good b{color:var(--dem)}#zb .kpis .bad b{color:var(--spk)}#zb .tip{background:var(--capsoft);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:.96rem}#zb .tip b{color:var(--cap)}#zb .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;color:var(--muted);margin-top:8px}#zb .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}#zb .bill{width:100%;border-collapse:collapse;font-size:.96rem}#zb .bill td{padding:9px 6px;border-bottom:1px solid var(--rule);vertical-align:top}#zb .bill td:last-child{text-align:right;white-space:nowrap;font-weight:700}#zb .bill td.note{white-space:normal;text-align:left;font-weight:400}#zb .bill td small{display:block;color:var(--muted);font-size:.82rem}#zb .bill tr.t td{font-size:1.2rem;border-bottom:0;font-weight:800}#zb .rates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}#zb .rates label{margin:0 0 4px;font-size:.86rem}#zb .formula{background:var(--panel);border-radius:12px;padding:14px;margin-top:14px}#zb .formula b.big{display:block;font-size:1.3rem;font-weight:800}#zb .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}#zb .card{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}#zb .card h3{font-size:1.25rem;margin-bottom:8px}#zb .card p{font-size:.95rem}#zb .conv{font-size:1.5rem;font-weight:800;margin:6px 0}#zb details.gl{border-top:1px solid var(--rule)}#zb details.gl summary{cursor:pointer;padding:12px 0;font-weight:700}#zb details.gl p{color:var(--muted);font-size:.95rem;max-width:75ch}#zb .flag{border-left:4px solid var(--spk);padding:4px 0 4px 12px;color:var(--muted);font-size:.88rem;margin-top:16px}#zb .drop{display:block;border:2px dashed var(--rule);border-radius:12px;padding:14px;cursor:pointer;background:var(--bg);margin:6px 0 4px!important}#zb .drop:hover,#zb .drop.on{border-color:var(--mag);background:var(--magsoft)}#zb .drop input{position:absolute;width:1px;height:1px;opacity:0}#zb .drop:focus-within{outline:2px solid var(--mag);outline-offset:2px}#zb .drop b{display:block;color:var(--mag)}#zb .tblw{overflow-x:auto;margin-top:12px}#zb .opts{font-size:.9rem;min-width:30em}#zb .opts th{text-align:left;font-size:.78rem;color:var(--muted);font-weight:600;padding:6px;border-bottom:1px solid var(--rule);vertical-align:bottom}#zb .opts td{text-align:left}#zb .opts td:last-child{text-align:right}#zb .opts tr.pick td{background:var(--demsoft)}#zb .opts tr.pick td:first-child{box-shadow:inset 4px 0 0 var(--dem)}#zb .opts button{font:inherit;font-size:.8rem;font-weight:600;border:1px solid var(--dem);color:var(--dem);background:var(--bg);border-radius:99px;padding:3px 9px;cursor:pointer;margin-top:4px}#zb footer{color:var(--muted);font-size:.84rem}@media(max-width:980px){#zb .dayctl{grid-template-columns:1fr 1fr}#zb .cards{grid-template-columns:1fr 1fr}}@media(max-width:760px){#zb .grid2,#zb .dayctl,#zb .cards{grid-template-columns:1fr}#zb .fig{height:380px}#zb .top nav{width:100%}}@media(prefers-reduced-motion:reduce){#zb .bar i,#zb .capmark{transition:none}}#zb .jq{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--capsoft);color:var(--cap);font-size:.72rem;font-weight:700;text-decoration:none;vertical-align:1px;line-height:1}#zb .jq:hover{background:var(--cap);color:#fff}#zb .jxh{font-size:clamp(1.4rem,3vw,1.9rem);margin:30px 0 6px}#zb #jxQ{margin-bottom:6px}#zb details.gl p.say{color:var(--ink)}#zb .adj{display:inline-block;background:var(--magsoft);color:var(--mag);font-size:.7rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 7px;border-radius:99px;vertical-align:2px;margin-left:4px}#zb .adjbox{background:var(--panel);border:1px solid var(--rule);border-left:5px solid var(--mag);border-radius:12px;padding:12px 16px;margin:4px 0 18px;line-height:1.5}#zb .adjbox .adj{margin:0 2px}#zb abbr.ac{text-decoration:underline dotted;text-decoration-color:var(--muted);text-underline-offset:3px;cursor:help}#zb #acTip{position:fixed;z-index:100;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 12px;font-size:.86rem;line-height:1.4;box-shadow:0 8px 24px rgba(42,22,34,.25);pointer-events:none}#zb #acTip b{display:block;font-size:.95rem;margin-bottom:2px}#zb .go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}#zb .gotile{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:start;background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:14px 16px;color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}#zb .gotile:hover{border-color:var(--mag);transform:translateY(-2px)}#zb .gotile i,#zb .stepn{font-style:normal;grid-row:span 2;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--magsoft);color:var(--mag);font-weight:800;font-family:Rubik,sans-serif}#zb .gotile b{font-family:Rubik,sans-serif;font-size:1.1rem}#zb .gotile span{color:var(--muted);font-size:.9rem;line-height:1.4}#zb .stepn{width:.95em;height:.95em;font-size:.95em;margin-right:12px;vertical-align:-.08em;font-size:inherit;padding:.35em;box-sizing:content-box}#zb .sh h2 .stepn{font-size:.7em;width:1.2em;height:1.2em;padding:.1em;vertical-align:.1em}#zb details.factsd{margin-top:16px}#zb details.factsd>summary,#zb details.more>summary{cursor:pointer;font-weight:600;color:var(--mag);list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}#zb details.factsd>summary::-webkit-details-marker,#zb details.more>summary::-webkit-details-marker{display:none}#zb details.factsd>summary::before,#zb details.more>summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--magsoft);font-weight:800;flex:none}#zb details[open].factsd>summary::before,#zb details[open].more>summary::before{content:"\2212"}#zb details.more{border:1px solid var(--rule);border-radius:14px;padding:12px 14px;background:var(--panel);margin:10px 0}#zb details.more>summary{color:var(--ink)}#zb details.apps-d{margin-top:18px}#zb details.apps-d>summary #appsN{font-weight:400}@media(max-width:820px){#zb .go{grid-template-columns:1fr 1fr}}@media(max-width:520px){#zb .go{grid-template-columns:1fr}}#zb section[id]{scroll-margin-top:64px}#zb .top{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}#zb .fig{height:440px}@media(max-width:760px){#zb .fig{height:380px}}#zb .stories{margin:0 0 16px}#zb .story{margin-top:10px;background:var(--panel);border:1px solid var(--rule);border-left:5px solid var(--mag);border-radius:12px;padding:12px 16px;line-height:1.55}#zb .legend i{border-radius:3px}#zb section[hidden]{display:none}#zb #cover{border-top:1px solid var(--rule)}#zb .kpis.mk small{display:block;color:var(--muted);font-size:.8rem;font-weight:500;margin-top:2px}#zb .zoom{margin-top:10px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:10px 14px}#zb .zh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}#zb .zh .vr{margin-left:auto;font-weight:700;color:var(--mag)}#zb #brush{display:block;width:100%;height:56px;margin:6px 0 4px;touch-action:none;cursor:ew-resize}#zb #brush:focus-visible{outline:3px solid var(--mag);outline-offset:2px;border-radius:6px}#zb #vrChips .chip{font-size:.85rem;padding:5px 11px}#zb #daySvg text,#zb #priceSvg text{paint-order:normal;stroke:none}#zb .fig{height:340px}#zb .figp{height:200px}@media(max-width:760px){#zb .fig{height:300px}#zb .figp{height:170px}}#zb .chd{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin-top:18px}#zb .chd b{font-family:Rubik,sans-serif;font-size:1.1rem}#zb .chd span{color:var(--muted);font-size:.9rem}#zb .legend.lg{margin-top:6px;color:var(--ink)}#zb .legend .lgh{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}#zb .mom{margin-top:10px}#zb .mom .lgh{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}#zb #momChips .chip{font-size:.85rem;padding:5px 11px}#zb #momChips .chip i{font-style:normal;display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:.75rem;align-items:center;justify-content:center;margin-right:6px}#zb #momChips .chip[aria-pressed="true"] i{background:var(--mag)}#zb .momn{margin-top:8px;background:var(--panel);border:1px solid var(--rule);border-left:5px solid var(--mag);border-radius:12px;padding:10px 14px;line-height:1.5}#zb .momn .say{display:block;margin-top:6px;font-style:italic}#zb .momn .say::before{content:"Say: ";font-style:normal;font-weight:700;color:var(--mag)}#zb g.pin{cursor:pointer}#zb .legend i.lnsw{height:3px;width:18px;border-radius:2px;vertical-align:3px}#zb .legend i.dash{height:0;width:18px;border-top:2px dashed var(--cap);border-radius:0;background:none;vertical-align:3px}#zb .legend i.bd{width:16px;background:color-mix(in srgb,var(--c) 16%,transparent);outline:1.5px solid var(--c);outline-offset:-1.5px}
+</style>
 </head>
 <body>
 <header class="top">
@@ -558,14 +567,51 @@ details.zchk p{margin:8px 0 0}
   <div class="wrap">
     <div class="intro">
       <h1>The 5-minute block</h1>
-      <p>Every bill is just 288 of these a day. Get this one picture and you understand WholeSave. Move the price, the usage and the cap and watch the bill line change.</p>
+      <p>Every bill is just 288 of these a day. Get this one picture and you understand WholeSave. Tap what's running in the home to get its total load, see how much solar and the battery cover, then price only the leftover grid power.</p>
     </div>
-    <div class="zeq">Cap kW ÷ 12 = kWh covered in each 5 minutes<small>Try it: tap "Load the script example" ($2 price, 0.5 kWh, 3.6 kW cap). Then pick a price under $1, where the cap does nothing.</small></div>
+    <div class="zeq">Cap kW ÷ 12 = kWh covered in each 5 minutes<small>The appliances add up to what the home <b>needs</b>. Solar and the battery supply it first. The customer only buys the grid power above what they can cover, and only that part is priced and counted against the cap.</small></div>
   </div>
 
   <div class="wrap">
     <div class="sec2">
-            <iframe class="pgf" data-src="playground.html?part=block" title="One 5-minute block" loading="lazy"></iframe>
+            <div id="zb">
+<div class="need" id="need">
+<h3><i>Step 1.</i> What's running in the home right now?</h3>
+<p class="hint">Tap everything switched on in these five minutes. Tap again to add another (heaters, split systems), up to four. This adds up to the <b>total the home needs</b>, not what the customer buys.</p>
+<div class="chips" id="bPre"></div>
+<div class="bapps" id="bApps"></div>
+<div class="needrow">
+<div><label for="bSol">Solar making right now <span class="val" id="vSol"></span></label><input type="range" id="bSol" min="0" max="15" step="0.1"><p class="hint">0 at night. On a sunny day it can be most of the panel size.</p></div>
+<div><label for="bBat">Battery giving right now <span class="val" id="vBat"></span></label><input type="range" id="bBat" min="0" max="15" step="0.1"><p class="hint">At most about 80% of the inverter size. 0 if the battery is flat.</p></div>
+</div>
+<h3><i>Step 2.</i> Where that power comes from</h3>
+<div class="mixtop"><span id="mixTop"></span></div>
+<div class="mixbar" id="mixBar" role="img"></div>
+<div class="mixkey" id="mixKey"></div>
+<p class="needsay" id="needSay"></p>
+</div>
+<h3 style="font-size:1.15rem;margin:0 0 6px"><i style="font-style:normal;color:var(--mag)">Step 3.</i> Price only the grid part</h3>
+<div class="grid2">
+<div class="ctl">
+<label for="bPrice">Wholesale price <span class="val" id="vPrice"></span></label>
+<input type="range" id="bPrice" min="-1" max="23.2" step="0.01">
+<div class="chips" id="pChips"></div>
+<div class="lbl" style="display:flex;justify-content:space-between;align-items:baseline;margin-top:14px"><span>Bought from the grid</span> <b id="vUse" style="color:var(--mag);font-size:1.1rem;white-space:nowrap"></b></div>
+<p class="hint" id="hUse"></p>
+<label for="bCap">Cap demand <span class="val" id="vCap"></span></label>
+<input type="range" id="bCap" class="r-cap" min="0" max="12" step="0.1">
+<p class="hint" id="hCap"></p>
+</div>
+<div class="rcpt" aria-live="polite">
+<div class="pbig"><div><span>Price this 5 minutes</span><b id="rPrice"></b></div><span class="state" id="rState"></span></div>
+<div class="barwrap"><div class="bar" id="rBar"></div><div class="capmark" id="rCapMark"><span id="rCapLbl"></span></div></div>
+<div class="scale"><span>0 kWh</span><span id="rScaleMax"></span></div>
+<div class="lines" id="rLines"></div>
+<div class="vs" id="rVs"></div>
+<p class="say" id="rSay"></p>
+</div>
+</div>
+</div>
     </div>
   </div>
   <div class="lab2" hidden>
@@ -2041,7 +2087,7 @@ details.zchk p{margin:8px 0 0}
   /* learning plan */
   var PLAN=[
     ['Day 1: the basics',['Go through all 8 steps in WholeSave from zero','Answer every "Check yourself" question without peeking','Flip all the myth cards','Explain kW vs kWh to a colleague using the car example']],
-    ['Day 2: the 5-minute block',['Load the $2 script example and explain the bill line out loud','Work out what a 1 kW and a 3 kW cap cover in 5 minutes (÷ 12)','Show a price under $1 and explain why the cap does nothing']],
+    ['Day 2: the 5-minute block',['Tap a home in Step 1, pick the $2 price and explain the bill line out loud','Work out what a 1 kW and a 3 kW cap cover in 5 minutes (÷ 12)','Show a price under $1 and explain why the cap does nothing']],
     ['Day 3: scenarios',['Explain the two ways a battery lets the home down','Explain selling: home first, the rest is sold, keep enough for the night','Explain what to do on a high alert and on a low alert','Play all three real days and say whether the cap paid each time']],
     ['Day 4: the call',['Score 80% or more in Practice mode','Role-play the whole call guide with your team leader','Practise suggesting a cap with the dinner-time question']],
     ['Week 1 and 2: live calls',['Listen to two live WholeSave calls','Take your first call with your team leader listening','Team leader check: qualified, all 3 key features, risk said, cap suggested and read back','Signed off by your team leader']]
@@ -2058,5 +2104,114 @@ details.zchk p{margin:8px 0 0}
 })();
 </script>
 
+<script>
+/* 5-minute block: appliances, solar and battery first, then price only the grid part */
+{
+const $=id=>document.getElementById(id);
+const S={price:2,use:0.5,cap:3.6};
+const m$=v=>(v<0?'-':'')+'$'+Math.abs(v).toFixed(2);
+const c$=v=>Math.abs(v)<1?(v<0?'-':'')+Math.round(Math.abs(v)*100)+'c':m$(v);
+const kw=v=>(+v.toFixed(2)).toString()+' kW';
+const kwh=v=>(v<0.1&&v>0?v.toFixed(3):v.toFixed(2))+' kWh';
+const hm=i=>{const m=i*5,h=Math.floor(m/60)%24,mm=m%60;return ((h+11)%12+1)+':'+String(mm).padStart(2,'0')+(h<12?' am':' pm');};
+const IC={fridge:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 9h12M9 4.5v2.5M9 11.5v3"/>',
+lights:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+tv:'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+kettle:'<path d="M6 20h11l-1-10H7z"/><path d="M16 12h2a2 2 0 0 1 0 4h-1.5M8 10l1-4h5l1 4M11 6V4h1"/>',
+micro:'<rect x="2" y="5" width="20" height="14" rx="2"/><rect x="5" y="8" width="10" height="8" rx="1"/><path d="M18 9v1M18 13v1"/>',
+split:'<rect x="3" y="5" width="18" height="7" rx="2"/><path d="M6 9.5h12M7 15l-1 3M12 15v3M17 15l1 3"/>',
+ducted:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M7 9h10M7 12h10M7 15h10"/>',
+oil:'<path d="M5 6v12M9 6v12M13 6v12M17 6v12M4 18h15M6 21v-3M16 21v-3"/>',
+blanket:'<path d="M3 19v-8h18v8M3 15h18M6 11V8h5v3"/>',
+oven:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 8h18"/><rect x="7" y="11" width="10" height="6" rx="1"/>',
+cook:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="12" r="2.6"/><circle cx="15.5" cy="12" r="2.6"/>',
+dish:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 7h16M8 4.5h1M12 12c-1.5 2-1.5 3.5 0 4.5 1.5-1 1.5-2.5 0-4.5z"/>',
+washer:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 6h16"/><circle cx="12" cy="14" r="4.5"/><path d="M9.5 14.5c1-1 2-.2 2.5 0s1.5 1 2.5 0"/>',
+dryer:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 6h16"/><circle cx="12" cy="14" r="4.5"/>',
+hws:'<rect x="7" y="2" width="10" height="20" rx="3"/><path d="M13 7l-3 5h4l-3 5"/>'};
+const BIC={freezer:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 10h14M8 6v2M12 13v5M9.8 14.2l4.4 2.6M14.2 14.2l-4.4 2.6"/>',
+standby:'<rect x="3" y="6" width="18" height="10" rx="2"/><path d="M8 20h8M12 16v4M7 11h.01M10 11h.01"/>',
+cfan:'<circle cx="12" cy="12" r="1.6"/><path d="M12 10.4C11 6 13 3 15.5 4.5S14.5 9.5 13.4 11M13.4 13c3 3.2 3.4 6.8.6 7S10 16.4 11 13.6M10.6 11.4C6.4 12 4 9.8 5.6 7.6S10 8.2 10.6 11.4"/>',
+laptop:'<rect x="5" y="5" width="14" height="10" rx="1"/><path d="M2 19h20l-2-4H4z"/>',
+hpump:'<rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="9" r="2.5"/><path d="M10 16h4M10 18.5h4"/>',
+evap:'<rect x="4" y="3" width="16" height="12" rx="2"/><path d="M8 7h8M8 10h8M8 18c0 1 .5 2 1 2M12 18v3M16 18c0 1-.5 2-1 2"/>',
+floor:'<path d="M3 20h18M3 16h18"/><path d="M7 12c.8-1 .8-2 0-3s-.8-2 0-3M12 12c.8-1 .8-2 0-3s-.8-2 0-3M17 12c.8-1 .8-2 0-3s-.8-2 0-3"/>',
+panel:'<rect x="3" y="6" width="18" height="11" rx="2"/><path d="M7 9.5h10M7 13h10M6 17v3M18 17v3"/>',
+fanh:'<rect x="4" y="4" width="16" height="14" rx="3"/><circle cx="12" cy="11" r="4"/><path d="M12 9v4M10 11h4M7 21h10"/>',
+ir:'<path d="M12 21V9M8 21h8"/><rect x="7" y="3" width="10" height="6" rx="1"/><path d="M6 12c-1-1-1-2 0-3M18 12c1-1 1-2 0-3"/>',
+towel:'<path d="M6 3v18M18 3v18M6 7h12M6 11h12M6 15h12M6 19h12"/>',
+pool:'<path d="M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 0-4 0M8 9h8M8 12h8"/>',
+pheat:'<path d="M2 19c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><rect x="5" y="3" width="14" height="10" rx="2"/><circle cx="12" cy="8" r="3"/>',
+spa:'<path d="M3 13h18v4a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><path d="M8 10c.7-.8.7-1.6 0-2.4s-.7-1.6 0-2.4M12 10c.7-.8.7-1.6 0-2.4s-.7-1.6 0-2.4M16 10c.7-.8.7-1.6 0-2.4s-.7-1.6 0-2.4"/>',
+airfry:'<path d="M7 3h10l2 18H5z"/><circle cx="12" cy="9" r="2.5"/><path d="M8 15h8"/>'};
+/* ---------- one block ---------- */
+const PRE=[['Sunny midday',-0.08],['Normal',0.12],['Evening',0.45],['Script: $2',2],['Big spike',17.5],['Market cap',23.2]];
+$('pChips').innerHTML=PRE.map(p=>`<button type="button" class="chip" data-p="${p[1]}">${p[0]}</button>`).join('');
+function block(){
+ const p=S.price,u=S.use,ck=S.cap/12;
+ $('bPrice').value=p;$('bCap').value=S.cap;
+ $('vPrice').textContent=m$(p)+'/kWh';$('vUse').textContent=kwh(u);$('vCap').textContent=kw(S.cap);
+ $('hUse').innerHTML='Only what solar and battery couldn\'t cover: '+kw(u*12)+' ÷ 12 = '+kwh(u)+'. Not the whole home.';
+ $('hCap').textContent='Covers '+kwh(ck)+' in every five minutes ('+S.cap.toFixed(1)+' ÷ 12)';
+ document.querySelectorAll('#pChips .chip').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.p===p)));
+ $('rPrice').textContent=m$(p)+'/kWh';
+ const st=$('rState');
+ if(p<0){st.className='state st-neg';st.textContent='Below zero: paid to use power';}
+ else if(p<=1){st.className='state st-ok';st.textContent='$1 or under: cap does nothing';}
+ else{st.className='state st-spk';st.textContent='Above $1: cap kicks in';}
+ const mx=Math.max(1.25,ck*1.1,u*1.05),cov=Math.min(u,ck),over=Math.max(0,u-ck),spike=p>1;
+ const w=v=>(v/mx*100)+'%';
+ $('rBar').innerHTML=spike?`<i style="width:${w(cov)};background:var(--cap)"></i><i style="width:${w(over)};background:var(--spk)"></i>`:`<i style="width:${w(u)};background:${p<0?'var(--dem)':'var(--mag)'}"></i>`;
+ const cm=$('rCapMark'),left=ck/mx*100;cm.style.left=left+'%';cm.classList.toggle('r',left>60);
+ $('rCapLbl').textContent='Cap demand '+kw(S.cap)+' = '+kwh(ck);
+ $('rScaleMax').textContent=kwh(mx);
+ let L='',tot,no=u*p;
+ if(spike){tot=cov+over*p;
+  L+=`<div class="ln"><i style="background:var(--cap)"></i><span>Covered by the cap: ${kwh(cov)} × $1.00</span><b>${m$(cov)}</b></div>`;
+  L+=`<div class="ln"><i style="background:var(--spk)"></i><span>Above the cap: ${kwh(over)} × ${m$(p)}</span><b>${m$(over*p)}</b></div>`;}
+ else{tot=no;L+=`<div class="ln"><i style="background:${p<0?'var(--dem)':'var(--mag)'}"></i><span>All grid usage: ${kwh(u)} × ${m$(p)}</span><b>${m$(no)}</b></div>`;}
+ L+=`<div class="ln tot"><i></i><span style="font-weight:700">Wholesale usage, this 5 minutes</span><b>${m$(tot)}</b></div>`;
+ $('rLines').innerHTML=L;
+ $('rVs').innerHTML=`<div><span>With no cap</span><b>${m$(no)}</b></div><div><span>Cap saved</span><b style="color:var(--dem)">${m$(no-tot)}</b></div><div><span>Same rate for an hour</span><b>${m$(tot*12)}</b></div>`;
+ $('rSay').textContent=spike
+  ?`Your cap covers ${kwh(ck)} every five minutes at $1. After solar and battery, your home bought ${kwh(u)} from the grid while the price was ${m$(p)}, so you'd pay ${m$(cov)} for the covered part and ${m$(over*p)} for the rest. That's ${m$(tot)} for the wholesale usage, before network loss adjustments. Fixed charges and the cost of the cap are separate.`
+  :p<0?`The price is below zero, so you get a credit for the power you buy from the grid in these five minutes. That's ${m$(-tot)} back. Your fixed charges still apply.`
+  :`The price is under $1, so you simply pay the wholesale price on everything. The cap only does anything when the price goes above $1.`;
+}
+$('bPrice').oninput=e=>{S.price=+e.target.value;block();};
+$('bCap').oninput=e=>{S.cap=+e.target.value;block();};
+$('pChips').onclick=e=>{const b=e.target.closest('[data-p]');if(b){S.price=+b.dataset.p;block();}};
+/* ---------- step 1: what the home needs, and what solar and battery cover. Appliances and kW match the call guide's cap calculator. ---------- */
+const BAPPS=[['fridge','fridge','Fridge',.15,1],['freezer','freezer','Freezer',.12],['standby','standby','Standby',.05],
+ ['hws','hws','Electric hot water',3.6],['hpump','hpump','Heat pump hot water',1],
+ ['split','split','Split system',1.5,1],['ducted','ducted','Ducted air',4],['evap','evap','Evaporative cooler',.4],['floor','floor','Underfloor heating',2.5],['panel','panel','Panel heater',1,1],['oil','oil','Oil heater',2,1],['fanh','fanh','Fan heater',2,1],['ir','ir','Infrared heater',2.4],['towel','towel','Towel rail',.1],['blanket','blanket','Electric blanket',.1,1],['cfan','cfan','Ceiling fan',.06,1],
+ ['ppump','pool','Pool pump',1.1],['pheat','pheat','Pool heat pump',2.5],['spa','spa','Spa heater',2.4],
+ ['oven','oven','Oven',2.4],['cook','cook','Cooktop',2.5],['micro','micro','Microwave',1.2],['airfry','airfry','Air fryer',1.5],['kettle','kettle','Kettle',2.2],['dish','dish','Dishwasher',1.2],['washer','washer','Washer',.5],['dryer','dryer','Dryer',2.5],
+ ['lights','lights','Lights',.1],['tv','tv','TV',.15,1],['pc','laptop','Computer',.1],['gpc','laptop','Gaming PC',.4]];
+const BPRE=[['Evening cooking',{fridge:1,standby:1,lights:1,tv:1,ducted:1,oven:1,cook:1},0,5],['Cold winter night',{fridge:1,standby:1,lights:1,tv:1,floor:1,oil:2,hws:1,blanket:2},0,5],['Sunny afternoon, pool',{fridge:1,standby:1,ppump:1,pheat:1,washer:1,dryer:1,split:1},8,0],['Clear all',{},0,5]];
+S.bapps=Object.assign({},BPRE[0][1]);S.bsol=0;S.bbat=5;
+$('bPre').innerHTML=BPRE.map((p,k)=>`<button type="button" class="chip" data-bp="${k}">${p[0]}</button>`).join('');
+function need(){
+ const ic=Object.assign({},IC,BIC);
+ $('bApps').innerHTML=BAPPS.map(([id,i,n,k,m])=>{const c=S.bapps[id]||0;return `<button type="button" class="app" data-ba="${id}" aria-pressed="${c>0}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[i]||''}</svg>${n}<small>${k} kW</small>${m&&c>1?'<span class="cnt">×'+c+'</span>':''}</button>`;}).join('');
+ const load=BAPPS.reduce((t,a)=>t+(S.bapps[a[0]]||0)*a[3],0);
+ const sol=Math.min(S.bsol,load),bat=Math.min(S.bbat,load-sol),grid=Math.max(0,load-sol-bat),spare=Math.max(0,S.bsol-load);
+ $('bSol').value=S.bsol;$('bBat').value=S.bbat;$('vSol').textContent=kw(S.bsol);$('vBat').textContent=kw(S.bbat);
+ const w=v=>load>0?(v/load*100)+'%':'0%',lb=(v,n)=>v/load>.28?n+' '+kw(v):v/load>.12?kw(v):'';
+ $('mixTop').innerHTML=load>0?`<b style="color:var(--ink)">The home needs ${kw(load)} in total</b>`:'Tap appliances in Step 1 to build the home';
+ $('mixBar').innerHTML=load>0?`<i style="width:${w(sol)};background:var(--sun)">${lb(sol,'Solar')}</i><i style="width:${w(bat)};background:var(--bat)">${lb(bat,'Battery')}</i><i style="width:${w(grid)};background:var(--mag)">${lb(grid,'Grid')}</i>`:'';
+ $('mixBar').setAttribute('aria-label',`Home needs ${kw(load)}: solar ${kw(sol)}, battery ${kw(bat)}, grid ${kw(grid)}`);
+ $('mixKey').innerHTML=`<div><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--sun)"></i> From solar, free</span><b>${kw(sol)}</b></div><div><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--bat)"></i> From the battery, already paid for</span><b>${kw(bat)}</b></div><div class="buy"><span>Bought from the grid, the only part on the bill</span><b>${kw(grid)}</b> <small>= ${kwh(grid/12)} in 5 min</small></div>`;
+ $('needSay').innerHTML=load<=0?'Nothing is switched on yet.':grid<=0?`Solar and battery cover all ${kw(load)}, so <b>nothing is bought from the grid</b> in these five minutes. The price and the cap don't matter right now.${spare>0?' The spare '+kw(spare)+' of solar charges the battery or goes to the grid.':''}`
+  :`The home needs <b>${kw(load)}</b>, but solar and battery cover ${kw(sol+bat)}. The customer only buys the gap: <b>${kw(grid)}</b> from the grid, which is ${kw(grid)} ÷ 12 = <b>${kwh(grid/12)}</b> in five minutes. Only that grid part goes into the block below.`;
+ S.use=grid/12;
+}
+$('bApps').onclick=e=>{const b=e.target.closest('[data-ba]');if(!b)return;const a=BAPPS.find(x=>x[0]===b.dataset.ba),c=S.bapps[a[0]]||0;S.bapps[a[0]]=a[4]?(c>=4?0:c+1):(c?0:1);need();block();};
+$('bPre').onclick=e=>{const b=e.target.closest('[data-bp]');if(!b)return;const p=BPRE[+b.dataset.bp];S.bapps=Object.assign({},p[1]);S.bsol=p[2];S.bbat=p[3];need();block();};
+$('bSol').oninput=e=>{S.bsol=+e.target.value;need();block();};
+$('bBat').oninput=e=>{S.bbat=+e.target.value;need();block();};
+need();block();
+}
+</script>
 </body>
 </html>
